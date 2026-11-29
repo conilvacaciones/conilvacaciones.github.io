@@ -52,6 +52,12 @@ const BLOG_TEMPLATE_PATH = path.join(REPO_ROOT, "blog", "index.html");
 const BLOG_OUTPUT_DIR = path.join(REPO_ROOT, "blog");
 const SITEMAP_PATH = path.join(REPO_ROOT, "sitemap.xml");
 
+// Título genérico del listado /blog/ (≤ 60 caracteres para que Google no lo corte).
+// BLOG_TITLE_OLD es el título anterior: se sigue reconociendo y se sustituye por el nuevo.
+const BLOG_TITLE = "Qué hacer en Conil de la Frontera | Conil Vacaciones";
+const BLOG_TITLE_OLD = "Blog · Conil Vacaciones — Qué hacer y ver en Conil de la Frontera";
+const BLOG_TITLE_RE = "(?:Blog · Conil Vacaciones — Qué hacer y ver en Conil de la Frontera|Qué hacer en Conil de la Frontera \\| Conil Vacaciones)";
+
 // Páginas estáticas del sitio (además de las fichas de vivienda, que se añaden
 // dinámicamente). cambiar aquí si se añade o se quita alguna página fija.
 const STATIC_PAGES = [
@@ -559,7 +565,7 @@ function buildBlogPageContent(template, post) {
   const conMarca = `${tituloLimpio} · Conil Vacaciones`;
   const title = tituloLimpio
     ? (/conil vacaciones/i.test(tituloLimpio) || conMarca.length > 65 ? tituloLimpio : conMarca)
-    : "Blog · Conil Vacaciones — Qué hacer y ver en Conil de la Frontera";
+    : BLOG_TITLE;
   const description = truncate(
     post.resumen || "Ideas, playas y planes en Conil de la Frontera contados por quienes vivimos aquí. Descubre qué ver y hacer en la Costa de la Luz, Cádiz.",
     158
@@ -567,9 +573,11 @@ function buildBlogPageContent(template, post) {
   const image = post.imagen;
 
   let html = template;
+  // El texto de guía del listado /blog/ no debe repetirse dentro de cada entrada.
+  html = html.replace(/<!--BLOGINTRO-->[\s\S]*?<!--\/BLOGINTRO-->/, "");
 
   html = html.replace(
-    /<title id="pageTitle">Blog · Conil Vacaciones — Qué hacer y ver en Conil de la Frontera<\/title>/,
+    new RegExp('<title id="pageTitle">' + BLOG_TITLE_RE + '</title>'),
     `<title id="pageTitle">${escapeAttr(title)}</title>`
   );
   html = html.replace(
@@ -581,7 +589,7 @@ function buildBlogPageContent(template, post) {
     `<meta property="og:url" content="${escapeAttr(pageUrl)}">`
   );
   html = html.replace(
-    /<meta property="og:title" id="ogTitle" content="Blog · Conil Vacaciones — Qué hacer y ver en Conil de la Frontera">/,
+    new RegExp('<meta property="og:title" id="ogTitle" content="' + BLOG_TITLE_RE + '">'),
     `<meta property="og:title" id="ogTitle" content="${escapeAttr(title)}">`
   );
   html = html.replace(
@@ -593,7 +601,7 @@ function buildBlogPageContent(template, post) {
     `<meta property="og:image" content="${escapeAttr(image)}">`
   );
   html = html.replace(
-    /<meta name="twitter:title" id="twitterTitle" content="Blog · Conil Vacaciones — Qué hacer y ver en Conil de la Frontera">/,
+    new RegExp('<meta name="twitter:title" id="twitterTitle" content="' + BLOG_TITLE_RE + '">'),
     `<meta name="twitter:title" id="twitterTitle" content="${escapeAttr(title)}">`
   );
   html = html.replace(
@@ -779,7 +787,9 @@ function main() {
             (p.resumen ? `<p>${escapeText(truncate(p.resumen, 160))}</p>` : "") +
             `<span class="blog-readmore">Leer más →</span></div></a></article>`).join("") +
           "<!--/BLOGLIST-->";
-        const nuevo = idxHtml.replace(/<!--BLOGLIST-->[\s\S]*?<!--\/BLOGLIST-->/, () => lista);
+        const nuevo = idxHtml
+          .replace(/<!--BLOGLIST-->[\s\S]*?<!--\/BLOGLIST-->/, () => lista)
+          .split(BLOG_TITLE_OLD).join(BLOG_TITLE);
         if (nuevo !== idxHtml) fs.writeFileSync(BLOG_TEMPLATE_PATH, nuevo, "utf-8");
       }
 
