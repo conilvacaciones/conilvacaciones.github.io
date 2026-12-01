@@ -40,6 +40,7 @@ jobs:
             exit 0
           fi
           git add viviendas/ blog/ casas-conil/ sitemap.xml
+          if [ -d en ]; then git add en/; fi
           if git diff --cached --quiet; then
             echo "Sin cambios en viviendas/, blog/ ni en sitemap.xml, nada que subir."
             exit 0
