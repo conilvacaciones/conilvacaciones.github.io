@@ -803,6 +803,15 @@ function main() {
         console.log(`Páginas de filtros de casas: ${r.pages.length} (+ listado). Archivos modificados: ${r.changed}`);
       }
 
+      // Versión en inglés de la portada. Si algo falla aquí, el resto de la sincronización sigue igual.
+      try {
+        const en = require("./generate-en").generate({ REPO_ROOT, SITE_URL });
+        console.log(`Versión en inglés: ${en.changed} archivo(s) actualizados, ${en.warnings.length} aviso(s).`);
+        en.warnings.forEach((w) => console.warn("  [en] " + w));
+      } catch (e) {
+        console.warn("Aviso: no se pudo generar la versión en inglés:", e.message || e);
+      }
+
       // Mantiene sitemap.xml sincronizado con las páginas fijas, las viviendas activas y el blog.
       const sitemap = buildSitemap(viviendas, blogPosts);
       const existingSitemap = fs.existsSync(SITEMAP_PATH) ? fs.readFileSync(SITEMAP_PATH, "utf-8") : null;
