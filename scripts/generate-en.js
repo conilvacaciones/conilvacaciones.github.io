@@ -24,15 +24,18 @@ function normKey(s) {
     .toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 function decode(s) {
-  return s.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#x27;/g, "'");
+  const named = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", larr: "←", rarr: "→", hellip: "…", mdash: "—", ndash: "–", middot: "·", copy: "©", laquo: "«", raquo: "»" };
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+    if (e[0] === "#") { const n = e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return isNaN(n) ? m : String.fromCodePoint(n); }
+    return Object.prototype.hasOwnProperty.call(named, e.toLowerCase()) ? named[e.toLowerCase()] : m;
+  });
 }
 function escHtml(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 function escAttr(s) { return escHtml(s).replace(/"/g, "&quot;"); }
 
-function applyPatches(src, patches, label, warnings) {
+function applyPatches(src, patches, label, warnings, silent) {
   for (const [find, repl] of patches) {
-    if (!src.includes(find)) { warnings.push(label + ": no se encontró «" + find.slice(0, 80) + "»"); continue; }
+    if (!src.includes(find)) { if (!silent) warnings.push(label + ": no se encontró «" + find.slice(0, 80) + "»"); continue; }
     src = src.split(find).join(repl);
   }
   return src;
@@ -133,31 +136,46 @@ function runtimeScript(dictionary) {
 `;
 }
 
-function generate(opts) {
-  const ROOT = opts.REPO_ROOT, SITE = opts.SITE_URL;
-  const warnings = [];
-  const dict = JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", "en.json"), "utf-8"));
+function stripTags(h) { return String(h).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(); }
+
+function makeLookup(dict, useData) {
   const htmlDict = dict.html;
-  const dataDict = Object.assign({}, dict.data, htmlDict);
-  const normHtml = {};
-  for (const [k, v] of Object.entries(dataDict)) normHtml[normKey(k)] = v;
+  const normAll = {};
+  for (const [k, v] of Object.entries(Object.assign({}, dict.data, htmlDict))) normAll[normKey(k)] = v;
+  const normKeys = Object.keys(normAll);
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  return function lookup(raw) {
+    const key = decode(raw).replace(/\s+/g, " ").trim();
+    if (has(htmlDict, key)) return htmlDict[key];
+    if (!useData) return undefined;
+    const nk = normKey(key);
+    if (has(normAll, nk)) return normAll[nk];
+    // textos recortados con «…» (meta descripciones y datos estructurados): se busca por el principio
+    if (/…$/.test(key) && key.length >= 40) {
+      const pre = normKey(key.slice(0, -1));
+      const hit = normKeys.find((k) => k.startsWith(pre));
+      if (hit) return stripTags(normAll[hit]).slice(0, key.length - 1).replace(/\s+\S*$/, "") + "…";
+    }
+    return undefined;
+  };
+}
 
-  const src = fs.readFileSync(path.join(ROOT, "index.html"), "utf-8");
+function translatePage(src, dict, o) {
+  const warnings = o.warnings, untranslated = o.untranslated;
+  const lookup = makeLookup(dict, o.useData);
   const parts = src.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->)/);
-  const untranslated = [];
   let inserted = false;
-
   const out = parts.map((p) => {
     if (p.startsWith("<!--") || p.startsWith("<style")) return p;
     if (p.startsWith("<script")) {
       if (/type="application\/ld\+json"/.test(p)) {
         const m = p.match(/^(<script[^>]*>)([\s\S]*?)(<\/script>)$/);
         try {
-          const walk = (o) => {
-            if (typeof o === "string") { const k = normKey(o); return normHtml[k] !== undefined ? normHtml[k] : o; }
-            if (Array.isArray(o)) return o.map(walk);
-            if (o && typeof o === "object") { const r = {}; for (const key of Object.keys(o)) r[key] = key === "inLanguage" ? "en" : walk(o[key]); return r; }
-            return o;
+          const walk = (v) => {
+            if (typeof v === "string") { const t = lookup(v); return t !== undefined ? t : v; }
+            if (Array.isArray(v)) return v.map(walk);
+            if (v && typeof v === "object") { const r = {}; for (const key of Object.keys(v)) r[key] = key === "inLanguage" ? "en" : walk(v[key]); return r; }
+            return v;
           };
           return m[1] + JSON.stringify(walk(JSON.parse(m[2]))).replace(/</g, "\\u003c") + m[3];
         } catch (e) { warnings.push("JSON-LD no traducido: " + e.message); return p; }
@@ -168,65 +186,105 @@ function generate(opts) {
       }
       if (p.includes("window.supabase.createClient")) {
         inserted = true;
-        return '<script src="/en/i18n.js"></script>\n' + applyPatches(p, dict.js, "portada", warnings);
+        let js = applyPatches(p, dict.js, o.label, warnings, !!o.extraJs);
+        if (o.extraJs) js = applyPatches(js, o.extraJs, o.label, warnings, false);
+        return '<script src="/en/i18n.js"></script>\n' + js;
       }
       return p;
     }
-    // HTML normal: textos entre etiquetas y atributos con texto visible
     let h = p.replace(/>([^<>]+)</g, (m, text) => {
       const key = decode(text).replace(/\s+/g, " ").trim();
       if (!key) return m;
-      if (Object.prototype.hasOwnProperty.call(htmlDict, key)) {
+      const t = lookup(text);
+      if (t !== undefined) {
         const lead = (text.match(/^\s*/) || [""])[0], trail = (text.match(/\s*$/) || [""])[0];
-        return ">" + lead + escHtml(htmlDict[key]) + trail + "<";
+        return ">" + lead + escHtml(stripTags(t) === t ? t : t) + trail + "<";
       }
       if (/[A-Za-zÁ-ú]{3}/.test(key) && SPANISH_HINT.test(key)) untranslated.push(key);
       return m;
     });
     h = h.replace(/\b(alt|title|placeholder|aria-label|content)="([^"]*)"/g, (m, attr, val) => {
-      const key = decode(val).replace(/\s+/g, " ").trim();
-      return Object.prototype.hasOwnProperty.call(htmlDict, key) ? attr + '="' + escAttr(htmlDict[key]) + '"' : m;
+      const t = lookup(val);
+      return t !== undefined ? attr + '="' + escAttr(stripTags(t)) + '"' : m;
     });
     h = h.replace(/<title([^>]*)>([\s\S]*?)<\/title>/, (m, a, t) => {
-      const key = decode(t).replace(/\s+/g, " ").trim();
-      return Object.prototype.hasOwnProperty.call(htmlDict, key) ? "<title" + a + ">" + escHtml(htmlDict[key]) + "</title>" : m;
+      const r = lookup(t);
+      return r !== undefined ? "<title" + a + ">" + escHtml(stripTags(r)) + "</title>" : m;
     });
-    h = h.split('href="/"').join('href="/en/"');
     return h;
   });
-  if (!inserted) warnings.push("No se encontró el script principal de la portada");
-
+  if (!inserted) warnings.push(o.label + ": no se encontró el script principal");
   let html = out.join("");
-  html = applyPatches(html, dict.htmlPatches || [], "html", warnings);
-  const url = SITE + "/en/";
+  html = applyPatches(html, dict.htmlPatches || [], o.label, warnings, !!o.silentHtml);
+  // enlaces internos a la portada en inglés
+  html = html.split('href="/"').join('href="/en/"').split('href="/#').join('href="/en/#');
+  return html;
+}
+
+function finalize(html, SITE, urlEn, urlEs) {
   html = html.replace('<html lang="es">', '<html lang="en">')
     .replace(/<meta property="og:locale" content="es_ES">/, '<meta property="og:locale" content="en_GB">')
-    .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + url + '">')
-    .replace(/<link rel="canonical" href="[^"]*">/,
-      '<link rel="canonical" href="' + url + '">\n' +
-      '<link rel="alternate" hreflang="es" href="' + SITE + '/">\n' +
-      '<link rel="alternate" hreflang="en" href="' + url + '">\n' +
-      '<link rel="alternate" hreflang="x-default" href="' + SITE + '/">');
+    .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + urlEn + '">')
+    .replace(/<link rel="canonical"([^>]*?)href="[^"]*">/, (m, mid) =>
+      '<link rel="canonical"' + mid + 'href="' + urlEn + '">\n' +
+      '<link rel="alternate" hreflang="es" href="' + urlEs + '">\n' +
+      '<link rel="alternate" hreflang="en" href="' + urlEn + '">\n' +
+      '<link rel="alternate" hreflang="x-default" href="' + urlEs + '">');
   html = html.replace(/<meta name="robots"[^>]*>\s*/g, "");
   if (!PUBLIC) html = html.replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>');
+  return html;
+}
 
+function generate(opts) {
+  const ROOT = opts.REPO_ROOT, SITE = opts.SITE_URL;
+  const warnings = [];
+  const dict = JSON.parse(fs.readFileSync(path.join(ROOT, "i18n", "en.json"), "utf-8"));
+  const untranslated = [];
   const enDir = path.join(ROOT, "en");
-  fs.mkdirSync(enDir, { recursive: true });
-  const write = (name, content) => {
-    const f = path.join(enDir, name);
-    const prev = fs.existsSync(f) ? fs.readFileSync(f, "utf-8") : null;
-    if (prev !== content) { fs.writeFileSync(f, content, "utf-8"); return true; }
-    return false;
-  };
   let changed = 0;
-  if (write("index.html", html)) changed++;
-  if (write("i18n.js", runtimeScript(dataDict))) changed++;
+  const write = (rel, content) => {
+    const f = path.join(enDir, rel);
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    const prev = fs.existsSync(f) ? fs.readFileSync(f, "utf-8") : null;
+    if (prev !== content) { fs.writeFileSync(f, content, "utf-8"); changed++; }
+  };
+
+  // Portada
+  const home = translatePage(fs.readFileSync(path.join(ROOT, "index.html"), "utf-8"), dict,
+    { label: "portada", warnings, untranslated, useData: false });
+  write("index.html", finalize(home, SITE, SITE + "/en/", SITE + "/"));
+
+  // Fichas de vivienda: se parte de las páginas en español ya generadas en /viviendas/<slug>/
+  const vivDir = path.join(ROOT, "viviendas");
+  const slugs = [];
+  if (fs.existsSync(vivDir)) {
+    for (const d of fs.readdirSync(vivDir, { withFileTypes: true })) {
+      const f = path.join(vivDir, d.name, "index.html");
+      if (!d.isDirectory() || !fs.existsSync(f)) continue;
+      slugs.push(d.name);
+      const page = translatePage(fs.readFileSync(f, "utf-8"), dict,
+        { label: "ficha " + d.name, warnings, untranslated, useData: true, extraJs: dict.viv || [], silentHtml: true });
+      write("viviendas/" + d.name + "/index.html",
+        finalize(page, SITE, SITE + "/en/viviendas/" + d.name + "/", SITE + "/viviendas/" + d.name + "/"));
+    }
+  }
+  // quitar fichas en inglés de viviendas que ya no existen
+  const enViv = path.join(enDir, "viviendas");
+  if (fs.existsSync(enViv)) {
+    for (const d of fs.readdirSync(enViv, { withFileTypes: true })) {
+      if (d.isDirectory() && !slugs.includes(d.name)) { fs.rmSync(path.join(enViv, d.name), { recursive: true, force: true }); changed++; }
+    }
+  }
+
+  // Runtime de traducción de datos y scripts auxiliares
+  const normAll = Object.assign({}, dict.data, dict.html);
+  write("i18n.js", runtimeScript(normAll));
   const aux = [["filtros.js", path.join(ROOT, "casas-conil", "filtros.js"), dict.filtros], ["alerta-disponibilidad.js", path.join(ROOT, "alerta-disponibilidad.js"), dict.alerta]];
   for (const [name, file, patches] of aux) {
     if (!fs.existsSync(file)) { warnings.push("Falta " + file); continue; }
-    if (write(name, applyPatches(fs.readFileSync(file, "utf-8"), patches, name, warnings))) changed++;
+    write(name, applyPatches(fs.readFileSync(file, "utf-8"), patches, name, warnings));
   }
-  return { changed, warnings, untranslated: [...new Set(untranslated)] };
+  return { changed, warnings, untranslated: [...new Set(untranslated)], fichas: slugs.length };
 }
 
 module.exports = { generate, normKey };
