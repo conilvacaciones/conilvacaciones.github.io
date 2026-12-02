@@ -1,4 +1,98 @@
 {
+ "viv": [
+  [
+   "h.bathrooms+' baños</span>'",
+   "h.bathrooms+(h.bathrooms==1?' bathroom':' bathrooms')+'</span>'"
+  ],
+  [
+   "<span class=\"from\">desde</span>",
+   "<span class=\"from\">from</span>"
+  ],
+  [
+   "<span> / semana</span>",
+   "<span> / week</span>"
+  ],
+  [
+   "No hemos encontrado esta vivienda. Puede que ya no esté disponible.",
+   "We couldn’t find this home. It may no longer be available."
+  ],
+  [
+   "btn-primary\">Ver todas las casas</a>",
+   "btn-primary\">View all homes</a>"
+  ],
+  [
+   "open ? \"Leer más \" : \"Leer menos \"",
+   "open ? \"Read more \" : \"Read less \""
+  ],
+  [
+   "\"Ver las \" + photoUrls.length + \" fotos\"",
+   "\"View all \" + photoUrls.length + \" photos\""
+  ],
+  [
+   "<span class=\"share-label\">Compartir</span>",
+   "<span class=\"share-label\">Share</span>"
+  ],
+  [
+   "Compartir en X (Twitter)",
+   "Share on X (Twitter)"
+  ],
+  [
+   "aria-label=\"Compartir en X\"",
+   "aria-label=\"Share on X\""
+  ],
+  [
+   "Compartir en WhatsApp",
+   "Share on WhatsApp"
+  ],
+  [
+   "Compartir en Facebook",
+   "Share on Facebook"
+  ],
+  [
+   "Compartir por email",
+   "Share by email"
+  ],
+  [
+   "Copiar enlace",
+   "Copy link"
+  ],
+  [
+   " es una vivienda vacacional en Conil de la Frontera. ",
+   " is a holiday home in Conil de la Frontera. "
+  ],
+  [
+   "\"Alquiler de \"",
+   "\"Holiday rental: \""
+  ],
+  [
+   ", vivienda vacacional en Conil de la Frontera. Trato directo con el propietario, sin agencias.",
+   ", holiday home in Conil de la Frontera. Direct contact with the owner, no agencies."
+  ],
+  [
+   ", vivienda vacacional en Conil de la Frontera. ",
+   ", holiday home in Conil de la Frontera. "
+  ],
+  [
+   "\"Fotos, precio, servicios y disponibilidad. Reserva directa con el propietario.\"",
+   "\"Photos, price, amenities and availability. Book directly with the owner.\""
+  ],
+  [
+   "Vivienda vacacional en Conil de la Frontera. Consulta disponibilidad y contacta directamente con el propietario a través de Conil Vacaciones.",
+   "Holiday home in Conil de la Frontera. Check availability and contact the owner directly through Conil Vacaciones."
+  ],
+  [
+   "\" % OFERTA\"",
+   "\" % OFF\""
+  ],
+  [
+   "\"⏳ Termina en \" + dias + (dias===1?\" día\":\" días\")",
+   "\"⏳ Ends in \" + dias + (dias===1?\" day\":\" days\")"
+  ],
+  [
+   "\"https://conilvacaciones.github.io/viviendas/\"",
+   "\"https://conilvacaciones.github.io/en/viviendas/\""
+  ]
+ ],
  "html": {
   "Alquiler vacacional en Conil: casas con piscina privada | Conil Vacaciones": "Holiday homes in Conil with private pool | Conil Vacaciones",
   "Alquiler de casas y apartamentos vacacionales en Conil de la Frontera: con piscina privada, que admiten mascotas y cerca de la playa. Reserva con el propietario.": "Holiday houses and apartments in Conil de la Frontera: with private pool, pet-friendly and close to the beach. Book directly with the owner.",
@@ -145,7 +239,69 @@
   "¡Gracias por tu opinión! Quedará visible en cuanto la revisemos.": "Thank you for your review! It will be visible as soon as we have checked it.",
   "Cerrar": "Close",
   "Mes anterior": "Previous month",
-  "Mes siguiente": "Next month"
+  "Mes siguiente": "Next month",
+  "Detalle de vivienda · Conil Vacaciones": "Home details · Conil Vacaciones",
+  "Vivienda vacacional en Conil de la Frontera, Cádiz. Fotos, precio, servicios y disponibilidad. Consulta y reserva directamente con el propietario.": "Holiday home in Conil de la Frontera, Cádiz. Photos, price, amenities and availability. Enquire and book directly with the owner.",
+  "Vivienda en Conil de la Frontera · Conil Vacaciones": "Home in Conil de la Frontera · Conil Vacaciones",
+  "Vivienda vacacional en Conil de la Frontera. Consulta disponibilidad y contacta directamente con el propietario a través de Conil Vacaciones.": "Holiday home in Conil de la Frontera. Check availability and contact the owner directly through Conil Vacaciones.",
+  "← Volver a todas las casas": "← Back to all homes",
+  "Guardar": "Save",
+  "Guardada": "Saved",
+  "Ver disponibilidad": "Check availability",
+  "Sobre la casa": "About the home",
+  "Leer más": "Read more",
+  "Qué ofrece": "What it offers",
+  "No se realiza ningún cobro aquí: al consultar, hablamos contigo para confirmar la disponibilidad y las condiciones. La reserva se hace pagando el depósito directamente al propietario.": "No payment is taken here: when you enquire, we speak with you to confirm availability and conditions. The booking is made by paying the deposit directly to the owner.",
+  "Antes de reservar": "Before booking",
+  "Cómo funciona la reserva": "How booking works",
+  "Trato directo": "Direct contact",
+  "Tu consulta nos llega a nosotros y hablamos todo contigo: dudas, fechas y condiciones.": "Your enquiry comes straight to us and we sort everything out with you: questions, dates and conditions.",
+  "Reserva con el propietario": "Book with the owner",
+  "El primer pago, para reservar, se hace directamente al propietario, nunca a través de esta web.": "The first payment, to secure the booking, is made directly to the owner, never through this website.",
+  "Llaves y atención": "Keys and support",
+  "El propietario es responsable del alojamiento: llaves, limpieza y atención durante la estancia.": "The owner is responsible for the accommodation: keys, cleaning and support during your stay.",
+  "Confianza y normas": "Trust and house rules",
+  "Confianza": "Trust",
+  "Propietarios particulares.": "Private owners.",
+  "Dirección verificada.": "Verified address.",
+  "Fotos y vídeo hechos por nosotros, para que lo que ves sea lo que hay.": "Photos and video taken by us, so that what you see is what you get.",
+  "Limpieza a cargo del propietario.": "Cleaning handled by the owner.",
+  "Normas": "House rules",
+  "La vivienda debe entregarse en las mismas condiciones en que se recibió.": "The home must be handed back in the same condition in which it was received.",
+  "No se puede superar el número máximo de huéspedes indicado en la ficha.": "The maximum number of guests shown on the listing must not be exceeded.",
+  "Si la vivienda no admite mascotas, tampoco se admiten en visitas.": "If the home doesn’t accept pets, they are not allowed for visits either.",
+  "No se permite fumar dentro de la vivienda.": "Smoking is not allowed inside the home.",
+  "Cualquier daño o desperfecto lo asume el huésped.": "Any damage or breakage is the guest’s responsibility.",
+  "Respeta a los vecinos y las zonas comunes, si las hay.": "Please respect your neighbours and any shared areas.",
+  "No se admiten fiestas.": "Parties are not allowed.",
+  "Música baja a partir de las 00:00 h.": "Keep music low from 00:00.",
+  "Depósito y cancelación": "Deposit and cancellation",
+  "Depósito y pago": "Deposit and payment",
+  "Para reservar se abona un depósito o señal directamente al propietario, nunca a través de esta web.": "To book, a deposit is paid directly to the owner, never through this website.",
+  "La reserva queda confirmada cuando el propietario recibe el depósito.": "The booking is confirmed when the owner receives the deposit.",
+  "El resto del alquiler se paga a la llegada.": "The rest of the rent is paid on arrival.",
+  "Política de cancelación": "Cancellation policy",
+  "Más de 30 días antes de la llegada:": "More than 30 days before arrival:",
+  "se devuelve el 100 % del depósito.": "100% of the deposit is refunded.",
+  "Menos de 30 días antes de la llegada:": "Less than 30 days before arrival:",
+  "no se devuelve el depósito.": "the deposit is not refunded.",
+  "Para cancelar, escríbenos por WhatsApp o por email.": "To cancel, write to us on WhatsApp or by email.",
+  "Ver la política completa": "See the full policy",
+  "Galería de fotos": "Photo gallery",
+  "Foto anterior": "Previous photo",
+  "Foto siguiente": "Next photo",
+  "Guardar como favorita": "Save as favourite",
+  "Vivienda vacacional en Conil de la Frontera": "Holiday home in Conil de la Frontera",
+  "Te ponemos en contacto directamente con quienes ofrecen tu próximo alojamiento vacacional en Conil de la Frontera: playa, pueblo blanco y atardeceres sin prisa, sin agencias tradicionales de por medio.": "We put you in direct contact with the people offering your next holiday accommodation in Conil de la Frontera: beach, white village and unhurried sunsets, with no traditional agencies in between.",
+  "Elige una casa para ver todas las fotos, la información completa y el calendario de disponibilidad.": "Choose a home to see all the photos, full information and the availability calendar.",
+  "Dinos tus fechas, cuántos sois y qué necesitáis, y te recomendamos las casas que mejor encajan.": "Tell us your dates, how many of you there are and what you need, and we’ll recommend the homes that suit you best.",
+  "Piscina": "Pool",
+  "Se admiten mascotas": "Pets allowed",
+  "Jardín / terraza": "Garden / terrace",
+  "Aire acondicionado": "Air conditioning",
+  "Buscar y recomendar": "Search and recommend",
+  "Ver todas las casas": "View all homes",
+  "¿Hablamos y cerramos tu reserva?": "Shall we talk and confirm your booking?"
  },
  "htmlPatches": [
   [
@@ -777,6 +933,18 @@
   [
    "var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);",
    "var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); if(window.CV_I18N){ sb = window.CV_I18N.wrap(sb); }"
+  ],
+  [
+   "Quitar de favoritos",
+   "Remove from favourites"
+  ],
+  [
+   "Guardar como favorita",
+   "Save as favourite"
+  ],
+  [
+   "\"/viviendas/\"+encodeURIComponent(slugOrId)+\"/\"",
+   "\"/en/viviendas/\"+encodeURIComponent(slugOrId)+\"/\""
   ]
  ],
  "data": {
@@ -1028,7 +1196,67 @@
   "¡Gracias por tu opinión! Quedará visible en cuanto la revisemos.": "Thank you for your review! It will be visible as soon as we have checked it.",
   "Cerrar": "Close",
   "Mes anterior": "Previous month",
-  "Mes siguiente": "Next month"
+  "Mes siguiente": "Next month",
+  "Detalle de vivienda · Conil Vacaciones": "Home details · Conil Vacaciones",
+  "Vivienda vacacional en Conil de la Frontera, Cádiz. Fotos, precio, servicios y disponibilidad. Consulta y reserva directamente con el propietario.": "Holiday home in Conil de la Frontera, Cádiz. Photos, price, amenities and availability. Enquire and book directly with the owner.",
+  "Vivienda en Conil de la Frontera · Conil Vacaciones": "Home in Conil de la Frontera · Conil Vacaciones",
+  "Vivienda vacacional en Conil de la Frontera. Consulta disponibilidad y contacta directamente con el propietario a través de Conil Vacaciones.": "Holiday home in Conil de la Frontera. Check availability and contact the owner directly through Conil Vacaciones.",
+  "← Volver a todas las casas": "← Back to all homes",
+  "Guardar": "Save",
+  "Guardada": "Saved",
+  "Ver disponibilidad": "Check availability",
+  "Sobre la casa": "About the home",
+  "Leer más": "Read more",
+  "Qué ofrece": "What it offers",
+  "No se realiza ningún cobro aquí: al consultar, hablamos contigo para confirmar la disponibilidad y las condiciones. La reserva se hace pagando el depósito directamente al propietario.": "No payment is taken here: when you enquire, we speak with you to confirm availability and conditions. The booking is made by paying the deposit directly to the owner.",
+  "Antes de reservar": "Before booking",
+  "Cómo funciona la reserva": "How booking works",
+  "Trato directo": "Direct contact",
+  "Tu consulta nos llega a nosotros y hablamos todo contigo: dudas, fechas y condiciones.": "Your enquiry comes straight to us and we sort everything out with you: questions, dates and conditions.",
+  "Reserva con el propietario": "Book with the owner",
+  "El primer pago, para reservar, se hace directamente al propietario, nunca a través de esta web.": "The first payment, to secure the booking, is made directly to the owner, never through this website.",
+  "Llaves y atención": "Keys and support",
+  "El propietario es responsable del alojamiento: llaves, limpieza y atención durante la estancia.": "The owner is responsible for the accommodation: keys, cleaning and support during your stay.",
+  "Confianza y normas": "Trust and house rules",
+  "Confianza": "Trust",
+  "Propietarios particulares.": "Private owners.",
+  "Dirección verificada.": "Verified address.",
+  "Fotos y vídeo hechos por nosotros, para que lo que ves sea lo que hay.": "Photos and video taken by us, so that what you see is what you get.",
+  "Limpieza a cargo del propietario.": "Cleaning handled by the owner.",
+  "Normas": "House rules",
+  "La vivienda debe entregarse en las mismas condiciones en que se recibió.": "The home must be handed back in the same condition in which it was received.",
+  "No se puede superar el número máximo de huéspedes indicado en la ficha.": "The maximum number of guests shown on the listing must not be exceeded.",
+  "Si la vivienda no admite mascotas, tampoco se admiten en visitas.": "If the home doesn’t accept pets, they are not allowed for visits either.",
+  "No se permite fumar dentro de la vivienda.": "Smoking is not allowed inside the home.",
+  "Cualquier daño o desperfecto lo asume el huésped.": "Any damage or breakage is the guest’s responsibility.",
+  "Respeta a los vecinos y las zonas comunes, si las hay.": "Please respect your neighbours and any shared areas.",
+  "No se admiten fiestas.": "Parties are not allowed.",
+  "Música baja a partir de las 00:00 h.": "Keep music low from 00:00.",
+  "Depósito y cancelación": "Deposit and cancellation",
+  "Depósito y pago": "Deposit and payment",
+  "Para reservar se abona un depósito o señal directamente al propietario, nunca a través de esta web.": "To book, a deposit is paid directly to the owner, never through this website.",
+  "La reserva queda confirmada cuando el propietario recibe el depósito.": "The booking is confirmed when the owner receives the deposit.",
+  "El resto del alquiler se paga a la llegada.": "The rest of the rent is paid on arrival.",
+  "Política de cancelación": "Cancellation policy",
+  "Más de 30 días antes de la llegada:": "More than 30 days before arrival:",
+  "se devuelve el 100 % del depósito.": "100% of the deposit is refunded.",
+  "Menos de 30 días antes de la llegada:": "Less than 30 days before arrival:",
+  "no se devuelve el depósito.": "the deposit is not refunded.",
+  "Para cancelar, escríbenos por WhatsApp o por email.": "To cancel, write to us on WhatsApp or by email.",
+  "Ver la política completa": "See the full policy",
+  "Galería de fotos": "Photo gallery",
+  "Foto anterior": "Previous photo",
+  "Foto siguiente": "Next photo",
+  "Guardar como favorita": "Save as favourite",
+  "Vivienda vacacional en Conil de la Frontera": "Holiday home in Conil de la Frontera",
+  "Te ponemos en contacto directamente con quienes ofrecen tu próximo alojamiento vacacional en Conil de la Frontera: playa, pueblo blanco y atardeceres sin prisa, sin agencias tradicionales de por medio.": "We put you in direct contact with the people offering your next holiday accommodation in Conil de la Frontera: beach, white village and unhurried sunsets, with no traditional agencies in between.",
+  "Elige una casa para ver todas las fotos, la información completa y el calendario de disponibilidad.": "Choose a home to see all the photos, full information and the availability calendar.",
+  "Dinos tus fechas, cuántos sois y qué necesitáis, y te recomendamos las casas que mejor encajan.": "Tell us your dates, how many of you there are and what you need, and we’ll recommend the homes that suit you best.",
+  "Piscina": "Pool",
+  "Jardín / terraza": "Garden / terrace",
+  "Buscar y recomendar": "Search and recommend",
+  "Ver todas las casas": "View all homes",
+  "¿Hablamos y cerramos tu reserva?": "Shall we talk and confirm your booking?"
  },
  "filtros": [
   [
