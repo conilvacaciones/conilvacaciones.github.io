@@ -17,7 +17,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const PUBLIC = false; // pasar a true cuando la versión en inglés esté lista para publicarse
+const PUBLIC = true; // pasar a true cuando la versión en inglés esté lista para publicarse
 
 function normKey(s) {
   return String(s).replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim()
