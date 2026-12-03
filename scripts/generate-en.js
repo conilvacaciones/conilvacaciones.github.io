@@ -216,6 +216,17 @@ function translatePage(src, dict, o) {
   if (!inserted) warnings.push(o.label + ": no se encontró el script principal");
   let html = out.join("");
   html = applyPatches(html, dict.htmlPatches || [], o.label, warnings, !!o.silentHtml);
+  // Secciones de la portada que enlazan a contenido que todavía no existe en inglés
+  if (o.isHome) {
+    for (const id of ["quehacer", "playas", "anunciateBanner"]) {
+      html = html.replace(new RegExp('<section[^>]*\\bid="' + id + '"[^>]*>[\\s\\S]*?</section>\\s*'), "");
+    }
+  }
+  // Enlaces del menú y del pie a páginas sin versión en inglés: se quitan (el listado de casas es la sección de la portada)
+  html = html
+    .replace(/<li>\s*<a href="\/(?:blog|anunciate-con-nosotros|quienes-somos)\/">[^<]*<\/a>\s*<\/li>\s*/g, "")
+    .replace(/^[ \t]*<a href="\/(?:blog|anunciate-con-nosotros|quienes-somos)\/">[^<]*<\/a>[ \t]*\n/gm, "")
+    .split('href="/casas-conil/"').join('href="/en/#viviendas"');
   // enlaces internos a la portada en inglés
   html = html.split('href="/"').join('href="/en/"').split('href="/#').join('href="/en/#');
   return html;
@@ -230,6 +241,7 @@ function finalize(html, SITE, urlEn, urlEs) {
       '<link rel="alternate" hreflang="es" href="' + urlEs + '">\n' +
       '<link rel="alternate" hreflang="en" href="' + urlEn + '">\n' +
       '<link rel="alternate" hreflang="x-default" href="' + urlEs + '">');
+  if (!html.includes("/lang-switch.js")) html = html.replace("</body>", '<script src="/lang-switch.js" defer></script>\n</body>');
   html = html.replace(/<meta name="robots"[^>]*>\s*/g, "");
   if (!PUBLIC) html = html.replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>');
   return html;
@@ -249,9 +261,20 @@ function generate(opts) {
     if (prev !== content) { fs.writeFileSync(f, content, "utf-8"); changed++; }
   };
 
+  // Al publicar, la portada en español necesita cargar el selector de idioma (se añade una sola vez)
+  if (PUBLIC) {
+    const idx = path.join(ROOT, "index.html");
+    const cur = fs.readFileSync(idx, "utf-8");
+    if (!cur.includes("/lang-switch.js") && cur.includes("</body>")) {
+      const k = cur.lastIndexOf("</body>");
+      fs.writeFileSync(idx, cur.slice(0, k) + '<script src="/lang-switch.js" defer></script>\n' + cur.slice(k), "utf-8");
+      changed++;
+    }
+  }
+
   // Portada
   const home = translatePage(fs.readFileSync(path.join(ROOT, "index.html"), "utf-8"), dict,
-    { label: "portada", warnings, untranslated, useData: false });
+    { label: "portada", warnings, untranslated, useData: false, isHome: true });
   write("index.html", finalize(home, SITE, SITE + "/en/", SITE + "/"));
 
   // Fichas de vivienda: se parte de las páginas en español ya generadas en /viviendas/<slug>/
@@ -287,4 +310,4 @@ function generate(opts) {
   return { changed, warnings, untranslated: [...new Set(untranslated)], fichas: slugs.length };
 }
 
-module.exports = { generate, normKey };
+module.exports = { generate, normKey, PUBLIC };

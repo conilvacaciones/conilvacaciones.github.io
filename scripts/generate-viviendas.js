@@ -90,6 +90,9 @@ function discoverBeachPages() {
 }
 
 const casasFiltros = require("./casas-filtros");
+// ¿Está publicada la versión en inglés? (se decide en scripts/generate-en.js)
+let EN_PUBLIC = false;
+try { EN_PUBLIC = !!require("./generate-en").PUBLIC; } catch (e) { /* sin versión en inglés */ }
 let CASAS_FILTROS_URLS = [];
 
 const SLUG_PATTERN = /^[a-z0-9-]+$/;
@@ -514,6 +517,10 @@ function buildPageContent(template, vivienda) {
     );
   }
 
+  if (EN_PUBLIC && !html.includes("/lang-switch.js")) {
+    html = html.replace("</body>", '<script src="/lang-switch.js" defer></script>\n</body>');
+  }
+
   return html;
 }
 
@@ -686,22 +693,33 @@ function buildBlogPageContent(template, post) {
 }
 
 function buildSitemap(viviendas, blogPosts) {
-  const staticEntries = STATIC_PAGES.concat(discoverBeachPages()).map(
-    (p) => `  <url>\n    <loc>${escapeAttr(p.loc)}</loc>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`
-  );
-  const viviendaEntries = viviendas.map((v) => {
-    const loc = `${SITE_URL}/viviendas/${encodeURIComponent(v.slug)}/`;
-    return `  <url>\n    <loc>${escapeAttr(loc)}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`;
-  });
-  const blogEntries = (blogPosts || []).map((p) => {
-    const loc = `${SITE_URL}/blog/${encodeURIComponent(p.slug)}/`;
-    return `  <url>\n    <loc>${escapeAttr(loc)}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`;
-  });
-  const filtroEntries = (CASAS_FILTROS_URLS || []).map(
-    (p) => `  <url>\n    <loc>${escapeAttr(p.loc)}</loc>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`
-  );
+  const alt = (es, en) => EN_PUBLIC
+    ? `\n    <xhtml:link rel="alternate" hreflang="es" href="${escapeAttr(es)}"/>` +
+      `\n    <xhtml:link rel="alternate" hreflang="en" href="${escapeAttr(en)}"/>` +
+      `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeAttr(es)}"/>`
+    : "";
+  const entry = (loc, changefreq, priority, extra) =>
+    `  <url>\n    <loc>${escapeAttr(loc)}</loc>${extra || ""}\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+  const staticEntries = [];
+  for (const p of STATIC_PAGES.concat(discoverBeachPages())) {
+    if (p.loc === `${SITE_URL}/`) {
+      staticEntries.push(entry(p.loc, p.changefreq, p.priority, alt(p.loc, `${SITE_URL}/en/`)));
+      if (EN_PUBLIC) staticEntries.push(entry(`${SITE_URL}/en/`, p.changefreq, p.priority, alt(p.loc, `${SITE_URL}/en/`)));
+    } else {
+      staticEntries.push(entry(p.loc, p.changefreq, p.priority));
+    }
+  }
+  const viviendaEntries = [];
+  for (const v of viviendas) {
+    const es = `${SITE_URL}/viviendas/${encodeURIComponent(v.slug)}/`;
+    const en = `${SITE_URL}/en/viviendas/${encodeURIComponent(v.slug)}/`;
+    viviendaEntries.push(entry(es, "weekly", "0.9", alt(es, en)));
+    if (EN_PUBLIC) viviendaEntries.push(entry(en, "weekly", "0.9", alt(es, en)));
+  }
+  const blogEntries = (blogPosts || []).map((p) => entry(`${SITE_URL}/blog/${encodeURIComponent(p.slug)}/`, "monthly", "0.7"));
+  const filtroEntries = (CASAS_FILTROS_URLS || []).map((p) => entry(p.loc, p.changefreq, p.priority));
   const entries = staticEntries.concat(viviendaEntries).concat(filtroEntries).concat(blogEntries).join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries}\n</urlset>\n`;
 }
 
 // Genera páginas /dir/<slug>/index.html a partir de una plantilla, y elimina
