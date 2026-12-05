@@ -168,6 +168,22 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://conilvacaciones.github.io/viviendas/apartamento-en-conil-con-piscina-privada/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://conilvacaciones.github.io/viviendas/apartamento-en-conil-con-piscina-privada/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://conilvacaciones.github.io/en/viviendas/apartamento-en-conil-con-piscina-privada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conilvacaciones.github.io/viviendas/apartamento-en-conil-con-piscina-privada/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://conilvacaciones.github.io/en/viviendas/apartamento-en-conil-con-piscina-privada/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://conilvacaciones.github.io/viviendas/apartamento-en-conil-con-piscina-privada/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://conilvacaciones.github.io/en/viviendas/apartamento-en-conil-con-piscina-privada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conilvacaciones.github.io/viviendas/apartamento-en-conil-con-piscina-privada/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://conilvacaciones.github.io/viviendas/casa-los-3-olivos-de-roche/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://conilvacaciones.github.io/viviendas/casa-los-3-olivos-de-roche/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://conilvacaciones.github.io/en/viviendas/casa-los-3-olivos-de-roche/"/>
