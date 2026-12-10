@@ -50,3 +50,55 @@
   }
   if(document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
+
+/* ------------------------------------------------------------------
+   Anclas del menú (Contacto, Preguntas frecuentes…):
+   1) La cabecera es fija: las secciones necesitan un margen superior para que su título no
+      quede tapado cuando el menú las enseña.
+   2) En las páginas que tienen su propia sección #contacto (p. ej. las fichas de vivienda),
+      «Contacto» baja a ella en vez de saltar a la portada.
+   3) Mientras cargan las casas, las fotos y las reseñas, la página crece y el punto de destino
+      se desplaza: se recoloca unas veces después de cargar (si la persona no ha movido la pantalla).
+   ------------------------------------------------------------------ */
+(function(){
+  try{
+    var st = document.createElement("style");
+    st.textContent = "section[id],#contacto{scroll-margin-top:84px;}";
+    document.head.appendChild(st);
+  }catch(e){}
+
+  function localContact(){
+    if(!document.getElementById("contacto")) return;
+    var as = document.querySelectorAll('a[href="/#contacto"],a[href="/en/#contacto"]');
+    for(var i=0;i<as.length;i++) as[i].setAttribute("href","#contacto");
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", localContact);
+  else localContact();
+
+  var lastInput = 0;
+  ["wheel","touchstart","keydown","mousedown"].forEach(function(ev){
+    addEventListener(ev, function(){ lastInput = Date.now(); }, { passive:true });
+  });
+
+  function go(hash){
+    var el;
+    try{ el = document.getElementById(decodeURIComponent(hash.replace(/^#/,""))); }catch(e){ return; }
+    if(!el) return;
+    var mt = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - mt;
+    var html = document.documentElement, prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
+    window.scrollTo(0, Math.max(0, top));
+    html.style.scrollBehavior = prev;
+  }
+  function arm(hash, delays){
+    if(!hash || hash.length < 2) return;
+    var t0 = Date.now();
+    delays.forEach(function(ms){
+      setTimeout(function(){ if(lastInput > t0) return; go(hash); }, ms);
+    });
+  }
+  arm(location.hash, [250, 800, 1600, 2800, 4500]);
+  addEventListener("load", function(){ arm(location.hash, [60, 900]); });
+  addEventListener("hashchange", function(){ arm(location.hash, [1100, 2200, 3600]); });
+})();
