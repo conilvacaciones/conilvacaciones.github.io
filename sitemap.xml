@@ -200,22 +200,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://conilvacaciones.github.io/viviendas/casa-vacacional-con-piscina/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://conilvacaciones.github.io/viviendas/casa-vacacional-con-piscina/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://conilvacaciones.github.io/en/viviendas/casa-vacacional-con-piscina/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://conilvacaciones.github.io/viviendas/casa-vacacional-con-piscina/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://conilvacaciones.github.io/en/viviendas/casa-vacacional-con-piscina/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://conilvacaciones.github.io/viviendas/casa-vacacional-con-piscina/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://conilvacaciones.github.io/en/viviendas/casa-vacacional-con-piscina/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://conilvacaciones.github.io/viviendas/casa-vacacional-con-piscina/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://conilvacaciones.github.io/viviendas/casita-vacacional-con-piscina/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://conilvacaciones.github.io/viviendas/casita-vacacional-con-piscina/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://conilvacaciones.github.io/en/viviendas/casita-vacacional-con-piscina/"/>
@@ -228,6 +212,22 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://conilvacaciones.github.io/viviendas/casita-vacacional-con-piscina/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://conilvacaciones.github.io/en/viviendas/casita-vacacional-con-piscina/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://conilvacaciones.github.io/viviendas/casita-vacacional-con-piscina/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://conilvacaciones.github.io/viviendas/casa-vacacional-con-piscina/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://conilvacaciones.github.io/viviendas/casa-vacacional-con-piscina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://conilvacaciones.github.io/en/viviendas/casa-vacacional-con-piscina/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conilvacaciones.github.io/viviendas/casa-vacacional-con-piscina/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://conilvacaciones.github.io/en/viviendas/casa-vacacional-con-piscina/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://conilvacaciones.github.io/viviendas/casa-vacacional-con-piscina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://conilvacaciones.github.io/en/viviendas/casa-vacacional-con-piscina/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conilvacaciones.github.io/viviendas/casa-vacacional-con-piscina/"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
