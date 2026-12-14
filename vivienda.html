@@ -1643,7 +1643,15 @@ function buildViviendaJsonLd(house){
   if(house.bedrooms){
     data.numberOfRooms = house.bedrooms;
   }
-  data.parentOrganization = { "@id": "https://conilvacaciones.github.io/#organization" };
+  // Se incluyen los datos de la empresa completos (no solo la referencia "@id") para que el bloque
+  // de datos estructurados de esta página sea válido por sí solo, sin depender de la portada.
+  data.parentOrganization = {
+    "@type": "Organization",
+    "@id": "https://conilvacaciones.github.io/#organization",
+    "name": "Conil Vacaciones",
+    "url": "https://conilvacaciones.github.io/",
+    "logo": "https://conilvacaciones.github.io/images/og-logo.png"
+  };
   var place = { "@type": "Accommodation" };
   if(house.guests) place.occupancy = { "@type": "QuantitativeValue", "maxValue": house.guests };
   if(house.bedrooms) place.numberOfBedrooms = house.bedrooms;
