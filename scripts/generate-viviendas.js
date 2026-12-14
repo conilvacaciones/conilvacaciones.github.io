@@ -52,12 +52,6 @@ const BLOG_TEMPLATE_PATH = path.join(REPO_ROOT, "blog", "index.html");
 const BLOG_OUTPUT_DIR = path.join(REPO_ROOT, "blog");
 const SITEMAP_PATH = path.join(REPO_ROOT, "sitemap.xml");
 
-// Título genérico del listado /blog/ (≤ 60 caracteres para que Google no lo corte).
-// BLOG_TITLE_OLD es el título anterior: se sigue reconociendo y se sustituye por el nuevo.
-const BLOG_TITLE = "Qué hacer en Conil de la Frontera | Conil Vacaciones";
-const BLOG_TITLE_OLD = "Blog · Conil Vacaciones — Qué hacer y ver en Conil de la Frontera";
-const BLOG_TITLE_RE = "(?:Blog · Conil Vacaciones — Qué hacer y ver en Conil de la Frontera|Qué hacer en Conil de la Frontera \\| Conil Vacaciones)";
-
 // Páginas estáticas del sitio (además de las fichas de vivienda, que se añaden
 // dinámicamente). cambiar aquí si se añade o se quita alguna página fija.
 const STATIC_PAGES = [
@@ -90,9 +84,6 @@ function discoverBeachPages() {
 }
 
 const casasFiltros = require("./casas-filtros");
-// ¿Está publicada la versión en inglés? (se decide en scripts/generate-en.js)
-let EN_PUBLIC = false;
-try { EN_PUBLIC = !!require("./generate-en").PUBLIC; } catch (e) { /* sin versión en inglés */ }
 let CASAS_FILTROS_URLS = [];
 
 const SLUG_PATTERN = /^[a-z0-9-]+$/;
@@ -339,6 +330,17 @@ async function fetchPublishedBlogPosts() {
 
 // ---------- Datos estructurados (JSON-LD) ----------
 const ORG_ID = `${SITE_URL}/#organization`;
+// Datos de la empresa, incluidos tal cual (no solo una referencia "@id") en cada ficha de vivienda y
+// entrada de blog, para que el bloque de datos estructurados de esa página sea válido por sí solo:
+// Google y otros validadores comprueban cada página por separado y no resuelven referencias a datos
+// que solo existen en otra página (la organización completa solo está definida en la portada).
+const ORGANIZATION_REF = {
+  "@type": "Organization",
+  "@id": ORG_ID,
+  name: "Conil Vacaciones",
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/images/og-logo.png`,
+};
 
 function jsonLdScript(obj, id) {
   // "<" escapado para que ningún texto pueda cerrar la etiqueta <script>
@@ -366,7 +368,7 @@ function viviendaLd(v, pageUrl) {
     "@id": `${pageUrl}#alojamiento`,
     name: v.nombre,
     url: pageUrl,
-    parentOrganization: { "@id": ORG_ID },
+    parentOrganization: ORGANIZATION_REF,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Conil de la Frontera",
@@ -415,8 +417,8 @@ function blogPostLd(post, pageUrl) {
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
     headline: truncate(post.titulo, 110),
     inLanguage: "es-ES",
-    author: { "@id": ORG_ID },
-    publisher: { "@id": ORG_ID },
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
   };
   if (post.resumen) data.description = truncate(post.resumen, 300);
   if (post.imagen) data.image = [post.imagen];
@@ -517,10 +519,6 @@ function buildPageContent(template, vivienda) {
     );
   }
 
-  if (EN_PUBLIC && !html.includes("/lang-switch.js")) {
-    html = html.replace("</body>", '<script src="/lang-switch.js" defer></script>\n</body>');
-  }
-
   return html;
 }
 
@@ -572,7 +570,7 @@ function buildBlogPageContent(template, post) {
   const conMarca = `${tituloLimpio} · Conil Vacaciones`;
   const title = tituloLimpio
     ? (/conil vacaciones/i.test(tituloLimpio) || conMarca.length > 65 ? tituloLimpio : conMarca)
-    : BLOG_TITLE;
+    : "Blog · Conil Vacaciones — Qué hacer y ver en Conil de la Frontera";
   const description = truncate(
     post.resumen || "Ideas, playas y planes en Conil de la Frontera contados por quienes vivimos aquí. Descubre qué ver y hacer en la Costa de la Luz, Cádiz.",
     158
@@ -580,11 +578,9 @@ function buildBlogPageContent(template, post) {
   const image = post.imagen;
 
   let html = template;
-  // El texto de guía del listado /blog/ no debe repetirse dentro de cada entrada.
-  html = html.replace(/<!--BLOGINTRO-->[\s\S]*?<!--\/BLOGINTRO-->/, "");
 
   html = html.replace(
-    new RegExp('<title id="pageTitle">' + BLOG_TITLE_RE + '</title>'),
+    /<title id="pageTitle">Blog · Conil Vacaciones — Qué hacer y ver en Conil de la Frontera<\/title>/,
     `<title id="pageTitle">${escapeAttr(title)}</title>`
   );
   html = html.replace(
@@ -596,7 +592,7 @@ function buildBlogPageContent(template, post) {
     `<meta property="og:url" content="${escapeAttr(pageUrl)}">`
   );
   html = html.replace(
-    new RegExp('<meta property="og:title" id="ogTitle" content="' + BLOG_TITLE_RE + '">'),
+    /<meta property="og:title" id="ogTitle" content="Blog · Conil Vacaciones — Qué hacer y ver en Conil de la Frontera">/,
     `<meta property="og:title" id="ogTitle" content="${escapeAttr(title)}">`
   );
   html = html.replace(
@@ -608,7 +604,7 @@ function buildBlogPageContent(template, post) {
     `<meta property="og:image" content="${escapeAttr(image)}">`
   );
   html = html.replace(
-    new RegExp('<meta name="twitter:title" id="twitterTitle" content="' + BLOG_TITLE_RE + '">'),
+    /<meta name="twitter:title" id="twitterTitle" content="Blog · Conil Vacaciones — Qué hacer y ver en Conil de la Frontera">/,
     `<meta name="twitter:title" id="twitterTitle" content="${escapeAttr(title)}">`
   );
   html = html.replace(
@@ -693,33 +689,22 @@ function buildBlogPageContent(template, post) {
 }
 
 function buildSitemap(viviendas, blogPosts) {
-  const alt = (es, en) => EN_PUBLIC
-    ? `\n    <xhtml:link rel="alternate" hreflang="es" href="${escapeAttr(es)}"/>` +
-      `\n    <xhtml:link rel="alternate" hreflang="en" href="${escapeAttr(en)}"/>` +
-      `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeAttr(es)}"/>`
-    : "";
-  const entry = (loc, changefreq, priority, extra) =>
-    `  <url>\n    <loc>${escapeAttr(loc)}</loc>${extra || ""}\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
-  const staticEntries = [];
-  for (const p of STATIC_PAGES.concat(discoverBeachPages())) {
-    if (p.loc === `${SITE_URL}/`) {
-      staticEntries.push(entry(p.loc, p.changefreq, p.priority, alt(p.loc, `${SITE_URL}/en/`)));
-      if (EN_PUBLIC) staticEntries.push(entry(`${SITE_URL}/en/`, p.changefreq, p.priority, alt(p.loc, `${SITE_URL}/en/`)));
-    } else {
-      staticEntries.push(entry(p.loc, p.changefreq, p.priority));
-    }
-  }
-  const viviendaEntries = [];
-  for (const v of viviendas) {
-    const es = `${SITE_URL}/viviendas/${encodeURIComponent(v.slug)}/`;
-    const en = `${SITE_URL}/en/viviendas/${encodeURIComponent(v.slug)}/`;
-    viviendaEntries.push(entry(es, "weekly", "0.9", alt(es, en)));
-    if (EN_PUBLIC) viviendaEntries.push(entry(en, "weekly", "0.9", alt(es, en)));
-  }
-  const blogEntries = (blogPosts || []).map((p) => entry(`${SITE_URL}/blog/${encodeURIComponent(p.slug)}/`, "monthly", "0.7"));
-  const filtroEntries = (CASAS_FILTROS_URLS || []).map((p) => entry(p.loc, p.changefreq, p.priority));
+  const staticEntries = STATIC_PAGES.concat(discoverBeachPages()).map(
+    (p) => `  <url>\n    <loc>${escapeAttr(p.loc)}</loc>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`
+  );
+  const viviendaEntries = viviendas.map((v) => {
+    const loc = `${SITE_URL}/viviendas/${encodeURIComponent(v.slug)}/`;
+    return `  <url>\n    <loc>${escapeAttr(loc)}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`;
+  });
+  const blogEntries = (blogPosts || []).map((p) => {
+    const loc = `${SITE_URL}/blog/${encodeURIComponent(p.slug)}/`;
+    return `  <url>\n    <loc>${escapeAttr(loc)}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`;
+  });
+  const filtroEntries = (CASAS_FILTROS_URLS || []).map(
+    (p) => `  <url>\n    <loc>${escapeAttr(p.loc)}</loc>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`
+  );
   const entries = staticEntries.concat(viviendaEntries).concat(filtroEntries).concat(blogEntries).join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
 }
 
 // Genera páginas /dir/<slug>/index.html a partir de una plantilla, y elimina
@@ -805,9 +790,7 @@ function main() {
             (p.resumen ? `<p>${escapeText(truncate(p.resumen, 160))}</p>` : "") +
             `<span class="blog-readmore">Leer más →</span></div></a></article>`).join("") +
           "<!--/BLOGLIST-->";
-        const nuevo = idxHtml
-          .replace(/<!--BLOGLIST-->[\s\S]*?<!--\/BLOGLIST-->/, () => lista)
-          .split(BLOG_TITLE_OLD).join(BLOG_TITLE);
+        const nuevo = idxHtml.replace(/<!--BLOGLIST-->[\s\S]*?<!--\/BLOGLIST-->/, () => lista);
         if (nuevo !== idxHtml) fs.writeFileSync(BLOG_TEMPLATE_PATH, nuevo, "utf-8");
       }
 
@@ -819,15 +802,6 @@ function main() {
         });
         CASAS_FILTROS_URLS = r.urls;
         console.log(`Páginas de filtros de casas: ${r.pages.length} (+ listado). Archivos modificados: ${r.changed}`);
-      }
-
-      // Versión en inglés de la portada. Si algo falla aquí, el resto de la sincronización sigue igual.
-      try {
-        const en = require("./generate-en").generate({ REPO_ROOT, SITE_URL });
-        console.log(`Versión en inglés: ${en.changed} archivo(s) actualizados, ${en.warnings.length} aviso(s).`);
-        en.warnings.forEach((w) => console.warn("  [en] " + w));
-      } catch (e) {
-        console.warn("Aviso: no se pudo generar la versión en inglés:", e.message || e);
       }
 
       // Mantiene sitemap.xml sincronizado con las páginas fijas, las viviendas activas y el blog.

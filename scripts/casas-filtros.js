@@ -184,8 +184,10 @@ function generate(ctx) {
   ];
   changed += write(path.join(OUT, "index.html"), build({
     slug: "", h1: "Alquiler de casas vacacionales en Conil de la Frontera",
-    title: "Alquiler de casas en Conil con piscina privada · Conil Vacaciones",
-    desc: h.truncate(`Alquiler de casas vacacionales en Conil de la Frontera con piscina privada y mascotas: ${list(viviendas)}. Reserva directa con el propietario.`, 158),
+    // Título y descripción propios y distintos de los de cada página de filtro (p. ej. ".../con-piscina-privada/"),
+    // que si no comparten el mismo texto que esta página general.
+    title: "Casas vacacionales en Conil de la Frontera · Conil Vacaciones",
+    desc: h.truncate(`Casas vacacionales en Conil de la Frontera: ${list(viviendas)}. Con piscina privada, admiten mascotas y cerca de la playa. Reserva directa con el propietario.`, 158),
     intro: `Alquiler de casas vacacionales en Conil de la Frontera: casas con piscina privada, que admiten mascotas y cerca de la playa, para familias, parejas y grupos. Filtra por personas, dormitorios o equipamiento para encontrar la que mejor encaja con tu viaje.`,
     houses: viviendas, qa: mainQa.concat(extraQa) })) ? 1 : 0;
 
