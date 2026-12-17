@@ -115,6 +115,10 @@ main.wrap{padding:40px 24px 90px;}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;}
 .form-grid .field.full{grid-column:1/-1;}
 .servicios-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;min-height:20px;}
+.room-row{display:grid;grid-template-columns:1fr 1.4fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center;}
+.room-row input,.room-row select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px;background:#fff;}
+.room-row button{border:0;background:var(--cal);border-radius:10px;width:34px;height:34px;cursor:pointer;font-size:16px;}
+@media (max-width:760px){.room-row{grid-template-columns:1fr 1fr;}}
 .servicio-chip{display:flex;align-items:center;gap:7px;background:var(--cal);border-radius:999px;padding:6px 8px 6px 11px;font-size:13px;}
 .servicio-chip .icon{width:15px;height:15px;color:var(--bougain);flex-shrink:0;}
 .servicio-chip button{width:18px;height:18px;border-radius:50%;background:#fff;border:none;font-size:11px;line-height:1;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
@@ -745,6 +749,14 @@ main.wrap{padding:30px 24px 100px;}
               <button type="button" class="btn btn-ghost btn-sm" id="btnAddVideo">+ Añadir</button>
             </div>
             <p class="slug-hint">Pega el enlace y pulsa "Añadir" o Intro. Se detecta solo si es TikTok, Facebook, YouTube o Instagram.</p>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Dormitorios y camas (aparece como "¿Dónde dormirás?")</label>
+          <div class="servicios-box">
+            <div id="roomsList"></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnAddRoom">+ Añadir dormitorio</button>
+            <p class="slug-hint">Para cada dormitorio indica su nombre, qué camas tiene (ej. "1 cama de matrimonio", "2 camas individuales") y, si quieres, elige una de las fotos de la vivienda.</p>
           </div>
         </div>
         <div class="field full">
@@ -1613,6 +1625,46 @@ function renderVideosChips(){
   });
 }
 
+
+/* ---- Dormitorios y camas ---- */
+var draftRooms = [];   // [{nombre, camas, foto}] de la vivienda en edición
+function renderRooms(){
+  var box = document.getElementById("roomsList");
+  var opts = '<option value="">Sin foto</option>' + draftFotos.map(function(path, i){
+    return '<option value="'+escapeHTMLAdmin(path)+'">Foto '+(i+1)+'</option>';
+  }).join("");
+  box.innerHTML = draftRooms.map(function(r, i){
+    return '<div class="room-row">'+
+      '<input type="text" data-room="'+i+'" data-k="nombre" placeholder="Dormitorio 1" value="'+escapeHTMLAdmin(r.nombre||"")+'">'+
+      '<input type="text" data-room="'+i+'" data-k="camas" placeholder="1 cama de matrimonio" value="'+escapeHTMLAdmin(r.camas||"")+'">'+
+      '<select data-room="'+i+'" data-k="foto">'+opts+'</select>'+
+      '<button type="button" data-rm-room="'+i+'" aria-label="Quitar">×</button></div>';
+  }).join("");
+  box.querySelectorAll("select[data-room]").forEach(function(sel){
+    sel.value = draftRooms[parseInt(sel.getAttribute("data-room"),10)].foto || "";
+  });
+}
+document.getElementById("roomsList").addEventListener("input", function(e){
+  var el = e.target, i = el.getAttribute("data-room");
+  if(i === null) return;
+  draftRooms[parseInt(i,10)][el.getAttribute("data-k")] = el.value;
+});
+document.getElementById("roomsList").addEventListener("change", function(e){
+  var el = e.target, i = el.getAttribute("data-room");
+  if(i === null) return;
+  draftRooms[parseInt(i,10)][el.getAttribute("data-k")] = el.value;
+});
+document.getElementById("roomsList").addEventListener("click", function(e){
+  var b = e.target.closest("[data-rm-room]");
+  if(!b) return;
+  draftRooms.splice(parseInt(b.getAttribute("data-rm-room"),10), 1);
+  renderRooms();
+});
+document.getElementById("btnAddRoom").addEventListener("click", function(){
+  draftRooms.push({ nombre: "Dormitorio " + (draftRooms.length + 1), camas: "", foto: "" });
+  renderRooms();
+});
+
 function addVideoFromInput(){
   var input = document.getElementById("videoInput");
   var val = input.value.trim();
@@ -1681,6 +1733,8 @@ function openViviendaForm(id){
 
   draftFotos = v && v.fotos ? v.fotos.slice() : [];
   renderPhotoThumbs();
+  draftRooms = v && Array.isArray(v.dormitorios_detalle) ? JSON.parse(JSON.stringify(v.dormitorios_detalle)) : [];
+  renderRooms();
   document.getElementById("f-fotos").disabled = !v;
   document.getElementById("uploadNote").style.display = v ? "none" : "block";
 
@@ -1694,6 +1748,7 @@ function closeViviendaForm(){
 }
 
 function renderPhotoThumbs(){
+  if(typeof renderRooms === "function" && document.getElementById("roomsList")) setTimeout(renderRooms, 0);
   var box = document.getElementById("photoThumbs");
   box.innerHTML = draftFotos.map(function(path, i){
     var url = sb.storage.from("fotos-viviendas").getPublicUrl(path).data.publicUrl;
@@ -2108,6 +2163,7 @@ document.getElementById("viviendaForm").addEventListener("submit", async functio
     badges: document.getElementById("f-badges").value.split(",").map(function(s){ return s.trim(); }).filter(Boolean),
     amenities: draftServicios,
     videos: draftVideos,
+    dormitorios_detalle: draftRooms.filter(function(r){ return (r.nombre||"").trim() || (r.camas||"").trim(); }).map(function(r){ return { nombre:(r.nombre||"").trim(), camas:(r.camas||"").trim(), foto:r.foto||"" }; }),
     descripcion: document.getElementById("f-descripcion").innerHTML.trim() || null,
     fotos: draftFotos,
     activo: document.getElementById("f-activo").checked
