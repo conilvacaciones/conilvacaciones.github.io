@@ -704,6 +704,22 @@ html{scroll-behavior:smooth;}
 #amenSection .modal-amenities{margin-top:0;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;}
 #amenSection .modal-amenities .amenity-chip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;color:var(--ink);}
 #amenSection .modal-amenities .amenity-chip .em{font-size:18px;}
+
+/* ¿Dónde dormirás? */
+.sleep-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.sleep-head .sec-title{margin:0;}
+.sleep-nav{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink);}
+.sleep-nav button{width:36px;height:36px;border-radius:50%;border:0;background:var(--cal);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;}
+.sleep-nav button:disabled{opacity:.4;cursor:default;}
+.sleep-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.sleep-track::-webkit-scrollbar{display:none;}
+.sleep-card{flex:0 0 calc(50% - 8px);scroll-snap-align:start;min-width:0;}
+.sleep-photo{aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:var(--cal);display:flex;align-items:center;justify-content:center;color:var(--ink-soft);}
+.sleep-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.sleep-photo .icon{width:44px;height:44px;}
+.sleep-card h5{margin:10px 0 2px;font-size:16px;font-weight:700;color:var(--ink);}
+.sleep-card p{margin:0;font-size:14px;color:var(--ink-soft);}
+@media (max-width:760px){.sleep-card{flex-basis:78%;}}
 @media (max-width:760px){.detail-sec{margin-top:26px;padding-top:24px;}.desc-section .modal-desc{font-size:16px;}}
 
 
@@ -862,6 +878,18 @@ html{scroll-behavior:smooth;}
         <h4 class="sec-title">Sobre la casa</h4>
         <div class="modal-desc is-collapsed" id="modalDesc"></div>
         <button type="button" class="desc-more" id="descMore" hidden>Leer más <span aria-hidden="true">›</span></button>
+      </section>
+
+      <section class="detail-sec" id="sleepSection" style="display:none">
+        <div class="sleep-head">
+          <h4 class="sec-title">¿Dónde dormirás?</h4>
+          <div class="sleep-nav" id="sleepNav">
+            <span id="sleepCount"></span>
+            <button type="button" id="sleepPrev" aria-label="Anterior">‹</button>
+            <button type="button" id="sleepNext" aria-label="Siguiente">›</button>
+          </div>
+        </div>
+        <div class="sleep-track" id="sleepTrack"></div>
       </section>
 
       <section class="detail-sec" id="amenSection">
@@ -1481,6 +1509,7 @@ async function initHouses(){
         location: row.ubicacion || "",
         guests: row.huespedes,
         bedrooms: row.dormitorios,
+        rooms: Array.isArray(row.dormitorios_detalle) ? row.dormitorios_detalle : [],
         bathrooms: row.banos,
         sofaCama: !!row.sofa_cama,
         numeroRegistro: row.numero_registro || null,
@@ -1722,6 +1751,42 @@ function amenityCategoryFor(label){
   return "Otros";
 }
 
+
+function renderSleepSection(house){
+  var sec = document.getElementById("sleepSection");
+  var rooms = (house.rooms || []).filter(function(r){ return r && (r.nombre || r.camas); });
+  if(!rooms.length){ sec.style.display = "none"; return; }
+  sec.style.display = "";
+  var track = document.getElementById("sleepTrack");
+  track.innerHTML = rooms.map(function(r){
+    var url = r.foto ? sb.storage.from("fotos-viviendas").getPublicUrl(r.foto).data.publicUrl : "";
+    var photo = url
+      ? '<img src="'+escapeHTML(url)+'" alt="'+escapeHTML(r.nombre||"Dormitorio")+'" loading="lazy" onerror="this.style.display=\'none\'">'
+      : iconSvg("i-bed");
+    return '<div class="sleep-card"><div class="sleep-photo">'+photo+'</div>'+
+      '<h5>'+escapeHTML(r.nombre||"Dormitorio")+'</h5>'+
+      (r.camas ? '<p>'+escapeHTML(r.camas)+'</p>' : '')+'</div>';
+  }).join("");
+  var prev = document.getElementById("sleepPrev"), next = document.getElementById("sleepNext"), count = document.getElementById("sleepCount");
+  function perView(){ var c = track.firstElementChild; return c ? Math.max(1, Math.round(track.clientWidth / c.getBoundingClientRect().width)) : 1; }
+  function update(){
+    var c = track.firstElementChild; if(!c) return;
+    var step = c.getBoundingClientRect().width + 16;
+    var first = Math.round(track.scrollLeft / step) + 1;
+    var last = Math.min(rooms.length, first + perView() - 1);
+    var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    if(atEnd) last = rooms.length;
+    count.textContent = (last) + " / " + rooms.length;
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = atEnd;
+    document.getElementById("sleepNav").style.visibility = rooms.length > perView() ? "visible" : "hidden";
+  }
+  prev.onclick = function(){ track.scrollBy({left: -track.clientWidth, behavior:"smooth"}); };
+  next.onclick = function(){ track.scrollBy({left: track.clientWidth, behavior:"smooth"}); };
+  track.onscroll = update;
+  setTimeout(update, 60);
+}
+
 function renderAmenitiesCompact(amenities){
   var LIMIT = 8;
   var shown = amenities.slice(0, LIMIT);
@@ -1829,6 +1894,7 @@ function openModal(id){
 
   document.getElementById("legendCheckout").textContent = currentHouse.checkout ? "(libre a partir de las "+currentHouse.checkout+")" : "(libre por la tarde)";
   document.getElementById("legendCheckin").textContent = currentHouse.checkin ? "(libre hasta las "+currentHouse.checkin+")" : "(libre por la mañana)";
+  renderSleepSection(currentHouse);
   renderAmenitiesCompact(currentHouse.amenities || []);
 
   var videosSection = document.getElementById("modalVideosSection");
