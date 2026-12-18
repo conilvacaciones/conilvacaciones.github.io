@@ -650,6 +650,9 @@ input,textarea{font:inherit;}
 }
 </script>
 <link rel="stylesheet" href="/css/chrome.css?v=1">
+<link rel="stylesheet" href="/css/titulos.css?v=1">
+<script src="/titulos.js?v=1" defer></script>
+<script src="/estadisticas.js?v=1" defer></script>
 </head>
 <body>
 
@@ -1112,6 +1115,7 @@ document.getElementById("anunForm").addEventListener("submit", async function(e)
     var res = await sb.from("solicitudes_propietarios").insert(payload);
     if(res.error) throw res.error;
 
+    if(window.cvStats) window.cvStats.evento("formulario_propietario");
     document.getElementById("anunForm").reset();
     msgEl.textContent = "¡Gracias! Hemos recibido tu solicitud y te contactaremos en breve.";
     msgEl.className = "anun-form-msg ok";
