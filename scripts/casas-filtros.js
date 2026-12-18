@@ -137,7 +137,7 @@ function generate(ctx) {
   const section = (h1, intro, cards, current, qa, fs_) =>
     `<section class="blog-section" id="casas" style="padding:36px 0 60px"><div class="wrap" style="max-width:1180px">` +
     `<span class="eyebrow">Casas vacacionales en Conil</span>` +
-    `<h1 style="font-family:var(--ff-display);color:var(--atlantic);font-size:clamp(30px,5vw,46px);line-height:1.1;margin:10px 0 14px">${h.escapeText(h1)}</h1>` +
+    `<h1 class="casas-h1" style="font-size:clamp(30px,5vw,46px);margin:10px 0 14px">${h.escapeText(h1)}</h1>` +
     `<p style="color:var(--ink-soft);font-size:17px;line-height:1.6;max-width:720px;margin:0 0 18px">${intro}</p>` +
     `${SEARCH}` +
     `${BCSS}${banner(fs_)}` +
