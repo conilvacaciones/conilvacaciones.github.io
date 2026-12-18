@@ -623,6 +623,9 @@ body{background:#FAFAF7;}
 @media (max-width:640px){ .cookie-banner-inner{flex-direction:column;align-items:stretch;} .cookie-banner-actions{justify-content:flex-end;} }
 </style>
 <link rel="stylesheet" href="/css/chrome.css?v=1">
+<link rel="stylesheet" href="/css/titulos.css?v=1">
+<script src="/titulos.js?v=1" defer></script>
+<script src="/estadisticas.js?v=1" defer></script>
 </head>
 <body>
 
@@ -888,6 +891,7 @@ form.addEventListener("submit",async function(e){
     };
     var res=await sb.from("solicitudes_propietarios").insert(payload);
     if(res.error) throw res.error;
+    if(window.cvStats) window.cvStats.evento("formulario_propietario");
     form.reset();
     msg.textContent="¡Gracias! Hemos recibido los datos de tu vivienda. Te escribiré por WhatsApp para confirmar los detalles.";
     msg.className="fv-msg ok"; window.scrollTo({top:form.offsetTop-80,behavior:"smooth"});
