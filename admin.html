@@ -115,7 +115,7 @@ main.wrap{padding:40px 24px 90px;}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;}
 .form-grid .field.full{grid-column:1/-1;}
 .servicios-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;min-height:20px;}
-.room-row{display:grid;grid-template-columns:1fr 1.4fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center;}
+.room-row{display:grid;grid-template-columns:1fr 1.3fr 1fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center;}
 .room-row input,.room-row select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px;background:#fff;}
 .room-row button{border:0;background:var(--cal);border-radius:10px;width:34px;height:34px;cursor:pointer;font-size:16px;}
 @media (max-width:760px){.room-row{grid-template-columns:1fr 1fr;}}
@@ -585,6 +585,27 @@ main.wrap{padding:30px 24px 100px;}
       </div></div></div>
     </div>
 
+    <div class="drawer" data-drawer id="statsDrawer">
+      <div class="drawer-header">
+        <button type="button" class="drawer-toggle-btn" data-drawer-toggle>
+          <svg class="icon drawer-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+          <h1>📊 Estadísticas</h1>
+        </button>
+      </div>
+      <div class="drawer-body-wrap"><div class="drawer-body"><div class="drawer-body-inner">
+      <p class="slug-hint" style="margin:0 0 12px">Visitas y clics de la web, de forma anónima (no se guarda IP ni datos personales). Tus propias visitas no cuentan si has iniciado sesión en el admin desde ese navegador.</p>
+      <div class="tabs" id="statsPeriodo" style="margin-bottom:14px">
+        <button type="button" class="tab-btn" data-stats-days="1">Hoy</button>
+        <button type="button" class="tab-btn" data-stats-days="7">7 días</button>
+        <button type="button" class="tab-btn is-active" data-stats-days="30">30 días</button>
+        <button type="button" class="tab-btn" data-stats-days="90">90 días</button>
+        <button type="button" class="tab-btn" data-stats-days="0">Todo</button>
+      </div>
+      <div id="statsBox"><p class="empty-note">Abre este apartado para cargar las estadísticas.</p></div>
+      <p style="margin:18px 0 0"><button type="button" class="btn btn-ghost btn-sm" id="btnStatsBorrar">Borrar estadísticas de hace más de 12 meses</button></p>
+      </div></div></div>
+    </div>
+
     <div class="drawer" data-drawer>
       <div class="drawer-header">
         <button type="button" class="drawer-toggle-btn" data-drawer-toggle>
@@ -756,7 +777,8 @@ main.wrap{padding:30px 24px 100px;}
           <div class="servicios-box">
             <div id="roomsList"></div>
             <button type="button" class="btn btn-ghost btn-sm" id="btnAddRoom">+ Añadir dormitorio</button>
-            <p class="slug-hint">Para cada dormitorio indica su nombre, qué camas tiene (ej. "1 cama de matrimonio", "2 camas individuales") y, si quieres, elige una de las fotos de la vivienda.</p>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnAddSofa">+ Añadir sofá cama (salón)</button>
+            <p class="slug-hint">Para cada dormitorio indica su nombre y qué camas tiene (ej. "1 cama de matrimonio", "2 camas individuales"). Si no hay foto, se muestra un dibujo de la cama: automático según el texto, o elígelo tú. Para el sofá cama usa el botón de arriba.</p>
           </div>
         </div>
         <div class="field full">
@@ -1627,6 +1649,7 @@ function renderVideosChips(){
 
 
 /* ---- Dormitorios y camas ---- */
+var PLANTILLAS = [["","Dibujo: automático"],["matrimonio","Cama de matrimonio"],["dos-individuales","Dos camas individuales"],["individual","Cama individual"],["litera","Litera"],["sofa-cama","Sofá cama"],["cuna","Cuna"],["ninguna","Sin dibujo"]];
 var draftRooms = [];   // [{nombre, camas, foto}] de la vivienda en edición
 function renderRooms(){
   var box = document.getElementById("roomsList");
@@ -1637,11 +1660,12 @@ function renderRooms(){
     return '<div class="room-row">'+
       '<input type="text" data-room="'+i+'" data-k="nombre" placeholder="Dormitorio 1" value="'+escapeHTMLAdmin(r.nombre||"")+'">'+
       '<input type="text" data-room="'+i+'" data-k="camas" placeholder="1 cama de matrimonio" value="'+escapeHTMLAdmin(r.camas||"")+'">'+
+      '<select data-room="'+i+'" data-k="plantilla" title="Dibujo si no hay foto">'+PLANTILLAS.map(function(o){ return '<option value="'+o[0]+'">'+o[1]+'</option>'; }).join("")+'</select>'+
       '<select data-room="'+i+'" data-k="foto">'+opts+'</select>'+
       '<button type="button" data-rm-room="'+i+'" aria-label="Quitar">×</button></div>';
   }).join("");
   box.querySelectorAll("select[data-room]").forEach(function(sel){
-    sel.value = draftRooms[parseInt(sel.getAttribute("data-room"),10)].foto || "";
+    sel.value = draftRooms[parseInt(sel.getAttribute("data-room"),10)][sel.getAttribute("data-k")] || "";
   });
 }
 document.getElementById("roomsList").addEventListener("input", function(e){
@@ -1658,6 +1682,10 @@ document.getElementById("roomsList").addEventListener("click", function(e){
   var b = e.target.closest("[data-rm-room]");
   if(!b) return;
   draftRooms.splice(parseInt(b.getAttribute("data-rm-room"),10), 1);
+  renderRooms();
+});
+document.getElementById("btnAddSofa").addEventListener("click", function(){
+  draftRooms.push({ nombre: "Salón", camas: "1 sofá cama", foto: "", plantilla: "sofa-cama" });
   renderRooms();
 });
 document.getElementById("btnAddRoom").addEventListener("click", function(){
@@ -2163,7 +2191,7 @@ document.getElementById("viviendaForm").addEventListener("submit", async functio
     badges: document.getElementById("f-badges").value.split(",").map(function(s){ return s.trim(); }).filter(Boolean),
     amenities: draftServicios,
     videos: draftVideos,
-    dormitorios_detalle: draftRooms.filter(function(r){ return (r.nombre||"").trim() || (r.camas||"").trim(); }).map(function(r){ return { nombre:(r.nombre||"").trim(), camas:(r.camas||"").trim(), foto:r.foto||"" }; }),
+    dormitorios_detalle: draftRooms.filter(function(r){ return (r.nombre||"").trim() || (r.camas||"").trim(); }).map(function(r){ return { nombre:(r.nombre||"").trim(), camas:(r.camas||"").trim(), foto:r.foto||"", plantilla:r.plantilla||"" }; }),
     descripcion: document.getElementById("f-descripcion").innerHTML.trim() || null,
     fotos: draftFotos,
     activo: document.getElementById("f-activo").checked
@@ -4129,6 +4157,105 @@ async function loadAlertas(){
     });
   });
 }
+
+/* ============ ESTADÍSTICAS ============ */
+var statsLoaded = false, statsDays = 30;
+var STATS_TITULOS = { visita:"Visitas", clic_whatsapp:"Clics en WhatsApp", clic_email:"Clics en email", clic_telefono:"Clics en teléfono", clic_ficha:"Clics en «Más detalles»", alerta_disponibilidad:"Avisos de disponibilidad", formulario_propietario:"Solicitudes de propietarios" };
+function statsDesde(){
+  if(!statsDays) return "2000-01-01T00:00:00Z";
+  var d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - (statsDays - 1));
+  return d.toISOString();
+}
+function statsTabla(titulo, cab, filas){
+  var h = '<div style="flex:1 1 320px;min-width:0"><h3 style="margin:0 0 6px;font-size:14px;color:var(--ink)">'+titulo+'</h3>';
+  if(!filas.length) return h+'<p class="empty-note">Sin datos todavía.</p></div>';
+  h += '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr>'+cab.map(function(c,i){ return '<th style="text-align:'+(i?'right':'left')+';padding:6px 8px;border-bottom:1px solid var(--line);color:var(--ink-soft);font-weight:600">'+c+'</th>'; }).join("")+'</tr></thead><tbody>';
+  h += filas.map(function(f){ return '<tr>'+f.map(function(c,i){ return '<td style="text-align:'+(i?'right':'left')+';padding:6px 8px;border-bottom:1px solid var(--line);color:var(--ink)">'+c+'</td>'; }).join("")+'</tr>'; }).join("");
+  return h+'</tbody></table></div></div>';
+}
+function statsGrafico(dias){
+  var ini = statsDays ? new Date(statsDesde()) : null;
+  var porDia = {}, minD = null;
+  dias.forEach(function(r){ porDia[r.dia] = porDia[r.dia] || {visita:0, clic_whatsapp:0}; porDia[r.dia][r.tipo] = r.n; if(!minD || r.dia < minD) minD = r.dia; });
+  if(!ini){ if(!minD) return ""; ini = new Date(minD+"T00:00:00"); }
+  var lista = [], hoy = new Date(); hoy.setHours(0,0,0,0);
+  for(var d = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate()); d <= hoy && lista.length < 400; d.setDate(d.getDate()+1)){
+    var k = d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+    lista.push({ k:k, v:(porDia[k]||{}).visita||0, w:(porDia[k]||{}).clic_whatsapp||0 });
+  }
+  if(!lista.length) return "";
+  var W = 700, H = 170, pad = 24, max = Math.max.apply(null, lista.map(function(x){ return x.v; }).concat([1]));
+  var bw = (W - pad*2) / lista.length;
+  var barras = lista.map(function(x, i){
+    var hv = (H - pad*2) * x.v / max, hw = (H - pad*2) * x.w / max, bx = pad + i*bw;
+    return '<g><title>'+x.k.split("-").reverse().join("/")+': '+x.v+' visitas, '+x.w+' clics en WhatsApp</title>'+
+      '<rect x="'+(bx+bw*0.12).toFixed(1)+'" y="'+(H-pad-hv).toFixed(1)+'" width="'+(bw*0.76).toFixed(1)+'" height="'+hv.toFixed(1)+'" fill="#0B3D5C" opacity=".85" rx="2"/>'+
+      (x.w ? '<rect x="'+(bx+bw*0.12).toFixed(1)+'" y="'+(H-pad-hw).toFixed(1)+'" width="'+(bw*0.76).toFixed(1)+'" height="'+hw.toFixed(1)+'" fill="#25D366" rx="2"/>' : '')+'</g>';
+  }).join("");
+  function f(k){ return k.split("-").reverse().slice(0,2).join("/"); }
+  return '<div style="margin:6px 0 20px"><div style="display:flex;gap:14px;font-size:12px;color:var(--ink-soft);margin-bottom:4px"><span><b style="color:#0B3D5C">■</b> Visitas por día</span><span><b style="color:#25D366">■</b> Clics en WhatsApp</span></div>'+
+    '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Visitas por día"><line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-pad)+'" y2="'+(H-pad)+'" stroke="#DEDFD2"/>'+barras+
+    '<text x="'+pad+'" y="'+(H-6)+'" font-size="11" fill="#8B9AA3">'+f(lista[0].k)+'</text><text x="'+(W-pad)+'" y="'+(H-6)+'" font-size="11" fill="#8B9AA3" text-anchor="end">'+f(lista[lista.length-1].k)+'</text>'+
+    '<text x="'+pad+'" y="12" font-size="11" fill="#8B9AA3">máx. '+max+'</text></svg></div>';
+}
+async function loadStats(){
+  var box = document.getElementById("statsBox");
+  box.innerHTML = '<p class="empty-note">Cargando…</p>';
+  var r = await sb.rpc("estadisticas_resumen", { p_desde: statsDesde() });
+  if(r.error){ box.innerHTML = '<p class="empty-note" style="color:var(--bougain)">No se han podido cargar las estadísticas: '+escapeHTMLAdmin(r.error.message)+'. ¿Has ejecutado estadisticas.sql en Supabase?</p>'; return; }
+  statsLoaded = true;
+  var d = r.data || {}, tot = {};
+  (d.totales || []).forEach(function(t){ tot[t.tipo] = t.n; });
+  var vis = tot.visita || 0, wa = tot.clic_whatsapp || 0;
+  var orden = ["visita","clic_whatsapp","clic_email","clic_telefono","clic_ficha","alerta_disponibilidad","formulario_propietario"];
+  var tarjetas = orden.map(function(k){
+    var extra = (k === "clic_whatsapp" && vis) ? '<div style="font-size:11.5px;color:var(--ink-faint)">'+(wa*100/vis).toFixed(1).replace(".",",")+' % de las visitas</div>' : "";
+    return '<div style="background:var(--cal);border:1px solid var(--line);border-radius:14px;padding:12px 14px"><div style="font-size:26px;font-weight:800;color:var(--ink)">'+(tot[k]||0)+'</div><div style="font-size:12.5px;color:var(--ink-soft)">'+STATS_TITULOS[k]+'</div>'+extra+'</div>';
+  }).join("");
+  // Viviendas: se juntan los eventos por id o por slug
+  var rc = await sb.from("viviendas").select("id,nombre,slug");
+  var casas = rc.data || [], porClave = {};
+  casas.forEach(function(c){ porClave[c.id] = c; if(c.slug) porClave[c.slug] = c; });
+  var viv = {};
+  (d.viviendas || []).forEach(function(x){
+    var c = porClave[x.vivienda_id], key = c ? c.id : x.vivienda_id, nom = c ? c.nombre : x.vivienda_id;
+    viv[key] = viv[key] || { nombre:nom, visita:0, clic_ficha:0, clic_whatsapp:0, clic_email:0, clic_telefono:0 };
+    if(viv[key][x.tipo] !== undefined) viv[key][x.tipo] += x.n;
+  });
+  var filasViv = Object.keys(viv).map(function(k){ return viv[k]; }).sort(function(a,b){ return (b.visita + b.clic_whatsapp) - (a.visita + a.clic_whatsapp); })
+    .map(function(v){ return [escapeHTMLAdmin(v.nombre), v.visita, v.clic_ficha, v.clic_whatsapp, v.clic_email, v.clic_telefono]; });
+  function ruta(p){ try{ return escapeHTMLAdmin(decodeURIComponent(p)); }catch(e){ return escapeHTMLAdmin(p); } }
+  box.innerHTML =
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px">'+tarjetas+'</div>'+
+    statsGrafico(d.dias || [])+
+    '<div style="display:flex;flex-wrap:wrap;gap:22px;margin-bottom:22px">'+
+      statsTabla("Viviendas", ["Vivienda","Visitas ficha","«Más detalles»","WhatsApp","Email","Teléfono"], filasViv)+
+    '</div>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:22px;margin-bottom:22px">'+
+      statsTabla("Páginas más vistas", ["Página","Visitas"], (d.paginas||[]).map(function(x){ return [ruta(x.pagina), x.n]; }))+
+      statsTabla("Artículos del blog", ["Artículo","Visitas"], (d.blog||[]).map(function(x){ return [ruta(x.pagina), x.n]; }))+
+    '</div>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:22px">'+
+      statsTabla("De dónde llegan", ["Origen","Visitas"], (d.origenes||[]).map(function(x){ return [escapeHTMLAdmin(x.origen), x.n]; }))+
+      statsTabla("Dispositivo", ["Tipo","Visitas"], (d.dispositivos||[]).map(function(x){ return [x.dispositivo === "movil" ? "Móvil" : "Ordenador", x.n]; }))+
+    '</div>'+
+    '<p class="slug-hint" style="margin-top:14px">«Visitas» cuenta una por página y pestaña cada 30 minutos (las recargas no suman). Los clics en WhatsApp indican cuántas personas pulsaron el botón, no cuántas llegaron a escribir.</p>';
+}
+(function(){
+  var dr = document.getElementById("statsDrawer");
+  dr.querySelector("[data-drawer-toggle]").addEventListener("click", function(){ if(!statsLoaded) loadStats(); });
+  document.querySelectorAll("[data-stats-days]").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("[data-stats-days]").forEach(function(x){ x.classList.remove("is-active"); });
+      b.classList.add("is-active"); statsDays = parseInt(b.getAttribute("data-stats-days"), 10) || 0; loadStats();
+    });
+  });
+  document.getElementById("btnStatsBorrar").addEventListener("click", async function(){
+    if(!confirm("¿Borrar las estadísticas de hace más de 12 meses? No se puede deshacer.")) return;
+    var r = await sb.rpc("borrar_eventos_antiguos", { p_meses: 12 });
+    if(r.error) alert("No se ha podido borrar: "+r.error.message); else { alert("Registros borrados: "+r.data); loadStats(); }
+  });
+})();
 
 loadSolicitudes();
 loadAlertas();

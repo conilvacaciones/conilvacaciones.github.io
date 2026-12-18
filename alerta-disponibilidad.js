@@ -57,7 +57,7 @@
         vivienda_id: opts.viviendaId || null, nombre: n, contacto: c, fecha_entrada: e, fecha_salida: s, personas: f.personas || null
       }).then(function (r) {
         if (r && r.error) { sub.disabled = false; msg.className = "cva-m cva-err"; msg.textContent = "No hemos podido guardar el aviso. Inténtalo de nuevo o escríbenos por WhatsApp."; return; }
-        form.reset(); msg.className = "cva-m cva-ok"; msg.textContent = "¡Hecho! Te avisaremos si esas fechas quedan libres.";
+        if (window.cvStats) window.cvStats.evento("alerta_disponibilidad", { vivienda_id: opts.viviendaId || null }); form.reset(); msg.className = "cva-m cva-ok"; msg.textContent = "¡Hecho! Te avisaremos si esas fechas quedan libres.";
         setTimeout(function () { sub.disabled = false; }, 4000);
       }, function () { sub.disabled = false; msg.className = "cva-m cva-err"; msg.textContent = "No hemos podido guardar el aviso. Inténtalo de nuevo."; });
     });
