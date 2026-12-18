@@ -1,0 +1,6 @@
+/* Titulares con el mismo estilo que la portada: Archivo extra-negrita y una palabra en verde (Fraunces cursiva) */
+.section-head h1,.section-head h2,.blog-houses-title,.pg .sh h2,.casas-h1{font-family:var(--ff-body,'Archivo',sans-serif);font-weight:800;letter-spacing:-.03em;line-height:1.08;color:#122130;}
+.section-head h1,.section-head h2{font-size:clamp(30px,4.2vw,52px);max-width:780px;letter-spacing:-.04em;line-height:1.04;}
+.section-head h1 em,.section-head h2 em,.blog-houses-title em,.pg .sh h2 em,.casas-h1 em{font-family:var(--ff-display,'Fraunces',serif);font-style:italic;font-weight:600;letter-spacing:-.02em;color:#177268;}
+.section-head h1+p,.section-head h2+p{margin-top:16px;}
+.casas-h1{line-height:1.08;}
