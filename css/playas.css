@@ -1,41 +1,143 @@
-/* Playas de Conil — estilo claro (fichas y guías) */
-main{background:#FBF8F2}
-.pl-hero,.pl-hero.sea{background:none!important;padding:64px 0 6px}
-.pl-wrap{max-width:1000px}
-.pl-hero .eyebrow{font:800 12.5px Archivo,sans-serif;letter-spacing:.16em}
-.pl-hero h1{font-weight:700;color:#0B3D5C;letter-spacing:-.02em;line-height:1.05}
-.pl-hero p.lead{color:#5b6a74;font-size:18px;max-width:680px}
-.pl-h2{font-weight:500;color:#0B3D5C;margin:52px 0 12px;padding-top:26px;border-top:1px solid #e7e1d4;letter-spacing:-.01em}
-.pl-hero .pl-h2:first-of-type{border-top:0;padding-top:0}
-.pl-p{color:#4b5a64;font-size:16.5px;line-height:1.7}
-.pl-list{gap:0;border-top:1px solid #e7e1d4;margin-top:22px}
-.pl-card{background:transparent;border:0!important;border-bottom:1px solid #e7e1d4!important;border-radius:0;box-shadow:none;padding:26px 0;grid-template-columns:54px 1fr;gap:20px}
-.pl-card.top{background:#fff;margin:0 -22px;padding:26px 22px;border-radius:0}
-.pl-rank{width:46px;height:46px;border:1px solid #cfc6b2;background:none!important;color:#7a6c4d!important;font:500 16px Archivo,sans-serif}
-.pl-card.top .pl-rank{background:#0B3D5C!important;border-color:#0B3D5C;color:#fff!important}
-.pl-badge{background:#E4F1EE;color:#177268;letter-spacing:.04em}
-.pl-card h3{font-weight:500;font-size:25px;color:#0B3D5C}
-.pl-zone{color:#7a8791}
-.pl-why{color:#4b5a64;line-height:1.65;font-size:15.5px}
-.pl-bar i{background:#177268}
-.pl-tags span{background:none;border:1px solid #e3dccb;color:#4c5a64;border-radius:999px;padding:4px 12px;font-weight:600}
-.pl-weather{gap:10px}
-.pl-stat{background:#fff;border:1px solid #e7e1d4;border-radius:16px}
-.pl-stat b{color:#177268;letter-spacing:.12em}
-.pl-stat span{font-family:Archivo,sans-serif;font-weight:700;color:#0B3D5C}
-.pl-tool{background:#fff;border:1px solid #e7e1d4;border-radius:20px;padding:28px;margin-top:44px}
-.pl-tool h3{font-weight:500;font-size:26px}
-.pl-tool .btn-primary,.pl-cta .btn-primary{background:#0B3D5C;border-radius:999px;padding:14px 26px;color:#fff;box-shadow:none;border:0}
-.pl-note{background:transparent;border-left:3px solid #cfc6b2;border-radius:0;margin-top:24px}
-.pl-cta{background:#fff;color:#0B3D5C;border:1px solid #e7e1d4;border-radius:26px;padding:44px 40px;margin:64px 0}
-.pl-cta h2{color:#0B3D5C;font-weight:500;font-size:clamp(26px,4vw,36px)}
-.pl-cta p{color:#5b6a74}
-.pl-cta .btn-outline{background:#fff;color:#0B3D5C!important;border:1.5px solid #cfc6b2!important;border-radius:999px;padding:14px 26px}
-.pl-faqs h2{font-weight:500;font-size:34px;color:#0B3D5C}
-.pl-faq{background:#fff;border:1px solid #e7e1d4;border-radius:16px;padding:8px 20px}
-.pl-faq summary{padding:8px 0}
-.pl-links a{background:#fff;border:1px solid #e7e1d4;color:#0B3D5C}
-.pl-links a:hover{background:#E4F1EE}
-.hb-wind{gap:16px}.hb-w{background:#fff;border:1px solid #e7e1d4;border-radius:20px;box-shadow:none}
-.hb-w h3{font-weight:500;font-size:24px}.hb-w a.go{color:#0B3D5C;border-bottom:1.5px solid #177268}
-@media(max-width:560px){.pl-card.top{margin:0 -16px;padding:22px 16px}.pl-cta{padding:30px 22px}}
+/* Playas de Conil: mismo estilo que el resto de la web (Archivo extranegrita + palabra en verde cursiva) */
+main{background:#FAFAF7}
+.pl-hero,.pl-hero.sea{background:linear-gradient(180deg,#E3EFEC 0%,#EEF4F0 55%,#FAFAF7 100%)!important;padding:104px 0 34px}
+.pl-wrap{max-width:1080px}
+.pl-crumb{display:flex;gap:8px;align-items:center;font-size:13.5px;color:#51606B;margin:0 0 18px}
+.pl-crumb a{color:#177268;font-weight:600;text-decoration:none}
+.pl-crumb a:hover{text-decoration:underline}
+.pl-hero .eyebrow{font:600 14px/1 'Archivo',sans-serif;letter-spacing:0;text-transform:none;color:#177268}
+.pl-hero .eyebrow::before{display:none}
+.pl-hero h1,.pl-h2,.pl-cta h2,.pl-faqs h2,.pl-res h2{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.04em;color:#122130}
+.pl-hero h1 em,.pl-h2 em,.pl-cta h2 em,.pl-faqs h2 em{font-family:'Fraunces',serif;font-style:italic;font-weight:600;letter-spacing:-.02em;color:#177268}
+.pl-hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.03;margin:0 0 16px;max-width:720px}
+.pl-hero p.lead{color:#51606B;font-size:18px;line-height:1.55;max-width:600px;margin:0}
+.pl-p{color:#51606B;font-size:16.5px;line-height:1.7;max-width:680px}
+.pl-h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:44px 0 16px;padding:0;border:0}
+.pl-hero .pl-h2:first-of-type{margin-top:34px}
+.pl-figure{margin:26px 0 0;border-radius:22px;overflow:hidden;background:#E3EFEC;max-width:760px}
+.pl-figure img{display:block;width:100%;max-height:380px;object-fit:cover}
+/* maquetación guías: contenido + columna lateral */
+.pl-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start;margin-top:8px}
+.pl-aside{position:sticky;top:96px;display:grid;gap:16px}
+.pl-box,.pl-tool{background:#fff;border:1px solid #E6E8DE;border-radius:20px;padding:22px;margin:0}
+.pl-box h3,.pl-tool h3{font:800 19px/1.2 'Archivo',sans-serif;letter-spacing:-.02em;color:#122130;margin:0 0 8px}
+.pl-box p,.pl-tool p{margin:0;font-size:14.5px;line-height:1.55;color:#51606B}
+.pl-tool{background:#E9F3F0;border-color:#CFE3DD}
+.pl-tool .btn-primary{display:inline-block;margin-top:14px;background:#0B3D5C;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:700;box-shadow:none}
+.pl-note{background:#FBF6EA;border:1px solid #F0E2BF;border-left:1px solid #F0E2BF;border-radius:20px;padding:18px 20px;margin:0;font-size:13.5px;line-height:1.55;color:#51606B}
+.pl-note b{color:#122130}
+.pl-links{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.pl-links a{font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid #DEDFD2;background:#FAFAF7;color:#122130;text-decoration:none}
+.pl-links a:hover{background:#E3EFEC}
+/* ranking de playas */
+.pl-list{display:grid;gap:0;margin:18px 0 8px;border:0}
+.pl-card{position:relative;display:flex;gap:20px;align-items:flex-start;background:#fff;border:1px solid #E6E8DE!important;border-width:1px 1px 0!important;border-radius:0;box-shadow:none;padding:20px 24px;margin:0}
+.pl-card:last-child{border-bottom-width:1px!important;border-radius:0 0 22px 22px}
+.pl-card:first-child{border-radius:22px 22px 0 0}
+.pl-card:only-child{border-radius:22px}
+.pl-card.top{border:2px solid #177268!important;border-radius:22px;padding:28px 26px 24px;margin-bottom:14px;box-shadow:0 22px 44px -30px rgba(23,114,104,.55)}
+.pl-card.top + .pl-card{border-radius:22px 22px 0 0}
+.pl-card.top + .pl-card:last-child{border-radius:22px}
+.pl-card.top .pl-badge{position:absolute;top:-13px;left:24px;margin:0;background:#177268;color:#fff;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:0}
+.pl-rank{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#F0F1EA!important;color:#0B3D5C!important;display:grid;place-items:center;font:600 20px 'Fraunces',serif}
+.pl-card.top .pl-rank{width:54px;height:54px;background:#177268!important;color:#fff!important;font-size:26px}
+.pl-photo{flex:none;width:150px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#E3EFEC}
+.pl-card.top .pl-photo{width:190px}
+.pl-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pl-card > div:not(.pl-rank):not(.pl-photo):not(.pl-score){flex:1;min-width:0}
+.pl-card h3{font:600 22px/1.15 'Fraunces',serif;color:#0B3D5C;margin:0}
+.pl-card.top h3{font-size:26px}
+.pl-card h3 a{color:inherit;text-decoration:none}
+.pl-card h3 a:hover{text-decoration:underline}
+.pl-zone{color:#8B9AA3;font-size:13.5px;margin:3px 0 0}
+.pl-why{color:#51606B;font-size:15px;line-height:1.55;margin:9px 0 0;max-width:560px}
+.pl-how{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:#3d4a54;background:#F6F4EA;border-radius:10px;padding:8px 12px;max-width:560px}
+.pl-how b{color:#122130}
+.pl-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.pl-tags span{font-size:12.5px;font-weight:600;color:#3d4a54;background:#F0F1EA;border:0;border-radius:999px;padding:4px 11px}
+.pl-more{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;color:#D6336C;text-decoration:none}
+.pl-more:hover{text-decoration:underline}
+.pl-score{flex:none;min-width:104px;text-align:right}
+.pl-score b{display:block;font:800 30px/1 'Archivo',sans-serif;letter-spacing:-.04em;color:#0B3D5C}
+.pl-card.top .pl-score b{font-size:40px;color:#177268}
+.pl-score b small{font-size:.55em}
+.pl-score span{display:block;font-size:12.5px;color:#8B9AA3;margin-top:4px}
+.pl-bar{height:6px;border-radius:99px;background:#ECEDE4;margin-top:10px;overflow:hidden;max-width:none}
+.pl-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E7B15C,#177268)}
+/* "Lee también" (artículos del blog) */
+.pl-read{display:grid;gap:12px}
+.pl-read-item{display:flex;gap:12px;align-items:center;text-decoration:none;color:#122130}
+.pl-read-item img{flex:none;width:78px;height:58px;border-radius:10px;object-fit:cover;background:#E3EFEC}
+.pl-read-item span{font-size:14px;font-weight:700;line-height:1.3}
+.pl-read-item:hover span{color:#177268}
+.pl-readblock{margin:44px 0 0}
+.pl-readblock .pl-read{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+/* ficha: datos de la playa */
+.pl-weather{display:grid;gap:10px;margin-top:26px}
+.pl-stat{background:#fff;border:1px solid #E6E8DE;border-radius:16px;padding:14px 16px}
+.pl-stat b{display:block;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:#51606B}
+.pl-stat span{display:block;margin-top:4px;font:700 20px 'Archivo',sans-serif;color:#122130}
+.pl-stat small{display:block;margin-top:2px;color:#8B9AA3;font-size:12.5px}
+/* CTA y preguntas */
+.pl-cta{margin:54px 0;background:#0B3D5C;color:#fff;border:0;border-radius:26px;padding:38px 40px}
+.pl-cta h2{color:#fff;font-size:clamp(26px,3.4vw,34px);margin:0 0 8px}
+.pl-cta h2 em{color:#E7B15C}
+.pl-cta p{color:#C9DAE5;font-size:16px;max-width:520px;margin:0 0 18px;line-height:1.55}
+.pl-cta .row{display:flex;gap:10px;flex-wrap:wrap}
+.pl-cta .btn-primary{background:#D6336C;color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:700}
+.pl-cta .btn-outline{background:transparent;color:#fff!important;border:1.5px solid rgba(255,255,255,.5)!important;border-radius:999px;padding:13px 22px;font-weight:700}
+.pl-faqs{margin:0 0 70px}
+.pl-faqs h2{font-size:30px;margin:0 0 16px}
+.pl-faq{background:#fff;border:1px solid #E6E8DE;border-radius:14px;padding:6px 22px;margin-bottom:10px}
+.pl-faq summary{padding:12px 0;font-weight:600;color:#122130;cursor:pointer}
+.pl-faq p{color:#51606B;font-size:15px;line-height:1.6;margin:0 0 14px}
+/* herramienta «¿A qué playa voy hoy?» */
+.pl-top{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:end}
+.pl-sea{background:#0B3D5C;color:#fff;border-radius:22px;padding:22px 24px 20px;margin:0;grid-template-columns:1fr 1fr;gap:14px 20px;box-shadow:0 18px 40px -22px rgba(11,61,92,.6)}
+.pl-sea .pl-stat{background:none;border:0;padding:0;border-radius:0}
+.pl-sea .pl-stat b{color:#9FBACB;font-size:12.5px}
+.pl-sea .pl-stat span{color:#fff;font-size:20px;margin-top:2px}
+.pl-sea .pl-stat small{color:#8FB0C4}
+.pl-sea .pl-stat-wind{grid-column:1/-1;display:flex;gap:18px;align-items:center;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.16)}
+.pl-sea .pl-stat-wind span{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.pl-dial{flex:none}
+.pl-ctrl{margin-top:22px;background:#fff;border:1px solid #E6E8DE;border-radius:20px;padding:20px 24px;box-shadow:0 14px 30px -24px rgba(11,61,92,.4)}
+.pl-ctrl h2{font:700 14px 'Archivo',sans-serif;letter-spacing:0;text-transform:none;color:#122130;margin:0 0 10px}
+.pl-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pl-chip{font:600 14px 'Archivo',sans-serif;padding:8px 14px;border-radius:999px;border:1px solid #DEDFD2;background:#FAFAF7;color:#122130;cursor:pointer;transition:all .15s}
+.pl-chip:hover{border-color:#0B3D5C}
+.pl-chip[aria-pressed="true"]{background:#0B3D5C;border-color:#0B3D5C;color:#fff}
+.pl-manual{display:none;margin-top:14px;gap:8px;flex-wrap:wrap}
+.pl-manual.open{display:flex}
+.pl-status{margin:12px 0 0;font-size:13px;color:#51606B}
+.pl-status button{background:none;border:0;color:#AD1E56;font:600 13px 'Archivo',sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+.pl-banner{margin-top:18px;border-radius:16px;background:#E9F3F0;border:1px solid #CFE3DD;color:#122130;padding:14px 18px;display:flex;gap:14px;align-items:center}
+.pl-banner .pl-ico{flex:none;width:38px;height:38px;border-radius:50%;background:#177268;display:grid;place-items:center}
+.pl-banner .pl-ico svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pl-banner h3{font:800 16px 'Archivo',sans-serif;letter-spacing:-.01em;margin:0 0 2px;color:#122130}
+.pl-banner p{margin:0;font-size:14px;color:#51606B;line-height:1.45}
+.pl-res{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:38px 0 6px}
+.pl-res h2{font-size:clamp(26px,3.4vw,34px);line-height:1.08;margin:0}
+.pl-share{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#0b3d1f!important;font-weight:700;font-size:14px;border-radius:999px;padding:11px 18px;text-decoration:none}
+.pl-share:hover{filter:brightness(.96)}
+@media(max-width:900px){
+ .pl-grid{grid-template-columns:1fr}.pl-aside{position:static}
+ .pl-top{grid-template-columns:1fr;gap:26px}
+}
+@media(max-width:720px){
+ .pl-hero{padding-top:92px}
+ .pl-card{flex-wrap:wrap;padding:18px}
+ .pl-card.top{padding:24px 18px 20px}
+ .pl-photo,.pl-card.top .pl-photo{order:-1;width:100%}
+ .pl-card > div:not(.pl-rank):not(.pl-photo):not(.pl-score){flex:1 1 0}
+ .pl-photo.is-empty{display:none}
+ .pl-score{flex-basis:100%;text-align:left;display:flex;align-items:baseline;gap:10px}
+ .pl-score .pl-bar{flex:1}
+ .pl-cta{padding:28px 22px}
+}
+.pl-photo.is-empty{background:linear-gradient(135deg,#DCEBE8,#EFE6D2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='24' viewBox='0 0 60 24'%3E%3Cpath d='M2 12c7-8 14 8 21 0s14 8 21 0 10 4 14 0' fill='none' stroke='%23fff' stroke-opacity='.8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/54px no-repeat}
+.pl-figure:has(img:not([src])){display:none}
+.pl-figure.is-empty{display:none}
+.pl-wrap > .pl-tool{margin-top:36px}
+.pl-wrap > .pl-note{margin-top:16px}
+.pl-readblock .pl-read{margin-top:6px}
