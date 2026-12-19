@@ -704,6 +704,7 @@ body:has(.cookie-banner.is-visible) .blog-wa{display:none;}
 <link rel="stylesheet" href="/css/titulos.css?v=1">
 <script src="/titulos.js?v=1" defer></script>
 <script src="/estadisticas.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/playas.css?v=2">
 </head>
 <body>
 
@@ -781,12 +782,25 @@ body:has(.cookie-banner.is-visible) .blog-wa{display:none;}
 <main>
 <section class="pl-hero">
   <div class="wrap pl-wrap">
-    <span class="eyebrow">Herramienta gratuita</span>
-    <h1>¿A qué playa voy hoy en Conil?</h1>
-    <p class="lead">Dinos qué plan tienes y mira el viento y el mar de hoy. Te ordenamos las playas de Conil de la que mejor te conviene a la que menos.</p>
-
-    <div class="pl-steps">
-      <h2>1 · ¿Qué plan tienes?</h2>
+    <nav class="pl-crumb"><a href="/playas-conil/">Guías de playas</a><span>/</span><span>A qué playa voy hoy</span></nav>
+    <div class="pl-top">
+      <div>
+        <h1>¿A qué playa voy hoy en <em>Conil</em>?</h1>
+        <p class="lead">Dinos qué plan tienes y mira el viento y el mar de hoy. Te ordenamos las playas de Conil de la que mejor te conviene a la que menos.</p>
+      </div>
+      <div>
+        <div class="pl-weather pl-sea" id="plWeather" aria-live="polite">
+          <div class="pl-stat pl-stat-wind"><svg class="pl-dial" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="rgba(255,255,255,.28)"/><text x="32" y="11" font-size="8" fill="#9FBACB" text-anchor="middle">N</text><text x="56" y="35" font-size="8" fill="#9FBACB" text-anchor="middle">E</text><text x="32" y="60" font-size="8" fill="#9FBACB" text-anchor="middle">S</text><text x="8" y="35" font-size="8" fill="#9FBACB" text-anchor="middle">O</text><g id="plDialArrow" transform="rotate(0 32 32)" stroke="#E7B15C" stroke-width="3" stroke-linecap="round" fill="none" opacity=".35"><line x1="32" y1="18" x2="32" y2="46"/><polyline points="24,38 32,46 40,38"/></g></svg><div><b>Viento</b><span id="stWind">—</span><small id="stWindD">Cargando…</small></div></div>
+          <div class="pl-stat"><b>Oleaje</b><span id="stWave">—</span><small id="stWaveD"></small></div>
+          <div class="pl-stat"><b>Agua</b><span id="stSea">—</span><small>temperatura</small></div>
+          <div class="pl-stat"><b>Aire</b><span id="stAir">—</span><small id="stUv"></small></div>
+          <div class="pl-stat"><b>Atardecer</b><span id="stSun">—</span><small>hora local</small></div>
+        </div>
+        <p class="pl-status" id="plStatus"></p>
+      </div>
+    </div>
+    <div class="pl-ctrl">
+      <h2>¿Qué plan tienes?</h2>
       <div class="pl-chips" id="plChips" role="group" aria-label="Tipo de plan">
         <button class="pl-chip" data-p="familia" aria-pressed="true">👨‍👩‍👧 Familia con niños</button>
         <button class="pl-chip" data-p="tranquila" aria-pressed="false">🧘 Tranquilidad</button>
@@ -794,40 +808,29 @@ body:has(.cookie-banner.is-visible) .blog-wa{display:none;}
         <button class="pl-chip" data-p="naturaleza" aria-pressed="false">🌿 Naturaleza y paseo</button>
         <button class="pl-chip" data-p="servicios" aria-pressed="false">🍤 Comer y chiringuito</button>
       </div>
+      <div class="pl-manual" id="plManual">
+        <button class="pl-chip" data-w="calma" aria-pressed="false">Calma</button>
+        <button class="pl-chip" data-w="levante" aria-pressed="false">Levante (viento del este)</button>
+        <button class="pl-chip" data-w="poniente" aria-pressed="false">Poniente (viento del oeste)</button>
+      </div>
     </div>
-
-    <div class="pl-weather" id="plWeather" aria-live="polite">
-      <div class="pl-stat"><b>Viento</b><span id="stWind">—</span><small id="stWindD">Cargando…</small></div>
-      <div class="pl-stat"><b>Oleaje</b><span id="stWave">—</span><small id="stWaveD"></small></div>
-      <div class="pl-stat"><b>Agua</b><span id="stSea">—</span><small>temperatura</small></div>
-      <div class="pl-stat"><b>Aire</b><span id="stAir">—</span><small id="stUv"></small></div>
-      <div class="pl-stat"><b>Atardecer</b><span id="stSun">—</span><small>hora local</small></div>
-    </div>
-    <p class="pl-status" id="plStatus"></p>
-    <div class="pl-manual" id="plManual">
-      <button class="pl-chip" data-w="calma" aria-pressed="false">Calma</button>
-      <button class="pl-chip" data-w="levante" aria-pressed="false">Levante (viento del este)</button>
-      <button class="pl-chip" data-w="poniente" aria-pressed="false">Poniente (viento del oeste)</button>
-    </div>
-
     <div class="pl-banner" id="plBanner">
       <div class="pl-ico"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/></svg></div>
       <div><h3 id="plBannerT">Leyendo el viento…</h3><p id="plBannerP"></p></div>
     </div>
-
+    <div class="pl-res"><h2 class="pl-h2">Tus playas de hoy, ordenadas por <em>encaje</em></h2><a class="pl-share" id="plShare" data-stat="compartir_playa" data-stat-d="Compartir ranking" href="https://wa.me/" target="_blank" rel="noopener">Compartir por WhatsApp</a></div>
     <div class="pl-list" id="plList"></div>
     <p class="pl-note"><b>Importante:</b> es una orientación. El resguardo de cada playa se ha valorado a partir de varias guías locales de Conil (no es una medición) y los datos del viento y del mar son de una zona amplia. Antes de bañarte, mira siempre la bandera, las indicaciones del socorrista y las mareas. Con marea alta algunas calas casi no tienen arena.</p>
-
+    <div class="pl-readblock"><h2 class="pl-h2">Lee <em>también</em></h2><div class="pl-read"><a class="pl-read-item" href="/blog/mejores-playas-conil/"><img src="https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/mejores-playas-conil/portada-1793296151300-Gu_a_de_playas_de_Conil_al_atardecer.jpg" alt="" loading="lazy"><span>Mejores playas de Conil: guía de 6 playas y calas</span></a><a class="pl-read-item" href="/blog/calas-de-roche-conil/"><img src="https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/calas-de-roche-conil/portada-1793218071012-Las_calas_de_Roche__Conil.png" alt="" loading="lazy"><span>Calas de Roche (Conil): cómo llegar, aparcar y qué calas ver</span></a><a class="pl-read-item" href="/blog/los-mejores-lugares-para-ver-el-atardecer-en-conil-de-la-frontera/"><img src="https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/mejoreslugaresatardecer/portada-1793220053391-Atardecer_dorado_en_Conil_de_la_Frontera.png" alt="" loading="lazy"><span>Mejores sitios para ver el atardecer en Conil (6 lugares)</span></a></div></div>
     <div class="pl-cta">
-      <h2>Duerme a un paso de tu playa</h2>
-      <p>Casas con piscina privada y admiten mascotas en Conil. Escríbenos directamente al propietario: sin comisiones.</p>
-      <div class="row"><a class="btn btn-primary" href="/#viviendas">Ver las viviendas</a><a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5)" href="https://wa.me/34650283373?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20%C2%BFA%20qu%C3%A9%20playa%20voy%20hoy%3F" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
-    </div>
-
+<h2>Duerme a un paso de tu <em>playa</em></h2>
+<p>Casas con piscina privada y admiten mascotas en Conil. Escríbenos directamente al propietario: sin comisiones.</p>
+<div class="row"><a class="btn btn-primary" href="/#viviendas">Ver las viviendas</a><a class="btn btn-outline" href="https://wa.me/34650283373?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20%C2%BFA%20qu%C3%A9%20playa%20voy%20hoy%3F" rel="noopener" style="color:#fff;border-color:rgba(255,255,255,.5)" target="_blank">Consultar por WhatsApp</a></div>
+</div>
     <div class="pl-faqs">
-      <h2>Preguntas frecuentes</h2>
-      <details class="pl-faq"><summary>¿Qué playa de Conil es mejor con levante?</summary><p>El levante es el viento del este. Esta herramienta lo lee cada día y ordena las playas según lo resguardadas que suelen estar. Las calas de Roche, rodeadas de acantilados, son las que más resguardan, seguidas de Fuente del Gallo, pero conviene comprobar siempre el estado del mar y la bandera.</p></details><details class="pl-faq"><summary>¿Qué playa de Conil es mejor con poniente?</summary><p>El poniente es el viento del oeste: trae más oleaje y suele refrescar. Con poniente el viento da de cara en casi todas las playas de Conil; la excepción es la Cala del Aceite, que queda resguardada. Con ese viento, la herramienta prioriza la Cala del Aceite y, para el resto, tiene en cuenta tu plan.</p></details><details class="pl-faq"><summary>¿De dónde salen los datos del viento y del mar?</summary><p>De un servicio público de previsión meteorológica y marina que se consulta al abrir la página. Son datos orientativos para una zona amplia: siempre manda la bandera de la playa y las indicaciones del socorrista.</p></details><details class="pl-faq"><summary>¿Sirve para ir con niños?</summary><p>Sí: elige "Familia con niños" y la lista prioriza playas con servicios y mar más tranquilo. En cualquier caso, comprueba la bandera y no pierdas de vista a los pequeños.</p></details>
-    </div>
+<h2>Preguntas <em>frecuentes</em></h2>
+<details class="pl-faq"><summary>¿Qué playa de Conil es mejor con levante?</summary><p>El levante es el viento del este. Esta herramienta lo lee cada día y ordena las playas según lo resguardadas que suelen estar. Las calas de Roche, rodeadas de acantilados, son las que más resguardan, seguidas de Fuente del Gallo, pero conviene comprobar siempre el estado del mar y la bandera.</p></details><details class="pl-faq"><summary>¿Qué playa de Conil es mejor con poniente?</summary><p>El poniente es el viento del oeste: trae más oleaje y suele refrescar. Con poniente el viento da de cara en casi todas las playas de Conil; la excepción es la Cala del Aceite, que queda resguardada. Con ese viento, la herramienta prioriza la Cala del Aceite y, para el resto, tiene en cuenta tu plan.</p></details><details class="pl-faq"><summary>¿De dónde salen los datos del viento y del mar?</summary><p>De un servicio público de previsión meteorológica y marina que se consulta al abrir la página. Son datos orientativos para una zona amplia: siempre manda la bandera de la playa y las indicaciones del socorrista.</p></details><details class="pl-faq"><summary>¿Sirve para ir con niños?</summary><p>Sí: elige "Familia con niños" y la lista prioriza playas con servicios y mar más tranquilo. En cualquier caso, comprueba la bandera y no pierdas de vista a los pequeños.</p></details>
+</div>
   </div>
 </section>
 </main>
@@ -947,6 +950,7 @@ var BEACHES=[
  {n:"Playa del Palmar (Vejer)",z:"Término de Vejer, cerca de Conil",lev:0,pon:0,olas:2,fit:{familia:0,tranquila:1,surf:2,naturaleza:1,servicios:1},tags:["Ambiente surfero","Olas","Atardeceres"],d:"Playa extensa y abierta con muy buenas condiciones para el surf. El mar puede ser fuerte."}
 ];
 var MORE={"Cala del Aceite":"/playas-conil/cala-del-aceite/","Calas de Roche":"/blog/calas-de-roche-conil/","Playa de Fuente del Gallo":"/playas-conil/playa-fuente-del-gallo/","Playa de La Fontanilla":"/blog/playa-de-la-fontanilla/","Playa de Los Bateles":"/playas-conil/playa-de-los-bateles/","Playa de Castilnovo":"/playas-conil/playa-de-castilnovo/","Playa del Palmar (Vejer)":"/playas-conil/playa-del-palmar/"};
+var INFO={"Cala del Aceite": {"f": "/img/playas/cala-del-aceite.jpg", "how": "Se baja por escaleras entre los acantilados, junto al puerto pesquero; es de las calas con acceso más cómodo. Pocos servicios: lleva agua y comida."}, "Calas de Roche": {"f": "https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/mejores-playas-conil/cuerpo-1793455189781-Calas-de-Roche-Cala-Aspero-1.webp", "how": "Hay varios accesos y la mayoría de calas se bajan por escaleras o caminos. Cerca de los accesos hay aparcamiento, pero en verano se llena a mediodía."}, "Playa de Fuente del Gallo": {"f": "https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/mejores-playas-conil/cuerpo-1793455065779-R.jpg", "how": "Hay aparcamiento cerca de los accesos, pero en verano se llena pronto: llega con tiempo."}, "Playa de La Fontanilla": {"f": "https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/playafontanilla/1786886738328-Playa-la-fontanilla-conil-4.jpg", "how": "Restaurantes y chiringuitos junto a la arena. En verano conviene llegar con tiempo y comprobar dónde aparcar."}, "Playa de Los Bateles": {"f": "https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/mejores-playas-conil/cuerpo-1793435879683-OIP.webp", "how": "A pie desde el centro de Conil: está frente al casco antiguo."}, "Playa de Castilnovo": {"f": "https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/mejores-playas-conil/cuerpo-1793455301156-OIP.webp", "how": "Sin paseo marítimo ni chiringuitos permanentes: lleva agua, comida y sombra."}, "Playa del Palmar (Vejer)": {"f": "https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/mejores-playas-conil/cuerpo-1793455253702-7acaa7868be351572adba6c2fcd4b882.jpg", "how": ""}, "Cala Encendida": {"f": "https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/calas-de-roche-conil/1793614053784-cuerpo-1793456772636-cala-encendida-logo.jpg", "how": "Por un sendero acondicionado con pasarela y escaleras que la une con la Cala del Áspero."}, "Cala del Tío Juan de Medina": {"f": "https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/calas-de-roche-conil/1793613989221-cuerpo-1793456569079-del-tio-juan-medina-logo.jpg", "how": "Se baja por escaleras desde la parte superior; no es apta para carritos de bebé."}, "Cala del Pato": {"f": "https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/calas-de-roche-conil/cuerpo-1793456694556-20160819_132247_.jpg", "how": "Sin servicios de playa urbana: lleva calzado cómodo, agua y comida."}};
 var SHEL=["expuesta a este viento","con resguardo medio","bastante resguardada","la mejor resguardada de Conil"];
 var state={plan:"familia",wind:null,spd:null,dir:null,wave:null,manual:null};
 var $=function(i){return document.getElementById(i);};
@@ -999,17 +1003,29 @@ function render(){
   var max=list[0].s,min=list[list.length-1].s;
   $("plList").innerHTML=list.map(function(x,i){
     var pct=Math.round(40+60*((x.s-min)/((max-min)||1)));
-    var b=x.b;
-    return '<article class="pl-card'+(i===0?' top':'')+'"><div class="pl-rank">'+(i+1)+'</div><div>'+
-      (i===0?'<span class="pl-badge">Mejor opción hoy</span>':'')+
+    x.pct=pct;
+    var b=x.b, inf=INFO[b.n]||{};
+    return '<article class="pl-card'+(i===0?' top':'')+'"><div class="pl-rank">'+(i+1)+'</div>'+
+      (inf.f?'<div class="pl-photo"><img src="'+inf.f+'" alt="'+b.n+', Conil" loading="lazy" onerror="this.parentNode.className=this.parentNode.classList[0]+String.fromCharCode(32,105,115,45,101,109,112,116,121);this.remove()"></div>':'')+
+      '<div>'+(i===0?'<span class="pl-badge">Mejor opción hoy</span>':'')+
       '<h3>'+b.n+'</h3><div class="pl-zone">'+b.z+'</div>'+
       '<p class="pl-why">'+why(b,r)+'</p>'+
-      '<div class="pl-meter"><div class="pl-bar"><i style="width:'+pct+'%"></i></div><span class="pl-pct">'+pct+'% encaje</span></div>'+
+      (inf.how?'<p class="pl-how"><b>Cómo llegar:</b> '+inf.how+'</p>':'')+
       '<div class="pl-tags">'+b.tags.map(function(t){return '<span>'+t+'</span>';}).join("")+'</div>'+
-      (MORE[b.n]?'<a class="pl-more" href="'+MORE[b.n]+'">Más información →</a>':'')+'</div></article>';
+      (MORE[b.n]?'<a class="pl-more" href="'+MORE[b.n]+'">Más información →</a>':'')+'</div>'+
+      '<div class="pl-score"><b>'+pct+'<small>%</small></b><span>de encaje</span><div class="pl-bar"><i style="width:'+pct+'%"></i></div></div></article>';
   }).join("");
+  updateShare(list[0],r);
+}
+function updateShare(top,r){
+  var a=$("plShare"); if(!a||!top) return;
+  var rl={levante:"con levante",poniente:"con poniente",calma:"con poco viento",variable:"con viento variable"}[r]||"";
+  var pl={familia:"familiar",tranquila:"tranquilo",surf:"de surf",naturaleza:"de naturaleza y paseo",servicios:"de comer en chiringuito"}[state.plan];
+  var txt="Hoy en Conil"+(rl?" "+rl:"")+", plan "+pl+": la playa que mejor encaja es "+top.b.n+" ("+top.pct+"% de encaje). Mira cuál te conviene a ti: "+location.origin+"/playa-hoy/";
+  a.href="https://wa.me/?text="+encodeURIComponent(txt);
 }
 function setStats(d){
+  var ar=$("plDialArrow"); if(ar){ if(d.dir!=null){ar.setAttribute("transform","rotate("+Math.round(d.dir)+" 32 32)");ar.setAttribute("opacity","1");} else ar.setAttribute("opacity",".35"); }
   if(d.spd!=null){$("stWind").textContent=Math.round(d.spd)+" km/h";$("stWindD").textContent="del "+dirName(d.dir);}
   else {$("stWind").textContent="—";$("stWindD").textContent="sin datos";}
   if(d.wave!=null){$("stWave").textContent=d.wave.toFixed(1)+" m";$("stWaveD").textContent=d.wave<0.6?"mar llana":d.wave<1.2?"suave":d.wave<2?"movido":"fuerte";}
