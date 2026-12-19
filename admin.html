@@ -4160,7 +4160,7 @@ async function loadAlertas(){
 
 /* ============ ESTADÍSTICAS ============ */
 var statsLoaded = false, statsDays = 30;
-var STATS_TITULOS = { visita:"Visitas", clic_whatsapp:"Clics en WhatsApp", clic_email:"Clics en email", clic_telefono:"Clics en teléfono", clic_ficha:"Clics en «Más detalles»", alerta_disponibilidad:"Avisos de disponibilidad", formulario_propietario:"Solicitudes de propietarios" };
+var STATS_TITULOS = { visita:"Visitas", clic_whatsapp:"Clics en WhatsApp", clic_email:"Clics en email", clic_telefono:"Clics en teléfono", clic_ficha:"Clics en «Más detalles»", alerta_disponibilidad:"Avisos de disponibilidad", formulario_propietario:"Solicitudes de propietarios", compartir_playa:"Compartidos por WhatsApp (playa de hoy)" };
 function statsDesde(){
   if(!statsDays) return "2000-01-01T00:00:00Z";
   var d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - (statsDays - 1));
@@ -4207,7 +4207,7 @@ async function loadStats(){
   var d = r.data || {}, tot = {};
   (d.totales || []).forEach(function(t){ tot[t.tipo] = t.n; });
   var vis = tot.visita || 0, wa = tot.clic_whatsapp || 0;
-  var orden = ["visita","clic_whatsapp","clic_email","clic_telefono","clic_ficha","alerta_disponibilidad","formulario_propietario"];
+  var orden = ["visita","clic_whatsapp","clic_email","clic_telefono","clic_ficha","alerta_disponibilidad","formulario_propietario","compartir_playa"];
   var tarjetas = orden.map(function(k){
     var extra = (k === "clic_whatsapp" && vis) ? '<div style="font-size:11.5px;color:var(--ink-faint)">'+(wa*100/vis).toFixed(1).replace(".",",")+' % de las visitas</div>' : "";
     return '<div style="background:var(--cal);border:1px solid var(--line);border-radius:14px;padding:12px 14px"><div style="font-size:26px;font-weight:800;color:var(--ink)">'+(tot[k]||0)+'</div><div style="font-size:12.5px;color:var(--ink-soft)">'+STATS_TITULOS[k]+'</div>'+extra+'</div>';
