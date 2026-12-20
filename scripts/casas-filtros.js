@@ -14,8 +14,8 @@ const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-
 
 // prio: orden de preferencia al elegir la combinación "representante" de un conjunto.
 const FILTERS = [
-  { key: "p6", group: "personas", min: 6, label: "6 o más personas", slug: "para-6-personas", phrase: "para 6 o más personas", text: "Si viajáis varias familias o un grupo grande, estas casas tienen capacidad para 6 o más personas." },
-  { key: "p4", group: "personas", min: 4, label: "4 o más personas", slug: "para-4-personas", phrase: "para 4 o más personas", text: "Casas con espacio para 4 o más personas, pensadas para familias y grupos pequeños de amigos." },
+  { key: "p6", group: "personas", min: 6, label: "6 o más personas", slug: "para-6-personas", phrase: "para 6 o más personas", text: "Si viajáis dos familias o una familia numerosa, estas casas tienen capacidad para 6 o más personas." },
+  { key: "p4", group: "personas", min: 4, label: "4 o más personas", slug: "para-4-personas", phrase: "para 4 o más personas", text: "Casas con espacio para 4 o más personas, pensadas para familias." },
   { key: "d3", group: "dormitorios", min: 3, label: "3 o más dormitorios", slug: "con-3-dormitorios", phrase: "con 3 o más dormitorios", text: "Casas con 3 o más dormitorios, para que cada pareja o familia tenga su espacio." },
   { key: "d2", group: "dormitorios", min: 2, label: "2 o más dormitorios", slug: "con-2-dormitorios", phrase: "con 2 o más dormitorios", text: "Casas con 2 o más dormitorios: más intimidad para familias con niños o dos parejas." },
   { key: "piscina", group: "equip", re: /piscina priv/, label: "Piscina privada", slug: "con-piscina-privada", phrase: "con piscina privada", text: "Una piscina privada permite bañarse sin compartir espacio ni depender de horarios, algo muy valorado con niños y en los meses de calor." },
@@ -134,7 +134,7 @@ function generate(ctx) {
     : `<div class="flt-applied" data-keys="" hidden></div>`;
   const BCSS = `<style>.flt-applied{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:12px 14px;background:#E4F1EE;border:1px solid #bfe0da;border-radius:14px;color:#0B3D5C}.flt-applied[hidden]{display:none}.fa-l{font-weight:800;font-size:13px;margin-right:2px}.fa-c{background:#177268;color:#fff;border-radius:999px;padding:5px 12px;font-weight:600;font-size:13.5px}.fa-x{margin-left:auto;font-size:13.5px;color:#0B3D5C;text-decoration:underline;font-weight:600}</style>`;
 
-  const section = (h1, intro, cards, current, qa, fs_) =>
+  const section = (h1, intro, cards, current, qa, fs_, extra) =>
     `<section class="blog-section" id="casas" style="padding:36px 0 60px"><div class="wrap" style="max-width:1180px">` +
     `<span class="eyebrow">Casas vacacionales en Conil</span>` +
     `<h1 class="casas-h1" style="font-size:clamp(30px,5vw,46px);margin:10px 0 14px">${h.escapeText(h1)}</h1>` +
@@ -145,21 +145,22 @@ function generate(ctx) {
     `` +
     faqBlock(qa) +
     `<div style="margin-top:34px;max-width:900px;background:var(--atlantic);color:#fff;border-radius:20px;padding:26px"><h2 style="font-family:var(--ff-display);font-size:26px;margin:0 0 8px">Reserva directa, sin comisiones</h2><p style="margin:0 0 16px;color:rgba(255,255,255,.85);line-height:1.55">Escríbenos por WhatsApp y te confirmamos disponibilidad y precio para tus fechas.</p><a class="btn btn-primary" href="https://wa.me/34650283373" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>` +
+    (extra || "") +
     `<p style="margin-top:22px;font-size:14px;color:var(--ink-soft);line-height:1.9;max-width:900px">Ver también: ${finalPages.filter((p) => p.filters.length === 1 && p.slug !== current).map((p) => `<a href="/casas-conil/${p.slug}/" style="color:inherit">${h.escapeText(p.filters.map((f) => f.label).join(" + "))}</a>`).join(" · ")}${current ? ` · <a href="/casas-conil/" style="color:inherit">Todas las casas</a>` : ""}</p>` +
     `<p style="margin-top:14px"><a href="/playas-conil/" style="color:var(--atlantic);font-weight:600">Guía de playas de Conil</a> · <a href="/#viviendas" style="color:var(--atlantic);font-weight:600">Ver todas desde la portada</a></p>` +
     `</div><div class="blog-grid" id="blogGrid" style="display:none!important" hidden></div></section>`;
 
-  const build = ({ slug, h1, title, desc, intro, houses, qa, filters }) => {
+  const build = ({ slug, h1, title, desc, intro, houses, qa, filters, extra }) => {
     const url = slug ? `${SITE_URL}/casas-conil/${slug}/` : `${SITE_URL}/casas-conil/`;
     let html = retag(template, { title, desc, url });
     const cards = houses.map((v) => houseCard(v)).join("");
-    html = html.replace(/<section class="blog-section" id="blog">[\s\S]*?<\/section>/, () => section(h1, intro, cards, slug, qa, filters));
+    html = html.replace(/<section class="blog-section" id="blog">[\s\S]*?<\/section>/, () => section(h1, intro, cards, slug, qa, filters, extra));
     const ld = h.jsonLdScript({ "@context": "https://schema.org", "@type": "CollectionPage", name: h1, url, description: desc,
       mainEntity: { "@type": "ItemList", itemListElement: houses.map((v, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/viviendas/${v.slug}/`, name: v.nombre })) } }) + "\n" +
       h.jsonLdScript(h.breadcrumbLd([{ name: "Inicio", url: `${SITE_URL}/` }, { name: "Casas en Conil", url: `${SITE_URL}/casas-conil/` }].concat(slug ? [{ name: h1, url }] : []))) + "\n" +
       h.jsonLdScript({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
     html = html.replace("</head>", () => ld + "\n</head>");
-    html = html.replace("</body>", () => `<script src="/casas-conil/filtros.js" defer></script>\n</body>`);
+    html = html.replace("</body>", () => `<script src="/casas-conil/filtros.js" defer></script>\n<script src="/fechas-picker.js?v=1" defer></script>\n</body>`);
     return html;
   };
 
@@ -182,14 +183,6 @@ function generate(ctx) {
     ["¿Cómo reservo una casa?", "Escríbenos por WhatsApp con tus fechas y el número de personas: te confirmamos disponibilidad y precio directamente, sin comisiones de intermediarios."],
     ["¿Qué filtros puedo usar?", "Puedes filtrar por número de personas, dormitorios y equipamiento (piscina privada, mascotas, parking, aire acondicionado, calefacción, barbacoa y jardín)."],
   ];
-  changed += write(path.join(OUT, "index.html"), build({
-    slug: "", h1: "Alquiler de casas vacacionales en Conil de la Frontera",
-    // Título y descripción propios y distintos de los de cada página de filtro (p. ej. ".../con-piscina-privada/"),
-    // que si no comparten el mismo texto que esta página general.
-    title: "Casas vacacionales en Conil de la Frontera · Conil Vacaciones",
-    desc: h.truncate(`Casas vacacionales en Conil de la Frontera: ${list(viviendas)}. Con piscina privada, admiten mascotas y cerca de la playa. Reserva directa con el propietario.`, 158),
-    intro: `Alquiler de casas vacacionales en Conil de la Frontera: casas con piscina privada, que admiten mascotas y cerca de la playa, para familias, parejas y grupos. Filtra por personas, dormitorios o equipamiento para encontrar la que mejor encaja con tu viaje.`,
-    houses: viviendas, qa: mainQa.concat(extraQa) })) ? 1 : 0;
 
   for (const p of finalPages) {
     const Hh = `Alquiler de casas vacacionales en Conil ${p.phrase}`;
@@ -205,8 +198,36 @@ function generate(ctx) {
       intro, houses: p.houses, qa: qa.concat(extraQa), filters: p.filters })) ? 1 : 0;
   }
 
+  // Páginas de búsquedas turísticas (scripts/casas-landings.js)
+  const taken = new Set(finalPages.map((p) => p.slug));
+  // Se descartan las búsquedas cuyo título coincida con el de una página de filtros ya existente (títulos duplicados).
+  const takenTitles = new Set(finalPages.map((p) => h.truncate(`Alquiler de casas en Conil ${p.phrase} · Conil Vacaciones`, 70)));
+  const landPages = require("./casas-landings").buildLandings(viviendas).filter((p) => !taken.has(p.slug) && !takenTitles.has(p.title));
+  const linkPill = (p) => `<a href="/casas-conil/${p.slug}/" style="display:inline-block;margin:0 6px 6px 0;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--atlantic);font-size:13px;text-decoration:none">${h.escapeText(p.h1)}</a>`;
+  const relatedFor = (p) => {
+    const rel = landPages.filter((x) => x.slug !== p.slug && ((p.q && x.q === p.q) || (p.type && x.type === p.type && !x.q && !x.s) || (p.s && x.s === p.s)));
+    return rel.slice(0, 14);
+  };
+  for (const p of landPages) {
+    const rel = relatedFor(p);
+    const extra = rel.length ? `<div style="margin-top:30px;max-width:900px"><h2 style="font-family:var(--ff-display);color:var(--atlantic);font-size:22px;margin:0 0 12px">Búsquedas relacionadas</h2>${rel.map(linkPill).join("")}</div>` : "";
+    changed += write(path.join(OUT, p.slug, "index.html"), build({
+      slug: p.slug, h1: p.h1, title: p.title, desc: h.truncate(p.desc, 158),
+      intro: h.escapeText(p.intro), houses: p.houses, qa: p.qa.concat(extraQa), extra })) ? 1 : 0;
+  }
+  console.log(`Páginas de búsquedas turísticas: ${landPages.length}`);
+  const hub = landPages.length ? `<div style="margin-top:30px;max-width:900px"><h2 style="font-family:var(--ff-display);color:var(--atlantic);font-size:22px;margin:0 0 12px">Búsquedas populares en Conil</h2>${landPages.map(linkPill).join("")}</div>` : "";
+  changed += write(path.join(OUT, "index.html"), build({
+    slug: "", h1: "Alquiler de casas vacacionales en Conil de la Frontera",
+    // Título y descripción propios y distintos de los de cada página de filtro (p. ej. ".../con-piscina-privada/"),
+    // que si no comparten el mismo texto que esta página general.
+    title: "Casas vacacionales en Conil de la Frontera · Conil Vacaciones",
+    desc: h.truncate(`Casas vacacionales en Conil de la Frontera: ${list(viviendas)}. Con piscina privada, admiten mascotas y cerca de la playa. Reserva directa con el propietario.`, 158),
+    intro: `Alquiler de casas vacacionales en Conil de la Frontera: casas con piscina privada, que admiten mascotas y cerca de la playa, para familias y parejas. Filtra por personas, dormitorios o equipamiento para encontrar la que mejor encaja con tu viaje.`,
+    houses: viviendas, qa: mainQa.concat(extraQa), extra: hub })) ? 1 : 0;
+
   // Páginas huérfanas (combinaciones que ya no existen)
-  const active = new Set(finalPages.map((p) => p.slug));
+  const active = new Set(finalPages.map((p) => p.slug).concat(landPages.map((p) => p.slug)));
   if (fs.existsSync(OUT)) {
     for (const d of fs.readdirSync(OUT, { withFileTypes: true })) {
       if (d.isDirectory() && !active.has(d.name)) { fs.rmSync(path.join(OUT, d.name), { recursive: true, force: true }); changed++; }
@@ -224,7 +245,7 @@ function generate(ctx) {
   };
   changed += write(path.join(OUT, "filtros.json"), JSON.stringify(manifest)) ? 1 : 0;
 
-  const urls = [{ loc: `${SITE_URL}/casas-conil/`, changefreq: "weekly", priority: "0.8" }].concat(finalPages.map((p) => ({ loc: `${SITE_URL}/casas-conil/${p.slug}/`, changefreq: "weekly", priority: "0.6" })));
+  const urls = [{ loc: `${SITE_URL}/casas-conil/`, changefreq: "weekly", priority: "0.8" }].concat(finalPages.map((p) => ({ loc: `${SITE_URL}/casas-conil/${p.slug}/`, changefreq: "weekly", priority: "0.6" })), landPages.map((p) => ({ loc: `${SITE_URL}/casas-conil/${p.slug}/`, changefreq: "weekly", priority: "0.5" })));
   return { pages: finalPages, urls, changed };
 }
 
