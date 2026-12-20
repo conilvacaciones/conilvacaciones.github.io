@@ -1,0 +1,16 @@
+/* Calendario de entrada/salida (fechas-picker.js). Colores de Conil Vacaciones. */
+.flatpickr-calendar{font-family:var(--ff-body,system-ui,sans-serif);border-radius:16px;border:1px solid #e3e7e1;box-shadow:0 22px 55px -14px rgba(11,61,92,.38);z-index:100000}
+.flatpickr-calendar.open{z-index:100000}
+.flatpickr-months .flatpickr-month,.flatpickr-current-month .flatpickr-monthDropdown-months,.flatpickr-current-month input.cur-year,.flatpickr-weekdays,span.flatpickr-weekday{color:#0B3D5C;fill:#0B3D5C;background:transparent;font-weight:700}
+.flatpickr-months .flatpickr-prev-month,.flatpickr-months .flatpickr-next-month{color:#0B3D5C;fill:#0B3D5C}
+.flatpickr-day{border-radius:10px;font-weight:600;color:#243746}
+.flatpickr-day.today{border-color:#177268}
+.flatpickr-day.selected,.flatpickr-day.selected:hover,.flatpickr-day.selected:focus{background:#0B3D5C;border-color:#0B3D5C;color:#fff}
+.flatpickr-day:hover{background:#E4F1EE;border-color:#E4F1EE}
+.flatpickr-day.flatpickr-disabled,.flatpickr-day.flatpickr-disabled:hover{color:#c3cbd1;background:transparent;border-color:transparent}
+.flatpickr-day.cv-range:not(.selected){background:#E4F1EE;border-color:#E4F1EE;color:#0B3D5C}
+.flatpickr-day.cv-entry,.flatpickr-day.cv-entry.flatpickr-disabled,.flatpickr-day.cv-entry:hover{background:#177268;border-color:#177268;color:#fff;opacity:1;cursor:default}
+.cv-cap{padding:10px 14px 2px;font:700 12.5px var(--ff-body,system-ui,sans-serif);color:#177268;letter-spacing:.02em}
+.cv-cap i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#177268;margin-right:6px;vertical-align:-1px}
+input.cv-fecha{cursor:pointer}
+.search-widget.in-hero .search-field input.cv-fecha{min-height:52px}
