@@ -218,6 +218,8 @@ input,textarea{font:inherit;}
 .search-field label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;text-transform:uppercase;letter-spacing:.03em;}
 .search-field input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);font-family:var(--ff-body);font-size:14.5px;color:var(--ink);background:var(--cal);}
 .search-field input:focus{outline:2px solid var(--atlantic-soft);outline-offset:1px;}
+.search-field select{-webkit-appearance:none;appearance:none;width:100%;box-sizing:border-box;padding:11px 34px 11px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);font-family:var(--ff-body);font-size:14.5px;color:var(--ink);background:var(--cal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230B3D5C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/12px;cursor:pointer}
+.search-field select:focus{outline:2px solid var(--atlantic-soft);outline-offset:1px}
 .search-needs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 20px;}
 .search-needs label{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink);background:var(--cal);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;user-select:none;}
 .search-needs input[type="checkbox"]{accent-color:var(--atlantic);width:15px;height:15px;}
@@ -663,6 +665,23 @@ html{scroll-behavior:smooth;}
   .gallery.mosaic .gallery-main{grid-row:1;}
   .gallery.mosaic .gallery-thumbs{display:none!important;}
 }
+/* Botones de compartir y me gusta sobre la foto (solo móvil) */
+.gal-actions{display:none;}
+.gal-act{width:42px;height:42px;border-radius:50%;background:#fff;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(11,61,92,.3);}
+.gal-act svg{width:20px;height:20px;fill:none;stroke:#0B3D5C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+#galFav svg{stroke:var(--bougain,#D6336C);}
+#galFav.is-fav svg{fill:var(--bougain,#D6336C);}
+.mini-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#0B3D5C;color:#fff;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;z-index:500;}
+.mini-toast.show{opacity:1;transform:translate(-50%,0);}
+/* Móvil: sin "Volver a todas las casas" y foto principal con bordes redondeados */
+@media (max-width:760px){
+  #modalClose{display:none!important;}
+  .mh-actions{display:none!important;}
+  .gallery.mosaic{position:relative;}
+  .gal-actions{display:flex;position:absolute;top:12px;right:12px;gap:10px;z-index:6;}
+  .gallery.mosaic{margin:0 14px 24px!important;border-radius:22px!important;overflow:hidden!important;}
+  .gallery.mosaic .gallery-main{border-radius:22px!important;overflow:hidden;}
+}
 .lightbox{position:fixed;inset:0;z-index:300;background:rgba(8,20,30,.94);display:flex;align-items:center;justify-content:center;padding:56px 70px;}
 .lightbox[hidden]{display:none;}
 .lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;}
@@ -844,6 +863,10 @@ html{scroll-behavior:smooth;}
         <div class="gallery-main" id="galleryMain"></div>
         <div class="gallery-thumbs" id="galleryThumbs"></div>
         <button type="button" class="gallery-all" id="galleryAll" style="display:none"></button>
+        <div class="gal-actions" id="galActions">
+          <button type="button" class="gal-act" id="galShare" title="Compartir" aria-label="Compartir"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+          <button type="button" class="gal-act" id="galFav" title="Guardar como favorita" aria-label="Guardar como favorita"><svg><use href="#i-heart"/></svg></button>
+        </div>
       </div>
       <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galería de fotos" hidden>
         <button type="button" class="lb-close" id="lbClose" aria-label="Cerrar">&times;</button>
@@ -1061,7 +1084,7 @@ html{scroll-behavior:smooth;}
         </div>
         <div class="search-field">
           <label for="searchGuests">Personas</label>
-          <input type="number" id="searchGuests" min="1" max="30" value="2">
+          <select id="searchGuests" aria-label="Personas"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
         </div>
       </div>
       <div class="search-needs" id="searchNeeds">
@@ -1252,7 +1275,7 @@ function iconSvg(id, cls){ return '<svg class="'+(cls||'icon')+'"><use href="#'+
 
 function formatRatingNum(n){ return n.toFixed(1).replace(".", ","); }
 function ratingBadgeHTML(info){
-  if(!info || !info.count) return '<span class="badge-pill">Nueva</span>';
+  if(!info || !info.count) return '';
   var label = info.count === 1 ? "1 reseña" : info.count + " reseñas";
   return '<span class="rating-stars">'+iconSvg("i-star")+'<b>'+formatRatingNum(info.avg)+'/5</b><span class="rc">('+label+')</span></span>';
 }
@@ -1297,7 +1320,7 @@ function renderHouseCards(list, matchInfo){
         '<div class="house-meta">'+
           '<span>'+iconSvg("i-users")+h.guests+' pers.</span>'+
           '<span>'+iconSvg("i-bed")+h.bedrooms+' dorm.</span>'+
-          (h.bathrooms ? '<span>'+iconSvg("i-bath")+h.bathrooms+' baños</span>' : '')+
+          (h.bathrooms ? '<span>'+iconSvg("i-bath")+h.bathrooms+' '+(h.bathrooms==1?'baño':'baños')+'</span>' : '')+
           (h.sofaCama ? '<span>'+iconSvg("i-sofa")+'Sofá cama</span>' : '')+
           (h.area ? '<span>'+iconSvg("i-expand")+h.area+' m²</span>' : '')+
         '</div>'+
@@ -1889,9 +1912,9 @@ function openModal(id){
     regEl.style.display = "none";
   }
   document.getElementById("modalStats").innerHTML =
-    '<span>'+iconSvg("i-users")+currentHouse.guests+' huéspedes</span>'+
-    '<span>'+iconSvg("i-bed")+currentHouse.bedrooms+' dormitorios</span>'+
-    (currentHouse.bathrooms ? '<span>'+iconSvg("i-bath")+currentHouse.bathrooms+' baños</span>' : '')+
+    '<span>'+iconSvg("i-users")+currentHouse.guests+' '+(currentHouse.guests==1?'huésped':'huéspedes')+'</span>'+
+    '<span>'+iconSvg("i-bed")+currentHouse.bedrooms+' '+(currentHouse.bedrooms==1?'dormitorio':'dormitorios')+'</span>'+
+    (currentHouse.bathrooms ? '<span>'+iconSvg("i-bath")+currentHouse.bathrooms+' '+(currentHouse.bathrooms==1?'baño':'baños')+'</span>' : '')+
     (currentHouse.sofaCama ? '<span>'+iconSvg("i-sofa")+'Sofá cama</span>' : '')+
     (currentHouse.area ? '<span>'+iconSvg("i-expand")+currentHouse.area+' m²</span>' : '')+
     '<span>'+iconSvg("i-pin")+currentHouse.distance+'</span>';
@@ -2031,10 +2054,43 @@ function actualizarBotonFavorito(house){
   var activo = esFavorito(house.id);
   btn.classList.toggle("is-fav", activo);
   btn.title = activo ? "Quitar de favoritos" : "Guardar como favorita";
-  btn.onclick = function(){
-    var ahoraFavorito = toggleFavorito(house.id);
-    btn.classList.toggle("is-fav", ahoraFavorito);
-    btn.title = ahoraFavorito ? "Quitar de favoritos" : "Guardar como favorita";
+  var gb = document.getElementById("galFav");
+  var pintar = function(f){
+    [btn, gb].forEach(function(x){
+      if(!x) return;
+      x.classList.toggle("is-fav", f);
+      x.title = f ? "Quitar de favoritos" : "Guardar como favorita";
+    });
+  };
+  pintar(activo);
+  var alternar = function(e){
+    if(e && e.stopPropagation) e.stopPropagation();
+    pintar(toggleFavorito(house.id));
+  };
+  btn.onclick = alternar;
+  if(gb) gb.onclick = alternar;
+}
+
+function showMiniToast(msg){
+  var t = document.createElement("div");
+  t.className = "mini-toast"; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(function(){ t.classList.add("show"); }, 10);
+  setTimeout(function(){ t.remove(); }, 2300);
+}
+// Botón de compartir sobre la foto (móvil): abre el menú de compartir del teléfono; si no existe, copia el enlace
+function setupGalleryShare(url, title, resumen){
+  var s = document.getElementById("galShare");
+  if(!s) return;
+  s.onclick = function(e){
+    e.stopPropagation();
+    if(navigator.share){
+      navigator.share({ title: title, text: resumen ? title + " — " + resumen : title, url: url }).catch(function(){});
+      return;
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showMiniToast("Enlace copiado"); });
+    }
   };
 }
 
@@ -2092,6 +2148,7 @@ function updateViviendaHeroHeading(house){
     metaDesc.setAttribute("content", house.name + ", vivienda vacacional en Conil de la Frontera. " + (descTexto || "Fotos, precio, servicios y disponibilidad. Reserva directa con el propietario."));
   }
   renderShareButtons("shareButtons", window.location.href, house.name + ", Conil de la Frontera", house.tagline || "");
+  setupGalleryShare(window.location.href, house.name + ", Conil de la Frontera", house.tagline || "");
   actualizarBotonFavorito(house);
 }
 

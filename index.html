@@ -795,6 +795,9 @@ a.contact-item:hover{box-shadow:var(--shadow-card);transform:translateY(-2px);}
 .search-widget.in-hero .sf-box{border:0;background:transparent;}
 .search-widget.in-hero .search-field input{padding:4px 0;font-size:16px;font-weight:600;color:#0B3D5C;min-height:0;}
 .search-widget.in-hero .search-field input[type=date]{min-height:0;}
+.search-field select{-webkit-appearance:none;appearance:none;width:100%;box-sizing:border-box;padding:11px 34px 11px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);font-family:var(--ff-body);font-size:14.5px;color:var(--ink);background:var(--cal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230B3D5C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/12px;cursor:pointer}
+.search-field select:focus{outline:2px solid var(--atlantic-soft);outline-offset:1px}
+.search-widget.in-hero .search-field select{border:0;background-color:transparent;background-position:right 2px center;padding:4px 28px 4px 0;font-size:16px;font-weight:600;color:#0B3D5C;min-height:0;outline-offset:-2px}
 .search-widget.in-hero .search-actions{gap:10px;flex-wrap:nowrap;}
 .search-widget.in-hero #searchBtn{border-radius:999px;padding:17px 32px;background:#0B3D5C;box-shadow:none;order:3;}
 .search-widget.in-hero #openFiltros{border-radius:999px;background:#eef1ee;border:0 !important;padding:17px 22px;order:2;}
@@ -965,6 +968,7 @@ a.contact-item:hover{box-shadow:var(--shadow-card);transform:translateY(-2px);}
 }
 </script>
 <script src="/estadisticas.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/menu-movil.css?v=1">
 </head>
 <body>
 
@@ -1094,7 +1098,7 @@ a.contact-item:hover{box-shadow:var(--shadow-card);transform:translateY(-2px);}
         </div>
         <div class="search-field">
           <label for="searchGuests">Personas</label>
-          <div class="sf-box"><input type="number" id="searchGuests" min="1" max="30" value="2"></div>
+          <div class="sf-box"><select id="searchGuests" aria-label="Personas"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
         </div>
         <div class="search-actions">
           <button class="btn btn-primary" id="searchBtn">Buscar casa</button>
@@ -1605,7 +1609,7 @@ function iconSvg(id, cls){ return '<svg class="'+(cls||'icon')+'"><use href="#'+
 
 function formatRatingNum(n){ return n.toFixed(1).replace(".", ","); }
 function ratingBadgeHTML(info){
-  if(!info || !info.count) return '<span class="badge-pill">Nueva</span>';
+  if(!info || !info.count) return '';
   var label = info.count === 1 ? "1 reseña" : info.count + " reseñas";
   return '<span class="rating-stars">'+iconSvg("i-star")+'<b>'+formatRatingNum(info.avg)+'/5</b><span class="rc">('+label+')</span></span>';
 }
@@ -1792,10 +1796,14 @@ function runSearch(){
     return;
   }
 
+  var FL = window.cvFiltros, fk = (FL && FL.keys && FL.keys.length) ? FL : null;
+  var fInfo = fk ? " Filtros aplicados: " + fk.labels.join(", ") + ". (Pulsa Limpiar para quitarlos.)" : "";
+
   var scored = HOUSES.map(function(h){
     var fitsGuests = h.guests >= guests;
     var fitsDates = (start && end) ? houseIsAvailable(h, start, end) : true;
-    if(!fitsGuests || !fitsDates) return null;
+    var fitsFilters = fk ? fk.has(h.id) : true;
+    if(!fitsGuests || !fitsDates || !fitsFilters) return null;
 
     var houseIcons = (h.amenities || []).map(function(a){ return a.icon; });
     var matchedNeeds = needIcons.filter(function(n){ return houseIcons.indexOf(n) !== -1; });
@@ -1824,10 +1832,10 @@ function runSearch(){
       if(noneAvailableForDates){
         msgEl.textContent = "En esas fechas no hay ningún alojamiento disponible. Elige otra fecha.";
       } else {
-        msgEl.textContent = "No hay ninguna casa disponible en esas fechas que cumpla los demás criterios. Prueba a cambiar las fechas o quitar algún filtro.";
+        msgEl.textContent = "No hay ninguna casa disponible en esas fechas que cumpla los demás criterios. Prueba a cambiar las fechas o quitar algún filtro." + fInfo;
       }
     } else {
-      msgEl.textContent = "No hemos encontrado casas para esos criterios.";
+      msgEl.textContent = "No hemos encontrado casas para esos criterios." + fInfo;
     }
     msgEl.classList.remove("has-results");
     try{
@@ -1839,17 +1847,19 @@ function runSearch(){
     }catch(e){}
   } else {
     var slotOk = document.getElementById("alertSlotHome"); if(slotOk) slotOk.innerHTML = "";
-    msgEl.textContent = "Te recomendamos " + resultHouses.length + " casa" + (resultHouses.length === 1 ? "" : "s") + " para tu búsqueda, ordenadas de mejor a peor encaje.";
+    msgEl.textContent = "Te recomendamos " + resultHouses.length + " casa" + (resultHouses.length === 1 ? "" : "s") + " para tu búsqueda, ordenadas de mejor a peor encaje." + fInfo;
     msgEl.classList.add("has-results");
   }
   document.getElementById("housesGrid").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 document.getElementById("searchBtn").addEventListener("click", runSearch);
+window.runSearch = runSearch; // el panel de Filtros (casas-conil/filtros.js) lo llama para recomendar casas con las fechas elegidas
 document.getElementById("searchClearBtn").addEventListener("click", function(){
   document.getElementById("searchCheckin").value = "";
   document.getElementById("searchCheckout").value = "";
   document.getElementById("searchGuests").value = "2";
+  window.cvFiltros = null;
   document.getElementById("searchResultMsg").textContent = "";
   document.getElementById("searchResultMsg").classList.remove("has-results");
   renderHouseCards();
@@ -1975,7 +1985,7 @@ async function initHouses(){
       if(qp.get("entrada") || qp.get("salida") || qp.get("personas")){
         if(qp.get("entrada")) document.getElementById("searchCheckin").value = qp.get("entrada");
         if(qp.get("salida")) document.getElementById("searchCheckout").value = qp.get("salida");
-        if(qp.get("personas")) document.getElementById("searchGuests").value = qp.get("personas");
+        if(qp.get("personas")){ var sg = document.getElementById("searchGuests"), pv = String(parseInt(qp.get("personas"), 10) || 2); if(![].some.call(sg.options, function(o){ return o.value === pv; })){ var op = document.createElement("option"); op.value = pv; op.textContent = pv; sg.appendChild(op); } sg.value = pv; }
         runSearch();
       }
     }catch(e){}
@@ -2248,9 +2258,9 @@ function openModal(id){
     regEl.style.display = "none";
   }
   document.getElementById("modalStats").innerHTML =
-    '<span>'+iconSvg("i-users")+currentHouse.guests+' huéspedes</span>'+
-    '<span>'+iconSvg("i-bed")+currentHouse.bedrooms+' dormitorios</span>'+
-    (currentHouse.bathrooms ? '<span>'+iconSvg("i-bath")+currentHouse.bathrooms+' baños</span>' : '')+
+    '<span>'+iconSvg("i-users")+currentHouse.guests+' '+(currentHouse.guests==1?'huésped':'huéspedes')+'</span>'+
+    '<span>'+iconSvg("i-bed")+currentHouse.bedrooms+' '+(currentHouse.bedrooms==1?'dormitorio':'dormitorios')+'</span>'+
+    (currentHouse.bathrooms ? '<span>'+iconSvg("i-bath")+currentHouse.bathrooms+' '+(currentHouse.bathrooms==1?'baño':'baños')+'</span>' : '')+
     (currentHouse.sofaCama ? '<span>'+iconSvg("i-sofa")+'Sofá cama</span>' : '')+
     (currentHouse.area ? '<span>'+iconSvg("i-expand")+currentHouse.area+' m²</span>' : '')+
     '<span>'+iconSvg("i-pin")+currentHouse.distance+'</span>';

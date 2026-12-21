@@ -9,7 +9,7 @@
     ".cva form{margin-top:12px;display:grid;gap:10px}" +
     ".cva label{display:block;font-size:12px;font-weight:600;color:#4a5a66;margin-bottom:4px}" +
     ".cva input{box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid #d9ddd6;border-radius:10px;background:#fff;font:inherit;font-size:16px;color:#16242e}" +
-    ".cva .cva-r{display:grid;grid-template-columns:1fr 1fr;gap:10px}" +
+    ".cva .cva-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cva .cva-r>div{min-width:0}.cva input{min-width:0}" +
     ".cva button[type=submit]{min-height:46px;border:0;border-radius:999px;background:#D6336C;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}" +
     ".cva button[disabled]{opacity:.6;cursor:default}" +
     ".cva .cva-m{font-size:13px;margin:0;line-height:1.4}.cva .cva-ok{color:#177268;font-weight:600}.cva .cva-err{color:#b3261e}" +

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Página no encontrada · Conil Vacaciones</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png?v=4">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--atlantic:#0B3D5C;--teal:#177268;--pink:#D6336C;--sol:#E8B04A;--cal:#F1F2EA;--ink:#16242e;--soft:#4a5a66}
+html,body{min-height:100%}
+body{font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,#fbf6e8 0%,#eaf4f2 70%,#d8ebf0 100%);display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
+header{padding:22px 24px}
+header a{display:inline-flex;align-items:center}
+header img{height:52px;width:auto;display:block}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 24px 60px;position:relative;z-index:1}
+.num{font-family:"Fraunces",Georgia,serif;font-weight:600;font-style:italic;font-size:clamp(96px,26vw,190px);line-height:.9;color:var(--atlantic);letter-spacing:-.02em}
+.num span{color:var(--sol)}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(26px,6vw,40px);line-height:1.15;color:var(--atlantic);margin:18px 0 12px}
+p{color:var(--soft);font-size:clamp(16px,4vw,18px);line-height:1.55;max-width:520px;margin:0 auto}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--atlantic);color:#fff;box-shadow:0 10px 24px -12px rgba(11,61,92,.7)}
+.btn-s{background:#fff;color:var(--atlantic);border:1.5px solid #cfd9d6}
+.links{margin-top:26px;font-size:15px;color:var(--soft)}
+.links a{color:var(--teal);font-weight:600;text-decoration:none;margin:0 8px;white-space:nowrap}
+.links a:hover{text-decoration:underline}
+.wa{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--pink);font-weight:700;text-decoration:none;font-size:15.5px}
+.wa:hover{text-decoration:underline}
+.waves{position:fixed;left:0;right:0;bottom:0;height:130px;z-index:0;pointer-events:none}
+.waves svg{width:100%;height:100%;display:block}
+.sun{position:fixed;top:-60px;right:-50px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#fbd77a 0%,#f6c35a 45%,rgba(246,195,90,0) 70%);opacity:.75;z-index:0}
+</style>
+</head>
+<body>
+<div class="sun" aria-hidden="true"></div>
+<header><a href="/" aria-label="Conil Vacaciones"><img src="/icons/logo-color.png" alt="Conil Vacaciones"></a></header>
+<main>
+  <div class="num" aria-hidden="true">4<span>0</span>4</div>
+  <h1 id="t">Esta página se ha ido a la playa</h1>
+  <p id="d">No hemos encontrado lo que buscas. Puede que el enlace esté mal escrito o que la página ya no exista. Te ayudamos a encontrar tu casa en Conil.</p>
+  <div class="btns">
+    <a class="btn btn-p" id="b1" href="/">Volver al inicio</a>
+    <a class="btn btn-s" id="b2" href="/casas-conil/">Ver viviendas</a>
+  </div>
+  <div class="links"><a id="l1" href="/blog/">Blog</a>·<a id="l2" href="/playas-conil/">Playas de Conil</a>·<a id="l3" href="/#contacto">Contacto</a></div>
+  <a class="wa" id="wa" href="https://wa.me/34650283373?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20alojamiento%20en%20Conil" target="_blank" rel="noopener">💬 Escríbenos por WhatsApp</a>
+</main>
+<div class="waves" aria-hidden="true"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0 60 C240 10 480 110 720 60 C960 10 1200 110 1440 60 L1440 130 L0 130Z" fill="#177268" opacity=".18"/><path d="M0 85 C260 40 500 125 760 85 C1000 48 1220 115 1440 80 L1440 130 L0 130Z" fill="#0B3D5C" opacity=".22"/></svg></div>
+<script>
+(function(){
+  // Misma página para la versión en inglés (/en/...): GitHub Pages usa un único 404.html para toda la web.
+  if(location.pathname.indexOf("/en/")!==0) return;
+  document.documentElement.lang="en"; document.title="Page not found · Conil Vacaciones";
+  var set=function(id,t,h){var e=document.getElementById(id); if(!e) return; e.textContent=t; if(h) e.setAttribute("href",h);};
+  set("t","This page went to the beach");
+  set("d","We couldn't find what you were looking for. The link may be misspelled or the page may no longer exist. Let us help you find your home in Conil.");
+  set("b1","Back to home","/en/"); set("b2","See homes","/en/#viviendas");
+  set("l1","Blog (in Spanish)","/blog/"); set("l2","Conil beaches (in Spanish)","/playas-conil/"); set("l3","Contact","/en/#contacto");
+  set("wa","💬 Message us on WhatsApp");
+})();
+</script>
+</body>
+</html>
