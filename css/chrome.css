@@ -108,3 +108,23 @@
 .footer-inner .logo img{height:76px;background:#fff;padding:10px 18px;border-radius:18px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);}
 
 .footer-inner .logo img{height:76px;background:#fff;padding:10px 18px;border-radius:18px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);}
+/* Menú móvil: página blanca a pantalla completa que entra desde la derecha hacia la izquierda. */
+@media (max-width:900px){
+  .site-header:has(.main-nav.open),
+  .site-header:has(.main-nav.open) .header-inner{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .main-nav{
+    position:fixed!important;inset:0!important;top:0!important;width:100%!important;max-width:none!important;
+    height:100vh!important;height:100dvh!important;box-sizing:border-box;margin:0;
+    padding:112px 28px 40px!important;background:#fff!important;border-radius:0!important;
+    transform:translateX(100%);visibility:hidden;overflow-y:auto;z-index:1;
+    transition:transform .32s ease, visibility 0s linear .32s!important;
+  }
+  .main-nav.open{transform:translateX(0)!important;visibility:visible;transition:transform .32s ease, visibility 0s linear 0s!important}
+  .nav-backdrop,.nav-backdrop.open{display:none!important}
+  .main-nav ul{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+  .main-nav li{border-bottom:1px solid #e6eae4}
+  .main-nav a{display:block;padding:20px 4px;font-family:var(--ff-display,Georgia,serif);font-size:26px;font-weight:600;color:#0B3D5C!important;border:0!important;background:none}
+  .main-nav a:active{background:#f3f6f2}
+  .main-nav a::after{display:none!important}
+  .logo,.header-actions{position:relative;z-index:2}
+}
