@@ -29,7 +29,8 @@
   }
   function pre() {
     var el = document.querySelector(".flt-applied"), k = el && el.getAttribute("data-keys");
-    return k ? k.split(",") : [];
+    if (k) return k.split(",");
+    return (window.cvFiltros && window.cvFiltros.keys) ? window.cvFiltros.keys.slice() : [];
   }
   function load() {
     if (data) return Promise.resolve(data);
@@ -53,7 +54,25 @@
     var url = list.length ? target() : null, ul = panel.querySelector(".flt-list");
     ul.innerHTML = "";
     go.textContent = "Ver resultados";
-    go.onclick = function () { if (url) location.href = url; };
+    go.onclick = function () {
+      if (!url) return;
+      // En la portada, con fechas elegidas: se quedan fechas y personas y se recomiendan las casas
+      // disponibles que cumplan los filtros (en vez de ir a una página de filtro sin esas fechas).
+      var ci = document.getElementById("searchCheckin"), co = document.getElementById("searchCheckout");
+      if (typeof window.runSearch === "function" && document.getElementById("housesGrid") && ci && co && ci.value && co.value) {
+        var keys = selKeys(), ids = {};
+        data.houses.forEach(function (h) { ids[h.id] = h.keys; });
+        window.cvFiltros = {
+          keys: keys,
+          labels: keys.map(function (k) { var f = data.filters.filter(function (x) { return x.key === k; })[0]; return f ? f.label : k; }),
+          has: function (id) { var hk = ids[id]; return !!hk && keys.every(function (k) { return hk.indexOf(k) !== -1; }); }
+        };
+        panel.remove(); panel = null;
+        window.runSearch();
+        return;
+      }
+      location.href = url;
+    };
   }
   function chip(f) {
     var b = document.createElement("button"); b.type = "button"; b.className = "flt-chip"; b.textContent = f.label; b.setAttribute("aria-pressed", "false");
