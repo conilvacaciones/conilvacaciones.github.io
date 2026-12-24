@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>
+/* Entrada del blog (/blog/<slug>/): se oculta la página hasta que la entrada está abierta con su diseño final.
+   Así, en móviles lentos, no se ve un instante la versión sin diseño mientras termina de cargar. */
+(function(){
+  if(!/\/blog\/[a-z0-9-]+\/?$/i.test(location.pathname)) return;
+  var d = document.documentElement; d.classList.add("cv-post");
+  setTimeout(function(){ d.classList.remove("cv-post"); }, 3500);
+})();
+</script>
+<style>html.cv-post body{visibility:hidden}html.cv-post .blog-modal-backdrop.open,html.cv-post .blog-modal-backdrop.open *{visibility:visible}</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="pageTitle">Qué hacer en Conil de la Frontera | Conil Vacaciones</title>
@@ -691,9 +701,9 @@ body:has(.cookie-banner.is-visible) .blog-wa{display:none;}
 <link rel="stylesheet" href="/css/titulos.css?v=1">
 <script src="/titulos.js?v=1" defer></script>
 <script src="/estadisticas.js?v=1" defer></script>
+<style>/* Blog a pantalla completa */.blog-modal-panel{max-width:none}.blog-modal-cover{max-height:70vh}.blog-modal-body{padding-left:clamp(20px,5vw,90px);padding-right:clamp(20px,5vw,90px)}</style>
 <script type="application/ld+json" id="blogPostJsonLd">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://conilvacaciones.github.io/blog/mejores-restaurantes-conil/#articulo","mainEntityOfPage":{"@type":"WebPage","@id":"https://conilvacaciones.github.io/blog/mejores-restaurantes-conil/"},"headline":"Los mejores restaurantes de Conil de la Frontera: dónde comer","inLanguage":"es-ES","author":{"@type":"Organization","@id":"https://conilvacaciones.github.io/#organization","name":"Conil Vacaciones","url":"https://conilvacaciones.github.io/","logo":"https://conilvacaciones.github.io/images/og-logo.png"},"publisher":{"@type":"Organization","@id":"https://conilvacaciones.github.io/#organization","name":"Conil Vacaciones","url":"https://conilvacaciones.github.io/","logo":"https://conilvacaciones.github.io/images/og-logo.png"},"description":"Descubre dónde comer en Conil de la Frontera: restaurantes de pescado, atún rojo, tapas y cocina andaluza para disfrutar durante tus vacaciones.","image":["https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/mejores-restaurantes-conil/portada-1793295232702-Sabores_del_mar_en_Conil.jpg"],"datePublished":"2026-10-29T17:27:48.448Z"}</script>
 <script type="application/ld+json" id="breadcrumbJsonLd">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://conilvacaciones.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://conilvacaciones.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Los mejores restaurantes de Conil de la Frontera: dónde comer","item":"https://conilvacaciones.github.io/blog/mejores-restaurantes-conil/"}]}</script>
-<style>/* Blog a pantalla completa */.blog-modal-panel{max-width:none}.blog-modal-cover{max-height:70vh}.blog-modal-body{padding-left:clamp(20px,5vw,90px);padding-right:clamp(20px,5vw,90px)}</style>
 </head>
 <body>
 
@@ -842,7 +852,7 @@ body:has(.cookie-banner.is-visible) .blog-wa{display:none;}
 (function(){
   if(!/\/blog\/[a-z0-9-]+\/?$/i.test(location.pathname)) return;
   var art = document.querySelector("#blogGrid .blog-static-post"), box = document.getElementById("blogModalBackdrop");
-  if(!art || !box) return;
+  if(!art || !box){ document.documentElement.classList.remove("cv-post"); return; }
   var h1 = document.querySelector("h1"), img = art.querySelector("img"), date = art.querySelector(".blog-date"), cont = art.querySelector(".blog-modal-content");
   var cover = document.getElementById("blogModalCover");
   if(cover && img){ var im = document.createElement("img"); im.src = img.getAttribute("src"); im.alt = img.getAttribute("alt") || ""; cover.innerHTML = ""; cover.appendChild(im); }
@@ -850,6 +860,7 @@ body:has(.cookie-banner.is-visible) .blog-wa{display:none;}
   var t = document.getElementById("blogModalTitle"); if(t && h1) t.textContent = h1.textContent;
   var c = document.getElementById("blogModalContent"); if(c && cont) c.innerHTML = cont.innerHTML;
   box.classList.add("open"); document.body.style.overflow = "hidden";
+  document.documentElement.classList.remove("cv-post");
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

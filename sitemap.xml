@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://conilvacaciones.github.io/</loc>
     <changefreq>weekly</changefreq>
@@ -144,1166 +144,2876 @@
     <loc>https://conilvacaciones.github.io/viviendas/casa-vacacional-con-piscina/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462206-apartamento_margot_exterior_x2.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655463368-apartamento_margot_porche.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655460294-apartamento_margot_barbacoa.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655463044-apartamento_margot_piscina.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/viviendas/bungalow-vacacional-en-conil/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1788015292132-LUZJ1021.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1788015290172-IERK9028.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1788015283268-AHUO6493.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1788015287379-HETD3288.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/viviendas/apartamento-en-conil-con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796470479551-PHOTO-2026-12-05-11-49-58_2_.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796470487301-PHOTO-2026-12-05-11-49-58_5_.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796470485882-PHOTO-2026-12-05-11-49-58_3_.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796470487891-PHOTO-2026-12-05-11-49-58.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/viviendas/casa-los-3-olivos-de-roche/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1787663295261-casa_cristina_jardin.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1787663415428-casa_cristina_amacas.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1787663295973-casa_cristina_piscina.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1787663293837-casa_cristina_exterior.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/viviendas/casita-vacacional-con-piscina/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1787580383081-casa_paqui_-_zona_relax.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1787580418685-casa_paqui_jardin.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1787580361150-Casa_paqui_-_ducha_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1787580413636-casa_paqui_entrada.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/viviendas/bungalow-con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1787571406527-NCDUE2905.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1787571407407-NDUNE8048.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1787571408534-SPZQE2680.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1787571404209-HQMVE6443.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-6-personas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-4-personas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-2-dormitorios/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/que-admiten-mascotas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-parking/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-aire-acondicionado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-calefaccion/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-barbacoa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-6-personas-y-2-dormitorios/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-6-personas-y-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-4-personas-y-2-dormitorios/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-6-personas-y-admiten-mascotas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-4-personas-y-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-6-personas-y-parking/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-4-personas-y-admiten-mascotas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-6-personas-y-aire-acondicionado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-4-personas-y-parking/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-2-dormitorios-y-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-4-personas-y-aire-acondicionado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-2-dormitorios-y-admiten-mascotas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-6-personas-y-barbacoa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-4-personas-y-calefaccion/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-2-dormitorios-y-parking/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-piscina-privada-y-admiten-mascotas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-6-personas-y-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-4-personas-y-barbacoa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-2-dormitorios-y-aire-acondicionado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-piscina-privada-y-parking/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/para-4-personas-y-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-piscina-privada-y-aire-acondicionado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/que-admiten-mascotas-y-parking/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-2-dormitorios-y-barbacoa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-piscina-privada-y-calefaccion/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/que-admiten-mascotas-y-aire-acondicionado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-2-dormitorios-y-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-piscina-privada-y-barbacoa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/que-admiten-mascotas-y-calefaccion/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-parking-y-aire-acondicionado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-piscina-privada-y-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/que-admiten-mascotas-y-barbacoa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/que-admiten-mascotas-y-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-parking-y-barbacoa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-aire-acondicionado-y-calefaccion/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-parking-y-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-aire-acondicionado-y-barbacoa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-aire-acondicionado-y-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-calefaccion-y-barbacoa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-calefaccion-y-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/con-barbacoa-y-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/donde-alojarse-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/donde-dormir-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/hospedaje-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-directo-con-el-propietario-en-conil/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-casas-en-conil-sin-comisiones/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-y-apartamentos-para-vacaciones-en-conil/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-que-admiten-mascotas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-con-parking/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-con-aire-acondicionado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-con-barbacoa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-con-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-con-calefaccion/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-cerca-de-la-playa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-en-roche/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-cerca-de-las-calas-de-roche/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-para-familias/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-para-ir-con-ninos/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-para-parejas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-para-4-personas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-para-6-personas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-economico-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alojamientos-turisticos-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alojamientos-turisticos-en-conil-con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alojamientos-turisticos-en-conil-cerca-de-la-playa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alojamientos-turisticos-en-conil-para-familias/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-viviendas-particulares-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-viviendas-particulares-en-conil-con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-viviendas-particulares-en-conil-cerca-de-la-playa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-viviendas-particulares-en-conil-para-familias/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-que-admiten-mascotas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-con-parking/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-con-aire-acondicionado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-con-barbacoa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-con-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-con-calefaccion/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-cerca-de-la-playa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-en-roche/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-cerca-de-las-calas-de-roche/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-para-familias/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-para-ir-con-ninos/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-para-parejas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-para-4-personas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-para-6-personas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-economicas-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-vacaciones-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-vacaciones-en-conil-con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-vacaciones-en-conil-cerca-de-la-playa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-vacaciones-en-conil-para-familias/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-casas-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-casas-en-conil-cerca-de-la-playa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-casas-en-conil-para-familias/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-que-admiten-mascotas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-con-parking/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-con-barbacoa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-con-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-cerca-de-la-playa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-en-roche/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-cerca-de-las-calas-de-roche/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-para-familias/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-para-ir-con-ninos/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-para-4-personas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-para-6-personas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-turisticos-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-turisticos-en-conil-con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-turisticos-en-conil-cerca-de-la-playa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-turisticos-en-conil-para-familias/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-apartamentos-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-apartamentos-en-conil-con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-apartamentos-en-conil-cerca-de-la-playa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-apartamentos-en-conil-para-familias/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-que-admiten-mascotas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-con-parking/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-con-aire-acondicionado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-con-barbacoa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-con-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-cerca-de-la-playa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-en-roche/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-cerca-de-las-calas-de-roche/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-para-familias/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-para-ir-con-ninos/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-para-4-personas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-economicos-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-bungalows-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-bungalows-en-conil-con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-bungalows-en-conil-cerca-de-la-playa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-bungalows-en-conil-para-familias/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-que-admiten-mascotas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-con-parking/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-con-aire-acondicionado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-con-barbacoa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-con-jardin-privado/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-con-calefaccion/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-cerca-de-la-playa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-en-roche/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-cerca-de-las-calas-de-roche/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-para-familias/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-para-ir-con-ninos/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-para-parejas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-para-4-personas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-en-conil-para-6-personas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/chalets-de-alquiler-vacacional-economicos-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-chalets-en-conil-de-la-frontera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-chalets-en-conil-con-piscina-privada/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-chalets-en-conil-cerca-de-la-playa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-de-chalets-en-conil-para-familias/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-en-verano/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-en-junio/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-en-julio/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-en-agosto/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-en-septiembre/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-en-octubre/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-en-semana-santa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-en-navidad/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-en-otono/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-en-invierno/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-en-primavera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-en-verano/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-en-junio/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-en-julio/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-en-agosto/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-en-septiembre/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-en-octubre/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-en-semana-santa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-en-navidad/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-en-otono/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-en-invierno/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-en-primavera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-en-verano/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-en-junio/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-en-julio/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-en-agosto/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-en-septiembre/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-en-octubre/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-en-semana-santa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-en-navidad/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-en-otono/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-en-invierno/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/apartamentos-de-alquiler-vacacional-en-conil-en-primavera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-en-verano/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-en-junio/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-en-julio/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-en-agosto/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-en-septiembre/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-en-octubre/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-en-semana-santa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-en-navidad/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-en-otono/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-en-invierno/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/bungalows-de-alquiler-vacacional-en-conil-en-primavera/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-con-piscina-privada-en-verano/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-con-piscina-privada-en-verano/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-para-familias-en-verano/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-para-familias-en-verano/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-con-piscina-privada-en-agosto/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-con-piscina-privada-en-agosto/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-para-familias-en-agosto/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-para-familias-en-agosto/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-con-piscina-privada-en-septiembre/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-con-piscina-privada-en-septiembre/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-para-familias-en-septiembre/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-para-familias-en-septiembre/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-con-piscina-privada-en-semana-santa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-con-piscina-privada-en-semana-santa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/alquiler-vacacional-en-conil-para-familias-en-semana-santa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/casas-conil/casas-de-alquiler-vacacional-en-conil-para-familias-en-semana-santa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/blog/los-mejores-lugares-para-ver-el-atardecer-en-conil-de-la-frontera/</loc>

@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>
+/* Entrada del blog (/blog/<slug>/): se oculta la página hasta que la entrada está abierta con su diseño final.
+   Así, en móviles lentos, no se ve un instante la versión sin diseño mientras termina de cargar. */
+(function(){
+  if(!/\/blog\/[a-z0-9-]+\/?$/i.test(location.pathname)) return;
+  var d = document.documentElement; d.classList.add("cv-post");
+  setTimeout(function(){ d.classList.remove("cv-post"); }, 3500);
+})();
+</script>
+<style>html.cv-post body{visibility:hidden}html.cv-post .blog-modal-backdrop.open,html.cv-post .blog-modal-backdrop.open *{visibility:visible}</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="pageTitle">Qué hacer en Conil de la Frontera | Conil Vacaciones</title>
@@ -691,10 +701,10 @@ body:has(.cookie-banner.is-visible) .blog-wa{display:none;}
 <link rel="stylesheet" href="/css/titulos.css?v=1">
 <script src="/titulos.js?v=1" defer></script>
 <script src="/estadisticas.js?v=1" defer></script>
+<style>/* Blog a pantalla completa */.blog-modal-panel{max-width:none}.blog-modal-cover{max-height:70vh}.blog-modal-body{padding-left:clamp(20px,5vw,90px);padding-right:clamp(20px,5vw,90px)}</style>
 <script type="application/ld+json" id="blogPostJsonLd">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://conilvacaciones.github.io/blog/conil-con-tu-mascota/#articulo","mainEntityOfPage":{"@type":"WebPage","@id":"https://conilvacaciones.github.io/blog/conil-con-tu-mascota/"},"headline":"Conil con perro: playas, paseos y consejos para viajar","inLanguage":"es-ES","author":{"@type":"Organization","@id":"https://conilvacaciones.github.io/#organization","name":"Conil Vacaciones","url":"https://conilvacaciones.github.io/","logo":"https://conilvacaciones.github.io/images/og-logo.png"},"publisher":{"@type":"Organization","@id":"https://conilvacaciones.github.io/#organization","name":"Conil Vacaciones","url":"https://conilvacaciones.github.io/","logo":"https://conilvacaciones.github.io/images/og-logo.png"},"description":"Viajar a Conil con perro: normas de playa, paseos por el casco antiguo, mejor época y cómo elegir alojamiento que admita mascotas.","image":["https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/conil-con-tu-mascota/portada-1793289094473-Conil_con_perro_al_atardecer.jpg"],"datePublished":"2026-10-29T15:49:08.043Z"}</script>
 <script type="application/ld+json" id="breadcrumbJsonLd">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://conilvacaciones.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://conilvacaciones.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Conil con perro: playas, paseos y consejos para viajar","item":"https://conilvacaciones.github.io/blog/conil-con-tu-mascota/"}]}</script>
 <script type="application/ld+json" id="faqJsonLd">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Puedo llevar a mi perro a la playa en Conil durante el verano?","acceptedAnswer":{"@type":"Answer","text":"El acceso depende de la normativa vigente y de las restricciones aplicables a cada playa y temporada. Consulta la información municipal actualizada antes de acudir."}},{"@type":"Question","name":"¿Se puede pasear con perro por el centro de Conil?","acceptedAnswer":{"@type":"Answer","text":"Puedes organizar paseos por los espacios públicos respetando las normas municipales, utilizando la correa cuando corresponda y atendiendo a las restricciones señalizadas."}},{"@type":"Question","name":"¿Qué debo llevar para pasar el día con mi perro?","acceptedAnswer":{"@type":"Answer","text":"Agua, un recipiente portátil, correa, bolsas higiénicas y protección frente al calor. Si vais a hacer una ruta, prepara también lo necesario según la duración y las condiciones del recorrido."}},{"@type":"Question","name":"¿Todos los alojamientos de Conil admiten mascotas?","acceptedAnswer":{"@type":"Answer","text":"No. Es importante confirmar directamente las condiciones de cada alojamiento antes de reservar, incluidos posibles suplementos y limitaciones."}}]}</script>
-<style>/* Blog a pantalla completa */.blog-modal-panel{max-width:none}.blog-modal-cover{max-height:70vh}.blog-modal-body{padding-left:clamp(20px,5vw,90px);padding-right:clamp(20px,5vw,90px)}</style>
 </head>
 <body>
 
@@ -843,7 +853,7 @@ body:has(.cookie-banner.is-visible) .blog-wa{display:none;}
 (function(){
   if(!/\/blog\/[a-z0-9-]+\/?$/i.test(location.pathname)) return;
   var art = document.querySelector("#blogGrid .blog-static-post"), box = document.getElementById("blogModalBackdrop");
-  if(!art || !box) return;
+  if(!art || !box){ document.documentElement.classList.remove("cv-post"); return; }
   var h1 = document.querySelector("h1"), img = art.querySelector("img"), date = art.querySelector(".blog-date"), cont = art.querySelector(".blog-modal-content");
   var cover = document.getElementById("blogModalCover");
   if(cover && img){ var im = document.createElement("img"); im.src = img.getAttribute("src"); im.alt = img.getAttribute("alt") || ""; cover.innerHTML = ""; cover.appendChild(im); }
@@ -851,6 +861,7 @@ body:has(.cookie-banner.is-visible) .blog-wa{display:none;}
   var t = document.getElementById("blogModalTitle"); if(t && h1) t.textContent = h1.textContent;
   var c = document.getElementById("blogModalContent"); if(c && cont) c.innerHTML = cont.innerHTML;
   box.classList.add("open"); document.body.style.overflow = "hidden";
+  document.documentElement.classList.remove("cv-post");
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
