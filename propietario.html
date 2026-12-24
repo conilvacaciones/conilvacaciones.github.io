@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Panel de propietarios · Conil Vacaciones</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f6f4ee;color:#14313f}main{max-width:620px;margin:auto;padding:16px}
+.c{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px}h1{font-size:20px}h2{font-size:17px;margin:0 0 10px}
+input,select,textarea,button{font:inherit;padding:10px;border:1px solid #d5d0c4;border-radius:10px;width:100%;background:#fff;color:inherit}label{display:block;font-size:13px;margin-top:8px;color:#5b6a74}
+button{cursor:pointer;margin-top:10px;background:#0b3d5c;color:#fff;border:0}.s{background:#fff;color:#0b3d5c;border:1px solid #0b3d5c}
+.n{display:flex;justify-content:space-between;align-items:center;gap:8px}.n button{width:auto;margin:0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:10px}.cal button{margin:0;padding:10px 0;background:#f4f6f3;color:#14313f}
+.cal .r{background:#0b3d5c;color:#fff}.cal .b{background:#f2c879}.cal .sel{outline:3px solid #d6336c}[hidden]{display:none!important}
+</style></head><body><main>
+<div class="n"><h1>Conil Vacaciones</h1><button id="out" class="s" hidden>Salir</button></div>
+<form id="login" class="c"><label>Correo<input id="mail" type="email" required></label><label>Contraseña<input id="pass" type="password" required></label><button>Entrar</button></form>
+<div id="app" hidden>
+ <div class="c"><select id="viv" aria-label="Vivienda"></select>
+  <div class="n" style="margin-top:10px"><button class="s" id="prev" aria-label="Mes anterior">‹</button><b id="mes"></b><button class="s" id="next" aria-label="Mes siguiente">›</button></div>
+  <div class="cal" id="cal"></div><p style="font-size:13px">Azul: alquilado · Amarillo: bloqueado · Toca un día para ver o añadir.</p></div>
+ <form id="f" class="c" hidden><h2 id="tit"></h2>
+  <label>Tipo<select name="tipo"><option value="reserva">Alquiler</option><option value="bloqueo">Bloquear fechas</option></select></label>
+  <label>Entrada<input name="fecha_inicio" type="date" required></label><label>Salida<input name="fecha_fin" type="date" required></label>
+  <div id="extra"><label>Huésped<input name="huesped"></label><label>Teléfono<input name="telefono" type="tel"></label><label>Personas<input name="personas" type="number" min="1"></label>
+  <label>Precio total (€)<input name="precio" type="number" min="0" step="0.01"></label><label>Señal pagada (€)<input name="senal" type="number" min="0" step="0.01"></label>
+  <label id="lcom">Comisión Conil Vacaciones (€)<input name="comision" type="number" min="0" step="0.01"></label>
+  <label>Alquilado por<input name="origen" list="or"><datalist id="or"><option>Conil Vacaciones</option><option>Airbnb</option><option>Booking</option><option>Directo</option></datalist></label></div>
+  <label>Notas<textarea name="notas"></textarea></label><button id="save">Guardar</button><button type="button" class="s" id="del">Eliminar</button></form>
+ <form id="own" class="c" hidden><h2>Dar acceso a un propietario a esta vivienda</h2><input id="omail" type="email" placeholder="Correo del propietario" required><button>Dar acceso</button></form>
+</div></main>
+<script>
+var sb=supabase.createClient("https://bjuxswhdktkvlrnuejuz.supabase.co","sb_publishable_Z_Mlw0dn2p9uOOpQn4QL4w_wx74m27G");
+var $=function(i){return document.getElementById(i)},f=$("f"),admin=false,uid,res=[],cur=null,m=new Date();m.setDate(1);
+var CAMPOS=["tipo","huesped","telefono","personas","precio","senal","comision","origen","notas"];
+function fail(e){if(e){alert(e.message);return true}return false}
+async function start(){
+  var s=(await sb.auth.getSession()).data.session;
+  $("login").hidden=!!s;$("app").hidden=$("out").hidden=!s;if(!s)return;
+  uid=s.user.id;admin=(await sb.rpc("es_admin")).data===true;
+  var v=await sb.from("viviendas").select("id,nombre").order("orden");if(fail(v.error))return;
+  var list=v.data;
+  if(!admin){var p=await sb.from("propietarios").select("vivienda_id").eq("user_id",uid);if(fail(p.error))return;
+    var ids=p.data.map(function(x){return String(x.vivienda_id)});list=list.filter(function(x){return ids.indexOf(String(x.id))>-1})}
+  $("viv").replaceChildren(...list.map(function(x){return new Option(x.nombre,x.id)}));
+  $("own").hidden=!admin;$("lcom").querySelector("input").readOnly=!admin;
+  if(!list.length){$("cal").textContent="Aún no tienes ninguna vivienda asignada.";return}
+  load();
+}
+async function load(){
+  f.hidden=true;
+  var r=await sb.from("reservas").select("id,fecha_inicio,fecha_fin,creado_por,reservas_datos(*)").eq("vivienda_id",$("viv").value);
+  if(fail(r.error))return;
+  res=r.data.map(function(x){var d=Array.isArray(x.reservas_datos)?x.reservas_datos[0]:x.reservas_datos;return Object.assign({},d||{},x)});draw();
+}
+function iso(y,mo,d){return y+"-"+String(mo+1).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
+function draw(){
+  var y=m.getFullYear(),mo=m.getMonth(),c=$("cal");c.replaceChildren();
+  $("mes").textContent=m.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
+  "LMXJVSD".split("").forEach(function(d){var e=document.createElement("b");e.textContent=d;c.appendChild(e)});
+  for(var i=0;i<(m.getDay()+6)%7;i++)c.appendChild(document.createElement("i"));
+  for(let d=1,n=new Date(y,mo+1,0).getDate();d<=n;d++){
+    let day=iso(y,mo,d),r=res.find(function(x){return day>=x.fecha_inicio&&day<x.fecha_fin}),b=document.createElement("button");
+    b.type="button";b.textContent=d;if(r)b.className=r.tipo==="bloqueo"?"b":"r";
+    b.onclick=function(){edit(r,day)};c.appendChild(b);
+  }
+}
+function edit(r,day){
+  cur=r||null;f.reset();f.hidden=false;
+  var next=new Date(day+"T12:00:00");next.setDate(next.getDate()+1);
+  f.fecha_inicio.value=r?r.fecha_inicio:day;f.fecha_fin.value=r?r.fecha_fin:iso(next.getFullYear(),next.getMonth(),next.getDate());
+  if(r)CAMPOS.forEach(function(k){if(r[k]!=null)f[k].value=r[k]});
+  var can=!r||admin||r.creado_por===uid;
+  [].forEach.call(f.elements,function(e){e.disabled=!can});
+  $("save").hidden=!can;$("del").hidden=!r||!can;
+  $("tit").textContent=!r?"Nuevo":can?"Editar":"Reserva de Conil Vacaciones";
+  // la comisión se enseña al admin y en las reservas que la tengan
+  $("lcom").hidden=!(admin||(r&&r.comision!=null));
+  tipo();f.scrollIntoView({behavior:"smooth"});
+}
+function tipo(){$("extra").hidden=f.tipo.value==="bloqueo"}
+f.tipo.onchange=tipo;
+f.onsubmit=async function(ev){
+  ev.preventDefault();$("save").disabled=true;
+  var fechas={fecha_inicio:f.fecha_inicio.value,fecha_fin:f.fecha_fin.value},id=cur&&cur.id,q;
+  if(id)q=await sb.from("reservas").update(fechas).eq("id",id).select("id").single();
+  else q=await sb.from("reservas").insert(Object.assign({vivienda_id:$("viv").value},fechas)).select("id").single();
+  if(!fail(q.error)){
+    var d={reserva_id:q.data.id};
+    CAMPOS.forEach(function(k){var val=f[k].value;if(d.tipo==="bloqueo"&&k!=="notas")val="";d[k]=val===""?null:val});
+    var e=(await sb.from("reservas_datos").upsert(d)).error;
+    if(fail(e)&&!id)await sb.from("reservas").delete().eq("id",q.data.id);
+    await load();
+  }
+  $("save").disabled=false;
+};
+$("del").onclick=async function(){
+  if(this.dataset.ok!=="1"){this.dataset.ok="1";this.textContent="Toca otra vez para eliminar";return}
+  this.dataset.ok="";this.textContent="Eliminar";
+  if(!fail((await sb.from("reservas").delete().eq("id",cur.id)).error))load();
+};
+$("own").onsubmit=async function(e){e.preventDefault();
+  if(!fail((await sb.rpc("asignar_propietario",{correo:$("omail").value,vivienda:$("viv").value})).error)){alert("Acceso dado");this.reset()}};
+$("login").onsubmit=async function(e){e.preventDefault();if(!fail((await sb.auth.signInWithPassword({email:$("mail").value,password:$("pass").value})).error))start()};
+$("out").onclick=async function(){await sb.auth.signOut();location.reload()};
+$("viv").onchange=load;
+$("prev").onclick=function(){m.setMonth(m.getMonth()-1);draw()};$("next").onclick=function(){m.setMonth(m.getMonth()+1);draw()};
+start();
+</script></body></html>
