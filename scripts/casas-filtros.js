@@ -104,7 +104,7 @@ function generate(ctx) {
     check: ico('<path d="M5 12.5l4.2 4.2L19 7"/>'),
     bath: ico('<path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2zM6 12V6a2 2 0 0 1 3.5-1.3M7 19l-1 2M17 19l1 2"/>'),
   };
-  const houseCard = (v) => {
+  const houseCard = (v, eager) => {
     const href = `/viviendas/${encodeURIComponent(v.slug)}/`;
     const foto = v.fotosUrls && v.fotosUrls[0];
     const am = (v.amenities || []);
@@ -114,7 +114,7 @@ function generate(ctx) {
       ? `<div class="hc-pl">Desde</div><div class="hc-pv">${h.escapeText(v.precio)} € <small>/ ${v.unidadPrecio}</small></div>`
       : `<div class="hc-pv nop">Consultar precio</div>`;
     return `<article class="house-card" data-id="${h.escapeAttr(v.id)}"><a href="${href}" class="house-photo" style="display:block;background:linear-gradient(135deg,#0B3D5C,#177268)" aria-label="${h.escapeAttr(v.nombre)}">` +
-      (foto ? `<img src="${h.escapeAttr(foto)}" alt="${h.escapeAttr(v.nombre)}" loading="lazy">` : "") + `</a>` +
+      (foto ? `<img src="${h.escapeAttr(foto)}" alt="${h.escapeAttr(v.nombre)}, alquiler vacacional en Conil de la Frontera" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}>` : "") + `</a>` +
       `<div class="house-body"><h3 class="house-title"><a href="${href}" style="color:inherit;text-decoration:none">${h.escapeText(v.nombre)}</a></h3>` +
       `<div class="house-loc">${I.pin}<span>${h.escapeText(v.zona || "Conil de la Frontera")}</span>${v.distancia ? `<span>${h.escapeText(v.distancia)}</span>` : ""}</div>` +
       `<div class="house-meta"><span>${I.users}${v.huespedes} pers.</span><span>${I.bed}${v.dormitorios} dorm.</span>${v.banos ? `<span>${I.bath}${v.banos} ${v.banos == 1 ? "baño" : "baños"}</span>` : ""}</div>` +
@@ -153,10 +153,20 @@ function generate(ctx) {
   const build = ({ slug, h1, title, desc, intro, houses, qa, filters, extra }) => {
     const url = slug ? `${SITE_URL}/casas-conil/${slug}/` : `${SITE_URL}/casas-conil/`;
     let html = retag(template, { title, desc, url });
-    const cards = houses.map((v) => houseCard(v)).join("");
+    // Imagen principal: foto de la primera vivienda (en vez del logo), para que Google pueda mostrarla junto al resultado.
+    const photos = houses.map((v) => v.fotosUrls && v.fotosUrls[0]).filter(Boolean);
+    const hero = photos[0];
+    if (hero) {
+      html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, (m, a, b) => a + h.escapeAttr(hero) + b)
+        .replace(/(<meta name="twitter:image" content=")[^"]*(")/, (m, a, b) => a + h.escapeAttr(hero) + b);
+      html = html.replace(/(<meta property="og:image" content="[^"]*">)/, (m) => m + `\n<meta property="og:image:alt" content="${h.escapeAttr(h1)}">`);
+    }
+    html = html.replace("</head>", () => `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">\n<link rel="image_src" href="${h.escapeAttr(hero || SITE_URL + "/images/og-logo.png")}">\n</head>`);
+    const cards = houses.map((v, i) => houseCard(v, i === 0)).join("");
     html = html.replace(/<section class="blog-section" id="blog">[\s\S]*?<\/section>/, () => section(h1, intro, cards, slug, qa, filters, extra));
     const ld = h.jsonLdScript({ "@context": "https://schema.org", "@type": "CollectionPage", name: h1, url, description: desc,
-      mainEntity: { "@type": "ItemList", itemListElement: houses.map((v, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/viviendas/${v.slug}/`, name: v.nombre })) } }) + "\n" +
+      ...(hero ? { image: photos.slice(0, 3), primaryImageOfPage: { "@type": "ImageObject", url: hero, contentUrl: hero, caption: h1 } } : {}),
+      mainEntity: { "@type": "ItemList", itemListElement: houses.map((v, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/viviendas/${v.slug}/`, name: v.nombre, ...(v.fotosUrls && v.fotosUrls[0] ? { image: v.fotosUrls[0] } : {}) })) } }) + "\n" +
       h.jsonLdScript(h.breadcrumbLd([{ name: "Inicio", url: `${SITE_URL}/` }, { name: "Casas en Conil", url: `${SITE_URL}/casas-conil/` }].concat(slug ? [{ name: h1, url }] : []))) + "\n" +
       h.jsonLdScript({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
     html = html.replace("</head>", () => ld + "\n</head>");
@@ -245,7 +255,8 @@ function generate(ctx) {
   };
   changed += write(path.join(OUT, "filtros.json"), JSON.stringify(manifest)) ? 1 : 0;
 
-  const urls = [{ loc: `${SITE_URL}/casas-conil/`, changefreq: "weekly", priority: "0.8" }].concat(finalPages.map((p) => ({ loc: `${SITE_URL}/casas-conil/${p.slug}/`, changefreq: "weekly", priority: "0.6" })), landPages.map((p) => ({ loc: `${SITE_URL}/casas-conil/${p.slug}/`, changefreq: "weekly", priority: "0.5" })));
+  const imgsOf = (hs) => (hs || []).map((v) => v.fotosUrls && v.fotosUrls[0]).filter(Boolean).slice(0, 3);
+  const urls = [{ loc: `${SITE_URL}/casas-conil/`, changefreq: "weekly", priority: "0.8", images: imgsOf(viviendas) }].concat(finalPages.map((p) => ({ loc: `${SITE_URL}/casas-conil/${p.slug}/`, changefreq: "weekly", priority: "0.6", images: imgsOf(p.houses) })), landPages.map((p) => ({ loc: `${SITE_URL}/casas-conil/${p.slug}/`, changefreq: "weekly", priority: "0.5", images: imgsOf(p.houses) })));
   return { pages: finalPages, urls, changed };
 }
 

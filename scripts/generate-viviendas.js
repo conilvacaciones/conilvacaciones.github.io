@@ -688,23 +688,27 @@ function buildBlogPageContent(template, post) {
   return html;
 }
 
+function imageTags(urls) {
+  return (urls || []).filter(Boolean).slice(0, 5).map((u) => `\n    <image:image>\n      <image:loc>${escapeAttr(u)}</image:loc>\n    </image:image>`).join("");
+}
+
 function buildSitemap(viviendas, blogPosts) {
   const staticEntries = STATIC_PAGES.concat(discoverBeachPages()).map(
     (p) => `  <url>\n    <loc>${escapeAttr(p.loc)}</loc>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`
   );
   const viviendaEntries = viviendas.map((v) => {
     const loc = `${SITE_URL}/viviendas/${encodeURIComponent(v.slug)}/`;
-    return `  <url>\n    <loc>${escapeAttr(loc)}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`;
+    return `  <url>\n    <loc>${escapeAttr(loc)}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>${imageTags(v.fotosUrls)}\n  </url>`;
   });
   const blogEntries = (blogPosts || []).map((p) => {
     const loc = `${SITE_URL}/blog/${encodeURIComponent(p.slug)}/`;
     return `  <url>\n    <loc>${escapeAttr(loc)}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`;
   });
   const filtroEntries = (CASAS_FILTROS_URLS || []).map(
-    (p) => `  <url>\n    <loc>${escapeAttr(p.loc)}</loc>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`
+    (p) => `  <url>\n    <loc>${escapeAttr(p.loc)}</loc>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>${imageTags(p.images)}\n  </url>`
   );
   const entries = staticEntries.concat(viviendaEntries).concat(filtroEntries).concat(blogEntries).join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries}\n</urlset>\n`;
 }
 
 // Genera páginas /dir/<slug>/index.html a partir de una plantilla, y elimina
