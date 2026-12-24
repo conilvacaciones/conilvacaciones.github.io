@@ -701,6 +701,7 @@ body:has(.cookie-banner.is-visible) .blog-wa{display:none;}
 <link rel="stylesheet" href="/css/titulos.css?v=1">
 <script src="/titulos.js?v=1" defer></script>
 <script src="/estadisticas.js?v=1" defer></script>
+<style>/* Blog a pantalla completa */.blog-modal-panel{max-width:none}.blog-modal-cover{max-height:70vh}.blog-modal-body{padding-left:clamp(20px,5vw,90px);padding-right:clamp(20px,5vw,90px)}</style>
 </head>
 <body>
 
@@ -1242,7 +1243,6 @@ function closeBlogModal(volverAtras){
   }
 }
 document.getElementById("blogModalClose").addEventListener("click", closeBlogModal);
-blogBackdrop.addEventListener("click", function(e){ if(e.target === blogBackdrop) closeBlogModal(); });
 document.addEventListener("keydown", function(e){ if(e.key === "Escape" && blogBackdrop.classList.contains("open")) closeBlogModal(); });
 window.addEventListener("popstate", function(){
   if(!isOnPostUrl() && blogBackdrop.classList.contains("open")){
