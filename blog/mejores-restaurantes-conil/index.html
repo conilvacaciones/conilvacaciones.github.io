@@ -693,6 +693,7 @@ body:has(.cookie-banner.is-visible) .blog-wa{display:none;}
 <script src="/estadisticas.js?v=1" defer></script>
 <script type="application/ld+json" id="blogPostJsonLd">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://conilvacaciones.github.io/blog/mejores-restaurantes-conil/#articulo","mainEntityOfPage":{"@type":"WebPage","@id":"https://conilvacaciones.github.io/blog/mejores-restaurantes-conil/"},"headline":"Los mejores restaurantes de Conil de la Frontera: dónde comer","inLanguage":"es-ES","author":{"@type":"Organization","@id":"https://conilvacaciones.github.io/#organization","name":"Conil Vacaciones","url":"https://conilvacaciones.github.io/","logo":"https://conilvacaciones.github.io/images/og-logo.png"},"publisher":{"@type":"Organization","@id":"https://conilvacaciones.github.io/#organization","name":"Conil Vacaciones","url":"https://conilvacaciones.github.io/","logo":"https://conilvacaciones.github.io/images/og-logo.png"},"description":"Descubre dónde comer en Conil de la Frontera: restaurantes de pescado, atún rojo, tapas y cocina andaluza para disfrutar durante tus vacaciones.","image":["https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-blog/mejores-restaurantes-conil/portada-1793295232702-Sabores_del_mar_en_Conil.jpg"],"datePublished":"2026-10-29T17:27:48.448Z"}</script>
 <script type="application/ld+json" id="breadcrumbJsonLd">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://conilvacaciones.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://conilvacaciones.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Los mejores restaurantes de Conil de la Frontera: dónde comer","item":"https://conilvacaciones.github.io/blog/mejores-restaurantes-conil/"}]}</script>
+<style>/* Blog a pantalla completa */.blog-modal-panel{max-width:none}.blog-modal-cover{max-height:70vh}.blog-modal-body{padding-left:clamp(20px,5vw,90px);padding-right:clamp(20px,5vw,90px)}</style>
 </head>
 <body>
 
@@ -1234,7 +1235,6 @@ function closeBlogModal(volverAtras){
   }
 }
 document.getElementById("blogModalClose").addEventListener("click", closeBlogModal);
-blogBackdrop.addEventListener("click", function(e){ if(e.target === blogBackdrop) closeBlogModal(); });
 document.addEventListener("keydown", function(e){ if(e.key === "Escape" && blogBackdrop.classList.contains("open")) closeBlogModal(); });
 window.addEventListener("popstate", function(){
   if(!isOnPostUrl() && blogBackdrop.classList.contains("open")){
