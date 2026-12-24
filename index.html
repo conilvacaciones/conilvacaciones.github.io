@@ -973,6 +973,7 @@ a.contact-item:hover{box-shadow:var(--shadow-card);transform:translateY(-2px);}
 </script>
 <script src="/estadisticas.js?v=1" defer></script>
 <link rel="stylesheet" href="/css/menu-movil.css?v=1">
+<style>/* Efecto al pasar el ratón por las fotos */@media (hover:hover){.house-card .house-photo img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s ease}.house-card .house-photo::after{content:'';position:absolute;top:0;bottom:0;left:-75%;width:45%;z-index:2;pointer-events:none;opacity:0;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}.house-card:hover .house-photo img{transform:scale(1.12) rotate(1deg);filter:saturate(1.2) brightness(1.06)}.house-card:hover .house-photo::after{left:135%;opacity:1;transition:left .9s ease}}@media (prefers-reduced-motion:reduce){.house-card .house-photo img,.house-card .house-photo::after{transition:none!important}.house-card:hover .house-photo img{transform:none}.house-card .house-photo::after{display:none}}</style>
 </head>
 <body>
 
@@ -1107,7 +1108,6 @@ a.contact-item:hover{box-shadow:var(--shadow-card);transform:translateY(-2px);}
         <div class="search-actions">
           <button class="btn btn-primary" id="searchBtn">Buscar casa</button>
           <button class="btn btn-outline" id="searchClearBtn" style="color:var(--ink);border-color:var(--line)">Ver todas</button>
-          <button class="btn btn-outline" id="openFiltros" type="button" style="color:var(--ink);border-color:var(--line)">Filtros</button>
         </div>
       </div>
       <p class="search-result-msg" id="searchResultMsg"></p>
@@ -1857,7 +1857,21 @@ function runSearch(){
   document.getElementById("housesGrid").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-document.getElementById("searchBtn").addEventListener("click", runSearch);
+// "Buscar casa" lleva a /casas-conil/ con las fechas y personas elegidas
+function irABuscar(){
+  var a = document.getElementById("searchCheckin").value, b = document.getElementById("searchCheckout").value;
+  if((a || b) && !(a && b && b > a)){
+    var msg = document.getElementById("searchResultMsg");
+    msg.textContent = "Elige la fecha de entrada y una fecha de salida posterior.";
+    msg.classList.remove("has-results");
+    return;
+  }
+  var q = new URLSearchParams();
+  if(a){ q.set("entrada", a); q.set("salida", b); }
+  q.set("personas", document.getElementById("searchGuests").value || "2");
+  location.href = "/casas-conil/?" + q.toString();
+}
+document.getElementById("searchBtn").addEventListener("click", irABuscar);
 window.runSearch = runSearch; // el panel de Filtros (casas-conil/filtros.js) lo llama para recomendar casas con las fechas elegidas
 document.getElementById("searchClearBtn").addEventListener("click", function(){
   document.getElementById("searchCheckin").value = "";
@@ -1986,12 +2000,7 @@ async function initHouses(){
     renderHouseCards();
     try{
       var qp = new URLSearchParams(window.location.search);
-      if(qp.get("entrada") || qp.get("salida") || qp.get("personas")){
-        if(qp.get("entrada")) document.getElementById("searchCheckin").value = qp.get("entrada");
-        if(qp.get("salida")) document.getElementById("searchCheckout").value = qp.get("salida");
-        if(qp.get("personas")){ var sg = document.getElementById("searchGuests"), pv = String(parseInt(qp.get("personas"), 10) || 2); if(![].some.call(sg.options, function(o){ return o.value === pv; })){ var op = document.createElement("option"); op.value = pv; op.textContent = pv; sg.appendChild(op); } sg.value = pv; }
-        runSearch();
-      }
+      if(qp.get("entrada") || qp.get("salida") || qp.get("personas")) location.replace("/casas-conil/" + window.location.search);
     }catch(e){}
   }catch(err){
     console.error("Error cargando viviendas desde Supabase:", err);
@@ -2876,7 +2885,6 @@ if("serviceWorker" in navigator){
 }
 </script>
 <script src="/img-loading.js" defer></script>
-<script src="/casas-conil/filtros.js" defer></script>
 <script src="/fechas-picker.js?v=1" defer></script>
 <script src="/alerta-disponibilidad.js?v=2" defer></script>
 <script>

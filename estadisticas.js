@@ -9,7 +9,25 @@
 
   /* No contar robots ni las visitas del propietario (si ha iniciado sesión en el admin en este navegador) */
   if (navigator.webdriver || /bot|crawl|spider|slurp|bingpreview|headless|lighthouse|facebookexternalhit|preview|pingdom|monitor|python|curl|wget/i.test(UA)) return;
-  try { for (var i = 0; i < localStorage.length; i++) { if (/^sb-.*-auth-token$/.test(localStorage.key(i))) return; } } catch (e) {}
+  /* Dispositivos del propietario: se marcan al iniciar sesión en el admin o abriendo la web con ?nocontar=1
+     (con ?nocontar=0 se vuelven a contar). La marca se queda aunque se cierre la sesión. */
+  try {
+    var m0 = /[?&]nocontar=([01])/.exec(location.search);
+    if (m0) {
+      if (m0[1] === "1") localStorage.setItem("cv_no_contar", "1"); else localStorage.removeItem("cv_no_contar");
+      var aviso = function () {
+        var d = document.createElement("div");
+        d.textContent = m0[1] === "1" ? "Listo: las visitas de este navegador ya no se cuentan." : "Las visitas de este navegador vuelven a contarse.";
+        d.style.cssText = "position:fixed;left:16px;right:16px;top:16px;z-index:99999;background:#177268;color:#fff;padding:16px;border-radius:14px;text-align:center;font:700 16px system-ui,sans-serif";
+        document.body.appendChild(d); setTimeout(function () { d.remove(); }, 6000);
+      };
+      if (document.body) aviso(); else document.addEventListener("DOMContentLoaded", aviso);
+      if (m0[1] === "1") return;
+    } else {
+      for (var i = 0; i < localStorage.length; i++) { if (/^sb-.*-auth-token$/.test(localStorage.key(i))) { localStorage.setItem("cv_no_contar", "1"); break; } }
+      if (localStorage.getItem("cv_no_contar") === "1") return;
+    }
+  } catch (e) {}
 
   var dispositivo = /Mobi|Android|iPhone|iPad/i.test(UA) ? "movil" : "ordenador";
   var origen = "";
