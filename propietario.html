@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <title>Panel de propietarios · Conil Vacaciones</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600&family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--atl:#0B3D5C;--pink:#D6336C;--sol:#E7B15C;--teal:#177268;--line:#E4E8EC}
 *{box-sizing:border-box}body{margin:0;font-family:Archivo,system-ui,sans-serif;background:#F3F5F8;color:#122130}main{max-width:620px;margin:auto;padding:14px}
@@ -30,17 +30,20 @@ body{padding-bottom:90px}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;m
 .r1{display:block;text-align:left;background:#fff;color:#122130;border-radius:16px;border-left:7px solid var(--pink);box-shadow:0 8px 22px -14px rgba(16,24,40,.3);padding:13px;margin:0 0 10px}.r1 span{display:block;font-size:13px;font-weight:400;color:#51606B;margin-top:4px}
 a.p{display:inline-block;border-radius:99px;padding:9px 15px;margin:8px 8px 0 0;font-weight:700;font-size:13px;text-decoration:none}
 .bar{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px}.bar div{flex:1}.bar i{display:block;height:15px;border-radius:8px;background:var(--teal)}
-.meses{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 22px}.meses h3{margin:16px 0 0;font-size:15px;color:var(--atl)}.meses h3::first-letter{text-transform:uppercase}
-@media(min-width:900px){main{max-width:980px}}
+#calbox #navmes{margin:14px 0 4px}#calbox #navmes button{width:36px;height:36px;border-radius:9px;background:#FAFAF7;color:var(--atl);font-size:20px}
+#calbox #mes,#cal,.cal button{font-family:'IBM Plex Mono',monospace}#calbox #mes{color:#122130;font-size:15px;font-weight:500}
+#cal b{color:#8B9AA3;font-weight:400}#cal .d{aspect-ratio:1;padding:0;border-radius:8px;font-weight:400;font-size:13px}#cal .o{color:rgba(214,51,108,.6)}#cal .past{color:#8B9AA3;background-color:transparent;border-color:transparent}
+.ley{display:flex;gap:4px 16px;margin-top:14px}
+.vv{display:flex;gap:8px;align-items:center}.vv select{flex:1;min-width:0}.vv a{flex:none;background:var(--pink);color:#fff;border-radius:99px;padding:11px 15px;font-weight:700;font-size:13.5px;text-decoration:none}
 nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:600px;margin:auto;background:var(--atl);border-radius:99px;display:flex;padding:5px;z-index:5}nav button{margin:0;background:none;color:#fff}nav button[aria-current=true]{color:var(--sol)}
 </style></head><body><main>
 <header><span class="m"><img src="/icons/logo-panel.png" alt="Conil Vacaciones">Mi vivienda</span><button id="out" class="s" hidden>Salir</button></header>
 <form id="login" class="c"><label>Correo<input id="mail" type="email" required></label><label>Contraseña<input id="pass" type="password" required></label><label><input type="checkbox" style="width:auto" onclick="pass.type=this.checked?'text':'password'"> Ver contraseña</label><p style="font-size:13px">¿Primera vez? Escribe tu correo y la contraseña que quieras usar (mínimo 6 caracteres). Quedará guardada.</p><button>Entrar</button></form>
 <div id="app" hidden>
-<div class="c"><select id="viv" aria-label="Vivienda"></select>
-<div class="n" style="margin-top:10px"><button class="s" id="prev" aria-label="Anterior">‹</button><b id="mes"></b><button class="s" id="next" aria-label="Siguiente">›</button></div></div>
+<div class="c" id="arriba"><div class="vv"><select id="viv" aria-label="Vivienda"></select><a id="ficha" target="_blank" rel="noopener" hidden>Ver ficha ↗</a></div>
+<div class="n" id="navmes" style="margin-top:10px"><button class="s" id="prev" aria-label="Anterior">‹</button><b id="mes"></b><button class="s" id="next" aria-label="Siguiente">›</button></div></div>
 <section id="t0"><div class="g" id="stats"></div>
-<div class="c"><button id="block" type="button" style="margin:0;background:#E7B15C;color:#4a3306">+ Bloquear fechas</button><div id="cal" class="meses"></div><div class="ley" id="ley"></div></div>
+<div class="c" id="calbox"><button id="block" type="button" style="margin:0;background:#E7B15C;color:#4a3306">+ Bloquear fechas</button><div id="cal" class="cal"></div><div class="ley" id="ley"></div></div>
 <div class="c" id="prox"></div></section>
 <section id="t1" hidden><div id="list"></div><button type="button" id="add">+ Añadir alquiler</button></section>
 <section id="t2" hidden></section>
@@ -88,9 +91,13 @@ async function load(){
   res=r.data.map(function(x){var d=Array.isArray(x.reservas_datos)?x.reservas_datos[0]:x.reservas_datos;return Object.assign({},d||{},x)});draw();
 }
 function draw(){
+  var casa=vivs.find(function(x){return String(x.id)===$("viv").value}),a=$("ficha");
+  a.hidden=!casa;if(casa)a.href="/viviendas/"+encodeURIComponent(casa.slug||casa.id)+"/";
   var y=m.getFullYear(),mo=m.getMonth(),dias=new Date(y,mo+1,0).getDate(),ini=iso(m),fin=add(ini,dias),pref=ini.slice(0,7);
   var delMes=res.filter(function(r){return r.fecha_inicio<fin&&r.fecha_fin>ini});
   $("mes").textContent=tab===2?y:m.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
+  // en la pestaña Calendario las flechas van dentro del calendario, como en la ficha
+  if(tab===0)$("calbox").insertBefore($("navmes"),$("cal"));else $("arriba").appendChild($("navmes"));
   [0,1,2].forEach(function(i){$("t"+i).hidden=i!==tab});
   document.querySelectorAll("nav button").forEach(function(b,i){b.setAttribute("aria-current",i===tab)});
   // cifras del mes: las noches se cuentan en su mes y el dinero en el mes de entrada
@@ -109,22 +116,17 @@ function draw(){
   if(!delMes.length)l.appendChild(el("div","c","No hay nada apuntado este mes."));
   if(tab===2)resumen(y);
 }
-// 12 meses seguidos a partir del mes elegido
 function calendario(){
-  var cont=$("cal"),v=vivs.find(function(x){return String(x.id)===$("viv").value})||{};cont.replaceChildren();
-  for(var k=0;k<12;k++){
-    var p=new Date(m.getFullYear(),m.getMonth()+k,1),y=p.getFullYear(),mo=p.getMonth(),c=el("div","cal"),caja=el("div");
-    caja.append(el("h3","",p.toLocaleDateString("es-ES",{month:"long",year:"numeric"})),c);cont.appendChild(caja);
-    "LMXJVSD".split("").forEach(function(d){c.appendChild(el("b","",d))});
-    for(var i=0;i<(p.getDay()+6)%7;i++)c.appendChild(el("span"));
-    for(let d=1,n=new Date(y,mo+1,0).getDate();d<=n;d++){
-      let day=iso(new Date(y,mo,d));
-      let entra=res.find(function(r){return r.fecha_inicio===day}),sale=res.find(function(r){return r.fecha_fin===day});
-      let medio=res.find(function(r){return day>r.fecha_inicio&&day<r.fecha_fin});
-      let b=el("button","d"+(medio?" o":""));b.type="button";
-      if(sale)b.appendChild(el("i","sal"));if(entra)b.appendChild(el("i","ent"));b.appendChild(el("em","",d));
-      b.onclick=function(){edit(medio||entra||null,day)};c.appendChild(b);
-    }
+  var c=$("cal"),v=vivs.find(function(x){return String(x.id)===$("viv").value})||{},y=m.getFullYear(),mo=m.getMonth(),hoy=iso(new Date());c.replaceChildren();
+  "LMXJVSD".split("").forEach(function(d){c.appendChild(el("b","",d))});
+  for(var i=0;i<(m.getDay()+6)%7;i++)c.appendChild(el("span"));
+  for(let d=1,n=new Date(y,mo+1,0).getDate();d<=n;d++){
+    let day=iso(new Date(y,mo,d));
+    let entra=res.find(function(r){return r.fecha_inicio===day}),sale=res.find(function(r){return r.fecha_fin===day});
+    let medio=res.find(function(r){return day>r.fecha_inicio&&day<r.fecha_fin});
+    let b=el("button","d"+(medio?" o":day<hoy&&!entra&&!sale?" past":""));b.type="button";
+    if(sale)b.appendChild(el("i","sal"));if(entra)b.appendChild(el("i","ent"));b.appendChild(el("em","",d));
+    b.onclick=function(){edit(medio||entra||null,day)};c.appendChild(b);
   }
   var ley=$("ley");ley.replaceChildren();
   [["#FAFAF7","Disponible"],["rgba(214,51,108,.3)","Ocupado"],
