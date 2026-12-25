@@ -813,7 +813,15 @@ main.wrap{padding:30px 24px 100px;}
     <form id="reservaForm">
       <div class="field"><label for="r-inicio">Entrada</label><input id="r-inicio" type="date" required></div>
       <div class="field"><label for="r-fin">Salida</label><input id="r-fin" type="date" required></div>
-      <div class="field full"><label for="r-nota">Nota interna (opcional)</label><input id="r-nota" type="text" placeholder="ej. nombre del huésped"></div>
+      <div class="field"><label for="r-huesped">Nombre del huésped</label><input id="r-huesped" ></div>
+      <div class="field"><label for="r-telefono">Teléfono</label><input id="r-telefono" type="tel"></div>
+      <div class="field"><label for="r-personas">Nº de personas</label><input id="r-personas" type="number" min="1"></div>
+      <div class="field"><label for="r-precio">Precio total (€)</label><input id="r-precio" type="number" min="0" step="0.01"></div>
+      <div class="field"><label for="r-senal">Señal pagada (€)</label><input id="r-senal" type="number" min="0" step="0.01"></div>
+      <div class="field"><label for="r-comision">Comisión Conil Vacaciones (€)</label><input id="r-comision" type="number" min="0" step="0.01"></div>
+      <div class="field"><label for="r-origen">Alquilado por</label><input id="r-origen" list="r-origenes"></div>
+      <datalist id="r-origenes"><option>Conil Vacaciones</option><option>Airbnb</option><option>Booking</option><option>Directo</option></datalist>
+      <div class="field full"><label for="r-nota">Notas (las ve el propietario)</label><input id="r-nota" type="text"></div>
       <div class="field full" style="text-align:right"><button type="submit" class="btn btn-dark">Añadir fechas ocupadas</button></div>
       <p class="form-error" id="reservaFormError" style="grid-column:1/-1"></p>
     </form>
@@ -2240,22 +2248,31 @@ async function openReservas(viviendaId){
 async function loadReservasList(){
   var box = document.getElementById("reservasList");
   box.innerHTML = "<p class=\"empty-note\">Cargando…</p>";
-  var res = await sb.from("reservas").select("*").eq("vivienda_id", reservasViviendaId).order("fecha_inicio", {ascending:true});
+  var res = await sb.from("reservas").select("*, reservas_datos(*)").eq("vivienda_id", reservasViviendaId).order("fecha_inicio", {ascending:true});
   if(res.error){
     box.innerHTML = '<p class="empty-note" style="color:var(--bougain)">Error: '+res.error.message+'</p>';
     return;
   }
   var rows = res.data || [];
+  rows.forEach(function(r){ r.datos = (Array.isArray(r.reservas_datos) ? r.reservas_datos[0] : r.reservas_datos) || {}; });
   reservasActuales = rows;
+  cancelarEdicionReserva();
   renderOcupacionImagen();
   if(rows.length === 0){
     box.innerHTML = '<p class="empty-note">No hay fechas ocupadas registradas.</p>';
     return;
   }
   box.innerHTML = rows.map(function(r){
-    return '<div class="reserva-row"><span><b>'+r.fecha_inicio+'</b> → <b>'+r.fecha_fin+'</b> '+(r.nota?'<span class="nota">· '+r.nota+'</span>':'')+'</span>'+
-      '<button type="button" class="btn btn-danger btn-sm" data-del-reserva="'+r.id+'">Eliminar</button></div>';
+    var d = r.datos, info = d.tipo === "bloqueo" ? ["Bloqueado"] : [d.huesped, d.telefono, d.personas && d.personas + " pers.",
+      d.precio != null && d.precio + " €", d.senal != null && "señal " + d.senal + " €", d.comision != null && "comisión " + d.comision + " €", d.origen];
+    info = info.concat(d.notas).filter(Boolean).join(" · ").replace(/[&<>"]/g, function(c){ return "&#" + c.charCodeAt(0) + ";"; });
+    return '<div class="reserva-row"><span><b>'+r.fecha_inicio+'</b> → <b>'+r.fecha_fin+'</b> <span class="nota">'+info+'</span></span>'+
+      '<span><button type="button" class="btn btn-ghost btn-sm" data-edit-reserva="'+r.id+'">Datos</button> '+
+      '<button type="button" class="btn btn-danger btn-sm" data-del-reserva="'+r.id+'">Eliminar</button></span></div>';
   }).join("");
+  box.querySelectorAll("[data-edit-reserva]").forEach(function(b){
+    b.addEventListener("click", function(){ editarReserva(b.getAttribute("data-edit-reserva")); });
+  });
   box.querySelectorAll("[data-del-reserva]").forEach(function(b){
     b.addEventListener("click", async function(){
       if(!confirm("¿Eliminar estas fechas ocupadas?")) return;
@@ -2263,6 +2280,26 @@ async function loadReservasList(){
       loadReservasList();
     });
   });
+}
+
+// Datos del alquiler (tabla privada reservas_datos, la misma que ve el propietario)
+var reservaEditando = null;
+var CAMPOS_RESERVA = ["huesped","telefono","personas","precio","senal","comision","origen"];
+function cancelarEdicionReserva(){
+  reservaEditando = null;
+  document.getElementById("reservaForm").reset();
+  document.querySelector("#reservaForm button[type=submit]").textContent = "Añadir fechas ocupadas";
+}
+function editarReserva(id){
+  var r = reservasActuales.find(function(x){ return String(x.id) === id; });
+  cancelarEdicionReserva();
+  reservaEditando = r;
+  document.getElementById("r-inicio").value = r.fecha_inicio;
+  document.getElementById("r-fin").value = r.fecha_fin;
+  CAMPOS_RESERVA.forEach(function(k){ document.getElementById("r-"+k).value = r.datos[k] != null ? r.datos[k] : ""; });
+  document.getElementById("r-nota").value = r.datos.notas || "";
+  document.querySelector("#reservaForm button[type=submit]").textContent = "Guardar cambios";
+  document.getElementById("reservaForm").scrollIntoView({behavior:"smooth"});
 }
 
 // Dos reservas se solapan solo si comparten alguna NOCHE. La fecha de salida no ocupa
@@ -2274,6 +2311,7 @@ function reservasSolapan(inicioA, finA, inicioB, finB){
 function haySolapeConExistentes(inicio, fin){
   for(var i=0;i<reservasActuales.length;i++){
     var r = reservasActuales[i];
+    if(reservaEditando && r.id === reservaEditando.id) continue;
     if(reservasSolapan(inicio, fin, r.fecha_inicio, r.fecha_fin)) return true;
   }
   return false;
@@ -2301,13 +2339,23 @@ document.getElementById("reservaForm").addEventListener("submit", async function
     errEl.style.display = "block";
     return;
   }
-  var res = await sb.from("reservas").insert({ vivienda_id: reservasViviendaId, fecha_inicio: inicio, fecha_fin: fin, nota: nota || null });
+  var fechas = { fecha_inicio: inicio, fecha_fin: fin }, id = reservaEditando && reservaEditando.id;
+  var res = id ? await sb.from("reservas").update(fechas).eq("id", id).select("id").single()
+    : await sb.from("reservas").insert(Object.assign({ vivienda_id: reservasViviendaId }, fechas)).select("id").single();
+  if(!res.error){
+    var datos = { reserva_id: res.data.id, notas: nota || null };
+    CAMPOS_RESERVA.forEach(function(k){ datos[k] = document.getElementById("r-"+k).value.trim() || null; });
+    var guardado = await sb.from("reservas_datos").upsert(datos);
+    if(guardado.error){
+      if(!id) await sb.from("reservas").delete().eq("id", res.data.id);
+      res = guardado;
+    }
+  }
   if(res.error){
     errEl.textContent = "Error al guardar: "+res.error.message;
     errEl.style.display = "block";
     return;
   }
-  document.getElementById("reservaForm").reset();
   loadReservasList();
 });
 
