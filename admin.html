@@ -827,7 +827,7 @@ main.wrap{padding:30px 24px 100px;}
     </form>
     <form id="accesoForm" class="share-box">
       <h3>👤 Acceso del propietario</h3>
-      <p class="slug-hint" style="margin-bottom:10px">Crea antes su usuario en Supabase (Authentication → Add user). Solo verá esta vivienda, en conilvacaciones.github.io/propietario.html</p>
+      <p class="slug-hint" style="margin-bottom:10px">Pon su correo y dile que entre en conilvacaciones.github.io/propietario.html en los próximos 3 días. La contraseña que escriba la primera vez será la suya.</p>
       <div class="field" style="margin:0 0 10px"><label for="acc-mail">Correo del propietario</label><input id="acc-mail" type="email" required></div>
       <button type="submit" class="btn btn-dark btn-sm">Dar acceso</button> <span id="accesoMsg" role="status"></span>
     </form>
@@ -2329,7 +2329,7 @@ document.getElementById("accesoForm").addEventListener("submit", async function(
   var msg = document.getElementById("accesoMsg");
   msg.textContent = "Guardando…";
   var res = await sb.rpc("asignar_propietario", { correo: document.getElementById("acc-mail").value, vivienda: String(reservasViviendaId) });
-  msg.textContent = res.error ? "Error: " + res.error.message : "Acceso dado ✔";
+  msg.textContent = res.error ? "Error: " + res.error.message : "Listo ✔";
   if(!res.error) this.reset();
 });
 

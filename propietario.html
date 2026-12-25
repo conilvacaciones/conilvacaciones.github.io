@@ -1,21 +1,32 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Panel de propietarios · Conil Vacaciones</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f6f4ee;color:#14313f}main{max-width:620px;margin:auto;padding:16px}
-.c{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px}h1{font-size:20px}h2{font-size:17px;margin:0 0 10px}
-input,select,textarea,button{font:inherit;padding:10px;border:1px solid #d5d0c4;border-radius:10px;width:100%;background:#fff;color:inherit}label{display:block;font-size:13px;margin-top:8px;color:#5b6a74}
-button{cursor:pointer;margin-top:10px;background:#0b3d5c;color:#fff;border:0}.s{background:#fff;color:#0b3d5c;border:1px solid #0b3d5c}
-.n{display:flex;justify-content:space-between;align-items:center;gap:8px}.n button{width:auto;margin:0}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:10px}.cal button{margin:0;padding:10px 0;background:#f4f6f3;color:#14313f}
-.cal .r{background:#0b3d5c;color:#fff}.cal .b{background:#f2c879}.cal .sel{outline:3px solid #d6336c}[hidden]{display:none!important}
+:root{--atl:#0B3D5C;--pink:#D6336C;--sol:#E7B15C;--teal:#177268;--line:#E4E8EC}
+*{box-sizing:border-box}body{margin:0;font-family:Archivo,system-ui,sans-serif;background:#F3F5F8;color:#122130}main{max-width:620px;margin:auto;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(120deg,var(--atl),var(--teal) 60%,var(--sol));border-radius:18px;padding:14px 16px;margin-bottom:14px;color:#fff}
+header .m{display:flex;align-items:center;gap:10px;font-weight:800}header img{height:50px;background:#fff;border-radius:12px;padding:4px 8px}
+.c{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;border-top:6px solid var(--teal);box-shadow:0 8px 24px -10px rgba(16,24,40,.14)}
+#login,#f{border-top-color:var(--pink)}#own{border-top-color:var(--sol)}
+h2{font:italic 600 21px Fraunces,serif;color:var(--atl);margin:0 0 10px}
+input,select,textarea,button{font:inherit;padding:11px;border:1.5px solid var(--line);border-radius:12px;width:100%;background:#fff;color:inherit}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(23,114,104,.22);border-color:var(--teal)}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:10px;color:var(--teal)}label input,label select,label textarea{margin-top:4px;text-transform:none;letter-spacing:0;font-weight:400;color:#122130}
+button{cursor:pointer;margin-top:12px;background:var(--pink);color:#fff;border:0;border-radius:999px;font-weight:700}
+.s{background:#fff;color:var(--atl);border:1.5px solid var(--line)}#del{color:var(--pink);border-color:rgba(214,51,108,.35)}header button{width:auto;margin:0}
+.n{display:flex;justify-content:space-between;align-items:center;gap:8px}.n button{width:44px;margin:0;padding:8px 0;background:var(--atl);color:#fff;border:0}#mes{display:inline-block;font-size:17px;color:var(--atl)}#mes::first-letter{text-transform:uppercase}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin-top:12px}.cal b{font-size:12px;color:var(--teal)}
+.cal button{margin:0;padding:11px 0;border-radius:10px;background:#E4F1EE;color:var(--teal)}.cal .r{background:var(--pink);color:#fff}.cal .b{background:var(--sol);color:#4a3306}
+.ley{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;font-size:12.5px;font-weight:700}.ley span{border-radius:999px;padding:5px 12px}
+[hidden]{display:none!important}
 </style></head><body><main>
-<div class="n"><h1>Conil Vacaciones</h1><button id="out" class="s" hidden>Salir</button></div>
-<form id="login" class="c"><label>Correo<input id="mail" type="email" required></label><label>Contraseña<input id="pass" type="password" required></label><button>Entrar</button></form>
+<header><span class="m"><img src="/icons/logo-panel.png" alt="Conil Vacaciones">Mi vivienda</span><button id="out" class="s" hidden>Salir</button></header>
+<form id="login" class="c"><label>Correo<input id="mail" type="email" required></label><label>Contraseña<input id="pass" type="password" required></label><label><input type="checkbox" style="width:auto" onclick="pass.type=this.checked?'text':'password'"> Ver contraseña</label><p style="font-size:13px">¿Primera vez? Escribe tu correo y la contraseña que quieras usar (mínimo 6 caracteres). Quedará guardada.</p><button>Entrar</button></form>
 <div id="app" hidden>
  <div class="c"><select id="viv" aria-label="Vivienda"></select>
   <div class="n" style="margin-top:10px"><button class="s" id="prev" aria-label="Mes anterior">‹</button><b id="mes"></b><button class="s" id="next" aria-label="Mes siguiente">›</button></div>
-  <div class="cal" id="cal"></div><p style="font-size:13px">Azul: alquilado · Amarillo: bloqueado · Toca un día para ver o añadir.</p></div>
+  <div class="cal" id="cal"></div><p class="ley"><span style="background:#D6336C;color:#fff">Alquilado</span><span style="background:#E7B15C;color:#4a3306">Bloqueado</span><span style="background:#E4F1EE;color:#177268">Libre</span></p><p style="font-size:13px;color:#51606B;margin:8px 0 0">Toca un día para ver o añadir.</p></div>
  <form id="f" class="c" hidden><h2 id="tit"></h2>
   <label>Tipo<select name="tipo"><option value="reserva">Alquiler</option><option value="bloqueo">Bloquear fechas</option></select></label>
   <label>Entrada<input name="fecha_inicio" type="date" required></label><label>Salida<input name="fecha_fin" type="date" required></label>
@@ -98,7 +109,15 @@ $("del").onclick=async function(){
 };
 $("own").onsubmit=async function(e){e.preventDefault();
   if(!fail((await sb.rpc("asignar_propietario",{correo:$("omail").value,vivienda:$("viv").value})).error)){alert("Acceso dado");this.reset()}};
-$("login").onsubmit=async function(e){e.preventDefault();if(!fail((await sb.auth.signInWithPassword({email:$("mail").value,password:$("pass").value})).error))start()};
+$("login").onsubmit=async function(e){e.preventDefault();
+  var c={email:$("mail").value.trim(),password:$("pass").value};
+  if(!(await sb.auth.signInWithPassword(c)).error)return start();
+  // primera vez: se crea la cuenta con la contraseña escrita (solo si el correo está invitado)
+  var r=await sb.auth.signUp(c);
+  if(r.data&&r.data.session)return start();
+  var t=r.error?r.error.message:"";
+  alert(/already/i.test(t)?"Contraseña incorrecta.":/password/i.test(t)?"La contraseña debe tener al menos 6 caracteres.":"No se ha podido entrar. Pide a Conil Vacaciones que te dé acceso.");
+};
 $("out").onclick=async function(){await sb.auth.signOut();location.reload()};
 $("viv").onchange=load;
 $("prev").onclick=function(){m.setMonth(m.getMonth()-1);draw()};$("next").onclick=function(){m.setMonth(m.getMonth()+1);draw()};
