@@ -35,6 +35,7 @@ a.p{display:inline-block;border-radius:99px;padding:9px 15px;margin:8px 8px 0 0;
 #cal b{color:#8B9AA3;font-weight:400}#cal .d{aspect-ratio:1;padding:0;border-radius:8px;font-weight:400;font-size:13px}#cal .o{color:rgba(214,51,108,.6)}#cal .past{color:#8B9AA3;background-color:transparent;border-color:transparent}
 .ley{display:flex;gap:4px 16px;margin-top:14px}
 .vv{display:flex;gap:8px;align-items:center}.vv select{flex:1;min-width:0}.vv a{flex:none;background:var(--pink);color:#fff;border-radius:99px;padding:11px 15px;font-weight:700;font-size:13.5px;text-decoration:none}
+#navmes[hidden]{display:none}.mh{margin:16px 4px 8px;font-size:15px;color:var(--teal)}.mh::first-letter{text-transform:uppercase}#list h2{margin:24px 4px 0}
 nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:600px;margin:auto;background:var(--atl);border-radius:99px;display:flex;padding:5px;z-index:5}nav button{margin:0;background:none;color:#fff}nav button[aria-current=true]{color:var(--sol)}
 </style></head><body><main>
 <header><span class="m"><img src="/icons/logo-panel.png" alt="Conil Vacaciones">Mi vivienda</span><button id="out" class="s" hidden>Salir</button></header>
@@ -42,8 +43,8 @@ nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-b
 <div id="app" hidden>
 <div class="c" id="arriba"><div class="vv"><select id="viv" aria-label="Vivienda"></select><a id="ficha" target="_blank" rel="noopener" hidden>Ver ficha ↗</a></div>
 <div class="n" id="navmes" style="margin-top:10px"><button class="s" id="prev" aria-label="Anterior">‹</button><b id="mes"></b><button class="s" id="next" aria-label="Siguiente">›</button></div></div>
-<section id="t0"><div class="g" id="stats"></div>
-<div class="c" id="calbox"><button id="block" type="button" style="margin:0;background:#E7B15C;color:#4a3306">+ Bloquear fechas</button><div id="cal" class="cal"></div><div class="ley" id="ley"></div></div>
+<section id="t0"><div class="c" id="calbox"><button id="block" type="button" style="margin:0;background:#E7B15C;color:#4a3306">+ Bloquear fechas</button><div id="cal" class="cal"></div><div class="ley" id="ley"></div></div>
+<div class="g" id="stats"></div>
 <div class="c" id="prox"></div></section>
 <section id="t1" hidden><div id="list"></div><button type="button" id="add">+ Añadir alquiler</button></section>
 <section id="t2" hidden></section>
@@ -98,6 +99,7 @@ function draw(){
   $("mes").textContent=tab===2?y:m.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
   // en la pestaña Calendario las flechas van dentro del calendario, como en la ficha
   if(tab===0)$("calbox").insertBefore($("navmes"),$("cal"));else $("arriba").appendChild($("navmes"));
+  $("navmes").hidden=tab===1;
   [0,1,2].forEach(function(i){$("t"+i).hidden=i!==tab});
   document.querySelectorAll("nav button").forEach(function(b,i){b.setAttribute("aria-current",i===tab)});
   // cifras del mes: las noches se cuentan en su mes y el dinero en el mes de entrada
@@ -106,15 +108,27 @@ function draw(){
   card(st,"pk","Noches alquiladas",n);card(st,"tl","Ocupación del mes",Math.round(n*100/dias)+" %");
   card(st,"az","Ingresos del mes",eur(suma(ent,"precio")));card(st,"so","Comisión Conil Vac.",eur(suma(ent,"comision")));
   calendario();proxima();
-  var l=$("list");l.replaceChildren();
-  delMes.forEach(function(r){
-    var b=el("button","r1");b.type="button";if(!alq(r))b.style.borderLeftColor="#E7B15C";
-    b.append(el("b","",alq(r)?r.huesped||"Alquiler":"Bloqueado"),el("b","",alq(r)&&r.precio!=null?" · "+eur(r.precio):""),
-      el("span","",[corta(r.fecha_inicio)+" – "+corta(r.fecha_fin),noches(r.fecha_inicio,r.fecha_fin)+" noches",r.origen||r.notas].filter(Boolean).join(" · ")));
-    b.onclick=function(){edit(r)};l.appendChild(b);
-  });
-  if(!delMes.length)l.appendChild(el("div","c","No hay nada apuntado este mes."));
+  lista();
   if(tab===2)resumen(y);
+}
+// Todas las reservas, agrupadas por el mes de entrada: primero las próximas y después las pasadas
+function lista(){
+  var l=$("list"),hoy=iso(new Date());l.replaceChildren();
+  function grupo(rs){
+    var mes="";
+    rs.forEach(function(r){
+      var k=r.fecha_inicio.slice(0,7);
+      if(k!==mes){mes=k;l.appendChild(el("h3","mh",new Date(k+"-01T12:00:00").toLocaleDateString("es-ES",{month:"long",year:"numeric"})))}
+      var b=el("button","r1");b.type="button";if(!alq(r))b.style.borderLeftColor="#E7B15C";
+      b.append(el("b","",alq(r)?r.huesped||"Alquiler":"Bloqueado"),el("b","",alq(r)&&r.precio!=null?" · "+eur(r.precio):""),
+        el("span","",[corta(r.fecha_inicio)+" – "+corta(r.fecha_fin),noches(r.fecha_inicio,r.fecha_fin)+" noches",r.origen||r.notas].filter(Boolean).join(" · ")));
+      b.onclick=function(){edit(r)};l.appendChild(b);
+    });
+  }
+  var prox=res.filter(function(r){return r.fecha_fin>=hoy}),pas=res.filter(function(r){return r.fecha_fin<hoy}).reverse();
+  grupo(prox);
+  if(pas.length){l.appendChild(el("h2","","Reservas pasadas"));grupo(pas)}
+  if(!res.length)l.appendChild(el("div","c","Todavía no hay reservas."));
 }
 function calendario(){
   var c=$("cal"),v=vivs.find(function(x){return String(x.id)===$("viv").value})||{},y=m.getFullYear(),mo=m.getMonth(),hoy=iso(new Date());c.replaceChildren();
