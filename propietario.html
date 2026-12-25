@@ -30,6 +30,8 @@ body{padding-bottom:90px}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;m
 .r1{display:block;text-align:left;background:#fff;color:#122130;border-radius:16px;border-left:7px solid var(--pink);box-shadow:0 8px 22px -14px rgba(16,24,40,.3);padding:13px;margin:0 0 10px}.r1 span{display:block;font-size:13px;font-weight:400;color:#51606B;margin-top:4px}
 a.p{display:inline-block;border-radius:99px;padding:9px 15px;margin:8px 8px 0 0;font-weight:700;font-size:13px;text-decoration:none}
 .bar{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px}.bar div{flex:1}.bar i{display:block;height:15px;border-radius:8px;background:var(--teal)}
+.meses{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 22px}.meses h3{margin:16px 0 0;font-size:15px;color:var(--atl)}.meses h3::first-letter{text-transform:uppercase}
+@media(min-width:900px){main{max-width:980px}}
 nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:600px;margin:auto;background:var(--atl);border-radius:99px;display:flex;padding:5px;z-index:5}nav button{margin:0;background:none;color:#fff}nav button[aria-current=true]{color:var(--sol)}
 </style></head><body><main>
 <header><span class="m"><img src="/icons/logo-panel.png" alt="Conil Vacaciones">Mi vivienda</span><button id="out" class="s" hidden>Salir</button></header>
@@ -38,7 +40,7 @@ nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-b
 <div class="c"><select id="viv" aria-label="Vivienda"></select>
 <div class="n" style="margin-top:10px"><button class="s" id="prev" aria-label="Anterior">‹</button><b id="mes"></b><button class="s" id="next" aria-label="Siguiente">›</button></div></div>
 <section id="t0"><div class="g" id="stats"></div>
-<div class="c"><button id="block" type="button" style="margin:0;background:#E7B15C;color:#4a3306">+ Bloquear fechas</button><div class="cal" id="cal"></div><div class="ley" id="ley"></div></div>
+<div class="c"><button id="block" type="button" style="margin:0;background:#E7B15C;color:#4a3306">+ Bloquear fechas</button><div id="cal" class="meses"></div><div class="ley" id="ley"></div></div>
 <div class="c" id="prox"></div></section>
 <section id="t1" hidden><div id="list"></div><button type="button" id="add">+ Añadir alquiler</button></section>
 <section id="t2" hidden></section>
@@ -96,7 +98,7 @@ function draw(){
   var ent=res.filter(function(r){return alq(r)&&r.fecha_inicio.indexOf(pref)===0}),st=$("stats");st.replaceChildren();
   card(st,"pk","Noches alquiladas",n);card(st,"tl","Ocupación del mes",Math.round(n*100/dias)+" %");
   card(st,"az","Ingresos del mes",eur(suma(ent,"precio")));card(st,"so","Comisión Conil Vac.",eur(suma(ent,"comision")));
-  calendario(y,mo,dias);proxima();
+  calendario();proxima();
   var l=$("list");l.replaceChildren();
   delMes.forEach(function(r){
     var b=el("button","r1");b.type="button";if(!alq(r))b.style.borderLeftColor="#E7B15C";
@@ -107,17 +109,22 @@ function draw(){
   if(!delMes.length)l.appendChild(el("div","c","No hay nada apuntado este mes."));
   if(tab===2)resumen(y);
 }
-function calendario(y,mo,dias){
-  var c=$("cal"),v=vivs.find(function(x){return String(x.id)===$("viv").value})||{};c.replaceChildren();
-  "LMXJVSD".split("").forEach(function(d){c.appendChild(el("b","",d))});
-  for(var i=0;i<(m.getDay()+6)%7;i++)c.appendChild(el("span"));
-  for(let d=1;d<=dias;d++){
-    let day=iso(new Date(y,mo,d));
-    let entra=res.find(function(r){return r.fecha_inicio===day}),sale=res.find(function(r){return r.fecha_fin===day});
-    let medio=res.find(function(r){return day>r.fecha_inicio&&day<r.fecha_fin});
-    let b=el("button","d"+(medio?" o":""));b.type="button";
-    if(sale)b.appendChild(el("i","sal"));if(entra)b.appendChild(el("i","ent"));b.appendChild(el("em","",d));
-    b.onclick=function(){edit(medio||entra||null,day)};c.appendChild(b);
+// 12 meses seguidos a partir del mes elegido
+function calendario(){
+  var cont=$("cal"),v=vivs.find(function(x){return String(x.id)===$("viv").value})||{};cont.replaceChildren();
+  for(var k=0;k<12;k++){
+    var p=new Date(m.getFullYear(),m.getMonth()+k,1),y=p.getFullYear(),mo=p.getMonth(),c=el("div","cal"),caja=el("div");
+    caja.append(el("h3","",p.toLocaleDateString("es-ES",{month:"long",year:"numeric"})),c);cont.appendChild(caja);
+    "LMXJVSD".split("").forEach(function(d){c.appendChild(el("b","",d))});
+    for(var i=0;i<(p.getDay()+6)%7;i++)c.appendChild(el("span"));
+    for(let d=1,n=new Date(y,mo+1,0).getDate();d<=n;d++){
+      let day=iso(new Date(y,mo,d));
+      let entra=res.find(function(r){return r.fecha_inicio===day}),sale=res.find(function(r){return r.fecha_fin===day});
+      let medio=res.find(function(r){return day>r.fecha_inicio&&day<r.fecha_fin});
+      let b=el("button","d"+(medio?" o":""));b.type="button";
+      if(sale)b.appendChild(el("i","sal"));if(entra)b.appendChild(el("i","ent"));b.appendChild(el("em","",d));
+      b.onclick=function(){edit(medio||entra||null,day)};c.appendChild(b);
+    }
   }
   var ley=$("ley");ley.replaceChildren();
   [["#FAFAF7","Disponible"],["rgba(214,51,108,.3)","Ocupado"],
