@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <title>Panel de propietarios · Conil Vacaciones</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -20,69 +20,149 @@ button{cursor:pointer;margin-top:12px;background:var(--pink);color:#fff;border:0
 .cal button{margin:0;padding:11px 0;border-radius:10px;background:#E4F1EE;color:var(--teal)}.cal .r{background:var(--pink);color:#fff}.cal .b{background:var(--sol);color:#4a3306}
 .ley{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;font-size:12.5px;font-weight:700}.ley span{border-radius:999px;padding:5px 12px}
 [hidden]{display:none!important}
+
+body{padding-bottom:90px}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.k{border-radius:16px;padding:12px}.k small{display:block;font-size:11.5px;font-weight:700}.k b{font-size:23px;font-weight:800}
+.pk{background:#FBE3EC;color:#AD1E56}.tl{background:#E4F1EE;color:#177268}.az{background:#E3EEF6;color:#0B3D5C}.so{background:#FCF0DA;color:#7a5410}
+.cal .d{position:relative;overflow:hidden;background:#FAFAF7;color:#122130;border:1px solid #ECEDE6}
+.cal .o{background:repeating-linear-gradient(135deg,rgba(214,51,108,.16) 0 4px,rgba(214,51,108,.05) 4px 8px);color:var(--pink);border-color:rgba(214,51,108,.18)}
+.d i{position:absolute;top:0;bottom:0;width:50%}.d i.sal{left:0;background:repeating-linear-gradient(135deg,rgba(214,51,108,.22) 0 4px,rgba(214,51,108,.08) 4px 8px)}.d i.ent{right:0;background:repeating-linear-gradient(135deg,rgba(23,114,104,.24) 0 4px,rgba(23,114,104,.09) 4px 8px)}.d em{position:relative;font-style:normal}
+.ley{display:block}.ley div{display:flex;gap:8px;align-items:center;margin-top:6px;font-weight:400;color:#51606B}.ley q{width:12px;height:12px;border-radius:3px;border:1px solid #DEDFD2;flex:none}.ley q:before,.ley q:after{content:none}
+.r1{display:block;text-align:left;background:#fff;color:#122130;border-radius:16px;border-left:7px solid var(--pink);box-shadow:0 8px 22px -14px rgba(16,24,40,.3);padding:13px;margin:0 0 10px}.r1 span{display:block;font-size:13px;font-weight:400;color:#51606B;margin-top:4px}
+a.p{display:inline-block;border-radius:99px;padding:9px 15px;margin:8px 8px 0 0;font-weight:700;font-size:13px;text-decoration:none}
+.bar{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px}.bar div{flex:1}.bar i{display:block;height:15px;border-radius:8px;background:var(--teal)}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:600px;margin:auto;background:var(--atl);border-radius:99px;display:flex;padding:5px;z-index:5}nav button{margin:0;background:none;color:#fff}nav button[aria-current=true]{color:var(--sol)}
 </style></head><body><main>
 <header><span class="m"><img src="/icons/logo-panel.png" alt="Conil Vacaciones">Mi vivienda</span><button id="out" class="s" hidden>Salir</button></header>
 <form id="login" class="c"><label>Correo<input id="mail" type="email" required></label><label>Contraseña<input id="pass" type="password" required></label><label><input type="checkbox" style="width:auto" onclick="pass.type=this.checked?'text':'password'"> Ver contraseña</label><p style="font-size:13px">¿Primera vez? Escribe tu correo y la contraseña que quieras usar (mínimo 6 caracteres). Quedará guardada.</p><button>Entrar</button></form>
 <div id="app" hidden>
- <div class="c"><select id="viv" aria-label="Vivienda"></select>
-  <div class="n" style="margin-top:10px"><button class="s" id="prev" aria-label="Mes anterior">‹</button><b id="mes"></b><button class="s" id="next" aria-label="Mes siguiente">›</button></div>
-  <div class="cal" id="cal"></div><p class="ley"><span style="background:#D6336C;color:#fff">Alquilado</span><span style="background:#E7B15C;color:#4a3306">Bloqueado</span><span style="background:#E4F1EE;color:#177268">Libre</span></p><p style="font-size:13px;color:#51606B;margin:8px 0 0">Toca un día para ver o añadir.</p></div>
- <form id="f" class="c" hidden><h2 id="tit"></h2>
-  <label>Tipo<select name="tipo"><option value="reserva">Alquiler</option><option value="bloqueo">Bloquear fechas</option></select></label>
-  <label>Entrada<input name="fecha_inicio" type="date" required></label><label>Salida<input name="fecha_fin" type="date" required></label>
-  <div id="extra"><label>Huésped<input name="huesped"></label><label>Teléfono<input name="telefono" type="tel"></label><label>Personas<input name="personas" type="number" min="1"></label>
-  <label>Precio total (€)<input name="precio" type="number" min="0" step="0.01"></label><label>Señal pagada (€)<input name="senal" type="number" min="0" step="0.01"></label>
-  <label id="lcom">Comisión Conil Vacaciones (€)<input name="comision" type="number" min="0" step="0.01"></label>
-  <label>Alquilado por<input name="origen" list="or"><datalist id="or"><option>Conil Vacaciones</option><option>Airbnb</option><option>Booking</option><option>Directo</option></datalist></label></div>
-  <label>Notas<textarea name="notas"></textarea></label><button id="save">Guardar</button><button type="button" class="s" id="del">Eliminar</button></form>
- <form id="own" class="c" hidden><h2>Dar acceso a un propietario a esta vivienda</h2><input id="omail" type="email" placeholder="Correo del propietario" required><button>Dar acceso</button></form>
+<div class="c"><select id="viv" aria-label="Vivienda"></select>
+<div class="n" style="margin-top:10px"><button class="s" id="prev" aria-label="Anterior">‹</button><b id="mes"></b><button class="s" id="next" aria-label="Siguiente">›</button></div></div>
+<section id="t0"><div class="g" id="stats"></div>
+<div class="c"><button id="block" type="button" style="margin:0;background:#E7B15C;color:#4a3306">+ Bloquear fechas</button><div class="cal" id="cal"></div><div class="ley" id="ley"></div></div>
+<div class="c" id="prox"></div></section>
+<section id="t1" hidden><div id="list"></div><button type="button" id="add">+ Añadir alquiler</button></section>
+<section id="t2" hidden></section>
+<form id="f" class="c" hidden><h2 id="tit"></h2><div class="g" id="money"></div>
+<label>Tipo<select name="tipo"><option value="reserva">Alquiler</option><option value="bloqueo">Bloquear fechas</option></select></label>
+<label>Entrada<input name="fecha_inicio" type="date" required></label><label>Salida<input name="fecha_fin" type="date" required></label>
+<div id="extra"><label>Huésped<input name="huesped"></label><label>Teléfono<input name="telefono" type="tel"></label><label>Personas<input name="personas" type="number" min="1"></label>
+<label>Precio total (€)<input name="precio" type="number" min="0" step="0.01"></label><label>Señal pagada (€)<input name="senal" type="number" min="0" step="0.01"></label>
+<label id="lcom">Comisión Conil Vacaciones (€)<input name="comision" type="number" min="0" step="0.01"></label>
+<label>Alquilado por<input name="origen" list="or"><datalist id="or"><option>Conil Vacaciones</option><option>Airbnb</option><option>Booking</option><option>Directo</option></datalist></label></div>
+<label>Notas<textarea name="notas"></textarea></label><button id="save">Guardar</button><button type="button" class="s" id="del">Eliminar</button><button type="button" class="s" id="close">Cerrar</button></form>
+<nav><button type="button">Calendario</button><button type="button">Reservas</button><button type="button">Resumen</button></nav>
 </div></main>
 <script>
 var sb=supabase.createClient("https://bjuxswhdktkvlrnuejuz.supabase.co","sb_publishable_Z_Mlw0dn2p9uOOpQn4QL4w_wx74m27G");
-var $=function(i){return document.getElementById(i)},f=$("f"),admin=false,uid,res=[],cur=null,m=new Date();m.setDate(1);
+var $=function(i){return document.getElementById(i)},f=$("f"),admin=false,uid,res=[],vivs=[],cur=null,tab=0,m=new Date();m.setDate(1);
 var CAMPOS=["tipo","huesped","telefono","personas","precio","senal","comision","origen","notas"];
 function fail(e){if(e){alert(e.message);return true}return false}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function add(s,n){var d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return iso(d)}
+function noches(a,b){return Math.round((new Date(b)-new Date(a))/864e5)}
+function eur(n){return Number(n||0).toLocaleString("es-ES",{maximumFractionDigits:2})+" €"}
+function corta(s){return new Date(s+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"})}
+function alq(r){return r.tipo!=="bloqueo"}
+function suma(l,k){return l.reduce(function(t,r){return t+Number(r[k]||0)},0)}
+function card(box,cls,t,v){var d=el("div","k "+cls);d.append(el("small","",t),el("b","",v));box.appendChild(d)}
 async function start(){
   var s=(await sb.auth.getSession()).data.session;
   $("login").hidden=!!s;$("app").hidden=$("out").hidden=!s;if(!s)return;
   uid=s.user.id;admin=(await sb.rpc("es_admin")).data===true;
-  var v=await sb.from("viviendas").select("id,nombre").order("orden");if(fail(v.error))return;
-  var list=v.data;
+  var v=await sb.from("viviendas").select("*").order("orden");if(fail(v.error))return;
+  vivs=v.data;
   if(!admin){var p=await sb.from("propietarios").select("vivienda_id").eq("user_id",uid);if(fail(p.error))return;
-    var ids=p.data.map(function(x){return String(x.vivienda_id)});list=list.filter(function(x){return ids.indexOf(String(x.id))>-1})}
-  $("viv").replaceChildren(...list.map(function(x){return new Option(x.nombre,x.id)}));
-  $("own").hidden=!admin;$("lcom").querySelector("input").readOnly=!admin;
-  if(!list.length){$("cal").textContent="Aún no tienes ninguna vivienda asignada.";return}
+    var ids=p.data.map(function(x){return String(x.vivienda_id)});vivs=vivs.filter(function(x){return ids.indexOf(String(x.id))>-1})}
+  $("viv").replaceChildren(...vivs.map(function(x){return new Option(x.nombre,x.id)}));
+  f.comision.readOnly=!admin;
+  if(!vivs.length){$("cal").textContent="Aún no tienes ninguna vivienda asignada.";return}
   load();
 }
 async function load(){
   f.hidden=true;
-  var r=await sb.from("reservas").select("id,fecha_inicio,fecha_fin,creado_por,reservas_datos(*)").eq("vivienda_id",$("viv").value);
+  var r=await sb.from("reservas").select("id,fecha_inicio,fecha_fin,creado_por,reservas_datos(*)").eq("vivienda_id",$("viv").value).order("fecha_inicio");
   if(fail(r.error))return;
   res=r.data.map(function(x){var d=Array.isArray(x.reservas_datos)?x.reservas_datos[0]:x.reservas_datos;return Object.assign({},d||{},x)});draw();
 }
-function iso(y,mo,d){return y+"-"+String(mo+1).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
 function draw(){
-  var y=m.getFullYear(),mo=m.getMonth(),c=$("cal");c.replaceChildren();
-  $("mes").textContent=m.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
-  "LMXJVSD".split("").forEach(function(d){var e=document.createElement("b");e.textContent=d;c.appendChild(e)});
-  for(var i=0;i<(m.getDay()+6)%7;i++)c.appendChild(document.createElement("i"));
-  for(let d=1,n=new Date(y,mo+1,0).getDate();d<=n;d++){
-    let day=iso(y,mo,d),r=res.find(function(x){return day>=x.fecha_inicio&&day<x.fecha_fin}),b=document.createElement("button");
-    b.type="button";b.textContent=d;if(r)b.className=r.tipo==="bloqueo"?"b":"r";
-    b.onclick=function(){edit(r,day)};c.appendChild(b);
+  var y=m.getFullYear(),mo=m.getMonth(),dias=new Date(y,mo+1,0).getDate(),ini=iso(m),fin=add(ini,dias),pref=ini.slice(0,7);
+  var delMes=res.filter(function(r){return r.fecha_inicio<fin&&r.fecha_fin>ini});
+  $("mes").textContent=tab===2?y:m.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
+  [0,1,2].forEach(function(i){$("t"+i).hidden=i!==tab});
+  document.querySelectorAll("nav button").forEach(function(b,i){b.setAttribute("aria-current",i===tab)});
+  // cifras del mes: las noches se cuentan en su mes y el dinero en el mes de entrada
+  var n=delMes.filter(alq).reduce(function(t,r){return t+noches(r.fecha_inicio>ini?r.fecha_inicio:ini,r.fecha_fin<fin?r.fecha_fin:fin)},0);
+  var ent=res.filter(function(r){return alq(r)&&r.fecha_inicio.indexOf(pref)===0}),st=$("stats");st.replaceChildren();
+  card(st,"pk","Noches alquiladas",n);card(st,"tl","Ocupación del mes",Math.round(n*100/dias)+" %");
+  card(st,"az","Ingresos del mes",eur(suma(ent,"precio")));card(st,"so","Comisión Conil Vac.",eur(suma(ent,"comision")));
+  calendario(y,mo,dias);proxima();
+  var l=$("list");l.replaceChildren();
+  delMes.forEach(function(r){
+    var b=el("button","r1");b.type="button";if(!alq(r))b.style.borderLeftColor="#E7B15C";
+    b.append(el("b","",alq(r)?r.huesped||"Alquiler":"Bloqueado"),el("b","",alq(r)&&r.precio!=null?" · "+eur(r.precio):""),
+      el("span","",[corta(r.fecha_inicio)+" – "+corta(r.fecha_fin),noches(r.fecha_inicio,r.fecha_fin)+" noches",r.origen||r.notas].filter(Boolean).join(" · ")));
+    b.onclick=function(){edit(r)};l.appendChild(b);
+  });
+  if(!delMes.length)l.appendChild(el("div","c","No hay nada apuntado este mes."));
+  if(tab===2)resumen(y);
+}
+function calendario(y,mo,dias){
+  var c=$("cal"),v=vivs.find(function(x){return String(x.id)===$("viv").value})||{};c.replaceChildren();
+  "LMXJVSD".split("").forEach(function(d){c.appendChild(el("b","",d))});
+  for(var i=0;i<(m.getDay()+6)%7;i++)c.appendChild(el("span"));
+  for(let d=1;d<=dias;d++){
+    let day=iso(new Date(y,mo,d));
+    let entra=res.find(function(r){return r.fecha_inicio===day}),sale=res.find(function(r){return r.fecha_fin===day});
+    let medio=res.find(function(r){return day>r.fecha_inicio&&day<r.fecha_fin});
+    let b=el("button","d"+(medio?" o":""));b.type="button";
+    if(sale)b.appendChild(el("i","sal"));if(entra)b.appendChild(el("i","ent"));b.appendChild(el("em","",d));
+    b.onclick=function(){edit(medio||entra||null,day)};c.appendChild(b);
   }
+  var ley=$("ley");ley.replaceChildren();
+  [["#FAFAF7","Disponible"],["rgba(214,51,108,.3)","Ocupado"],
+   ["linear-gradient(90deg,rgba(214,51,108,.35) 50%,#FAFAF7 50%)","Salida ese día "+(v.checkout?"(libre a partir de las "+v.checkout+")":"(libre por la tarde)")],
+   ["linear-gradient(90deg,#FAFAF7 50%,rgba(23,114,104,.4) 50%)","Entrada ese día "+(v.checkin?"(libre hasta las "+v.checkin+")":"(libre por la mañana)")]
+  ].forEach(function(x){var d=el("div"),q=el("q");q.style.background=x[0];d.append(q,x[1]);ley.appendChild(d)});
+}
+function proxima(){
+  var hoy=iso(new Date()),r=res.find(function(x){return alq(x)&&x.fecha_inicio>=hoy}),p=$("prox");p.replaceChildren(el("h2","","Próxima llegada"));
+  if(!r){p.append("No hay llegadas pendientes.");return}
+  p.append(el("b","",(r.huesped||"Alquiler")+(r.personas?" · "+r.personas+" pers.":"")),el("div","",corta(r.fecha_inicio)+" → "+corta(r.fecha_fin)));
+  var t=String(r.telefono||"").replace(/[^\d+]/g,"");
+  if(t){var w=t.replace(/^\+|^00/,"");if(w.length===9)w="34"+w;
+    [["Llamar","tel:"+t,"az"],["WhatsApp","https://wa.me/"+w,"tl"]].forEach(function(x){var a=el("a","p "+x[2],x[0]);a.href=x[1];p.appendChild(a)})}
+}
+function resumen(y){
+  var box=$("t2");box.replaceChildren();
+  var l=res.filter(function(r){return alq(r)&&r.fecha_inicio.slice(0,4)==y}),total=suma(l,"precio"),com=suma(l,"comision");
+  var por=[],nt=0;for(var i=0;i<12;i++){var a=iso(new Date(y,i,1)),b=iso(new Date(y,i+1,1));
+    var n=res.filter(alq).reduce(function(t,r){var x=r.fecha_inicio>a?r.fecha_inicio:a,z=r.fecha_fin<b?r.fecha_fin:b;return t+(z>x?noches(x,z):0)},0);
+    nt+=n;por.push({n:n,e:suma(l.filter(function(r){return r.fecha_inicio.indexOf(a.slice(0,7))===0}),"precio")})}
+  var g=el("div","g");card(g,"tl","Para ti este año",eur(total-com));card(g,"so","Comisión Conil Vac.",eur(com));
+  var conPrecio=l.filter(function(r){return r.precio!=null}),np=conPrecio.reduce(function(t,r){return t+noches(r.fecha_inicio,r.fecha_fin)},0);
+  card(g,"pk","Noches alquiladas",nt);card(g,"az","Media por noche",np?eur(Math.round(total/np)):"–");box.appendChild(g);
+  var c=el("div","c");c.appendChild(el("h2","","Mes a mes"));var max=Math.max(1,...por.map(function(x){return x.e}));
+  por.forEach(function(x,i){if(!x.n&&!x.e)return;var row=el("div","bar"),w=el("div"),barra=el("i");
+    barra.style.width=(x.e*100/max)+"%";if(x.e===max)barra.style.background="#D6336C";w.appendChild(barra);
+    row.append(el("span","","Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic".split(" ")[i]),w,el("b","",eur(x.e)),el("span","",x.n+" noch."));c.appendChild(row)});
+  box.appendChild(c);
+  var o=el("div","c");o.appendChild(el("h2","","Por dónde se alquila"));var og={};
+  l.forEach(function(r){var k=r.origen||"Sin indicar";og[k]=(og[k]||0)+Number(r.precio||0)});
+  Object.keys(og).forEach(function(k){var row=el("div","n");row.append(el("span","",k),el("b","",eur(og[k])));o.appendChild(row)});
+  box.appendChild(o);
 }
 function edit(r,day){
-  cur=r||null;f.reset();f.hidden=false;
-  var next=new Date(day+"T12:00:00");next.setDate(next.getDate()+1);
-  f.fecha_inicio.value=r?r.fecha_inicio:day;f.fecha_fin.value=r?r.fecha_fin:iso(next.getFullYear(),next.getMonth(),next.getDate());
+  cur=r||null;f.reset();f.hidden=false;day=day||iso(new Date());
+  f.fecha_inicio.value=r?r.fecha_inicio:day;f.fecha_fin.value=r?r.fecha_fin:add(day,1);
   if(r)CAMPOS.forEach(function(k){if(r[k]!=null)f[k].value=r[k]});
   var can=!r||admin||r.creado_por===uid;
-  [].forEach.call(f.elements,function(e){e.disabled=!can});
-  $("save").hidden=!can;$("del").hidden=!r||!can;
+  [].forEach.call(f.elements,function(e){e.disabled=!can&&e.id!=="close"});
+  $("save").hidden=!can;$("del").hidden=!r||!can;$("del").dataset.ok="";$("del").textContent="Eliminar";
   $("tit").textContent=!r?"Nuevo":can?"Editar":"Reserva de Conil Vacaciones";
-  // la comisión se enseña al admin y en las reservas que la tengan
+  var mn=$("money");mn.replaceChildren();
+  if(r&&alq(r)&&r.precio!=null){card(mn,"az","Precio",eur(r.precio));card(mn,"tl","Para ti",eur(r.precio-(r.comision||0)));
+    if(r.senal!=null)card(mn,"so","Falta por cobrar",eur(r.precio-r.senal))}
   $("lcom").hidden=!(admin||(r&&r.comision!=null));
   tipo();f.scrollIntoView({behavior:"smooth"});
 }
@@ -104,11 +184,8 @@ f.onsubmit=async function(ev){
 };
 $("del").onclick=async function(){
   if(this.dataset.ok!=="1"){this.dataset.ok="1";this.textContent="Toca otra vez para eliminar";return}
-  this.dataset.ok="";this.textContent="Eliminar";
   if(!fail((await sb.from("reservas").delete().eq("id",cur.id)).error))load();
 };
-$("own").onsubmit=async function(e){e.preventDefault();
-  if(!fail((await sb.rpc("asignar_propietario",{correo:$("omail").value,vivienda:$("viv").value})).error)){alert("Acceso dado");this.reset()}};
 $("login").onsubmit=async function(e){e.preventDefault();
   var c={email:$("mail").value.trim(),password:$("pass").value};
   if(!(await sb.auth.signInWithPassword(c)).error)return start();
@@ -120,6 +197,11 @@ $("login").onsubmit=async function(e){e.preventDefault();
 };
 $("out").onclick=async function(){await sb.auth.signOut();location.reload()};
 $("viv").onchange=load;
-$("prev").onclick=function(){m.setMonth(m.getMonth()-1);draw()};$("next").onclick=function(){m.setMonth(m.getMonth()+1);draw()};
+function mover(n){f.hidden=true;if(tab===2)m.setFullYear(m.getFullYear()+n);else m.setMonth(m.getMonth()+n);draw()}
+$("prev").onclick=function(){mover(-1)};$("next").onclick=function(){mover(1)};
+document.querySelectorAll("nav button").forEach(function(b,i){b.onclick=function(){tab=i;f.hidden=true;draw();scrollTo(0,0)}});
+$("close").onclick=function(){f.hidden=true};
+$("add").onclick=function(){edit(null)};
+$("block").onclick=function(){edit(null);f.tipo.value="bloqueo";tipo()};
 start();
 </script></body></html>
