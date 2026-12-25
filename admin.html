@@ -421,7 +421,6 @@ main.wrap{padding:30px 24px 100px;}
   <div class="topbar">
     <div class="wrap">
       <span class="logo"><img src="/icons/logo-panel.png" alt="Conil Vacaciones" class="panel-logo"><span class="panel-tag">Panel</span></span>
-      <a class="btn btn-ghost btn-sm" href="/propietario.html" target="_blank" style="color:var(--cal);border-color:rgba(241,242,234,.35)">Calendario y propietarios</a>
       <button class="btn btn-ghost btn-sm" id="btnLogout" style="color:var(--cal);border-color:rgba(241,242,234,.35)">Cerrar sesión</button>
     </div>
   </div>
@@ -809,6 +808,7 @@ main.wrap{padding:30px 24px 100px;}
   <div class="modal-panel">
     <button class="modal-close" id="reservasModalClose">×</button>
     <h2 id="reservasTitle">Fechas ocupadas</h2>
+    <div id="reservasCal"></div>
     <div id="reservasList"></div>
     <form id="reservaForm">
       <div class="field"><label for="r-inicio">Entrada</label><input id="r-inicio" type="date" required></div>
@@ -824,6 +824,12 @@ main.wrap{padding:30px 24px 100px;}
       <div class="field full"><label for="r-nota">Notas (las ve el propietario)</label><input id="r-nota" type="text"></div>
       <div class="field full" style="text-align:right"><button type="submit" class="btn btn-dark">Añadir fechas ocupadas</button></div>
       <p class="form-error" id="reservaFormError" style="grid-column:1/-1"></p>
+    </form>
+    <form id="accesoForm" class="share-box">
+      <h3>👤 Acceso del propietario</h3>
+      <p class="slug-hint" style="margin-bottom:10px">Crea antes su usuario en Supabase (Authentication → Add user). Solo verá esta vivienda, en conilvacaciones.github.io/propietario.html</p>
+      <div class="field" style="margin:0 0 10px"><label for="acc-mail">Correo del propietario</label><input id="acc-mail" type="email" required></div>
+      <button type="submit" class="btn btn-dark btn-sm">Dar acceso</button> <span id="accesoMsg" role="status"></span>
     </form>
     <div class="share-box">
       <h3>📸 Imagen de disponibilidad para redes sociales</h3>
@@ -1028,6 +1034,9 @@ main.wrap{padding:30px 24px 100px;}
 var SUPABASE_URL = "https://bjuxswhdktkvlrnuejuz.supabase.co";
 var SUPABASE_KEY = "sb_publishable_Z_Mlw0dn2p9uOOpQn4QL4w_wx74m27G";
 var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+sb.auth.onAuthStateChange(function(_, sesion){
+  if(sesion) setTimeout(async function(){ if((await sb.rpc("es_admin")).data === false) location.replace("/propietario.html"); }, 0);
+});
 
 var viviendas = [];
 var editingId = null;      // id de la vivienda que se está editando (null = nueva)
@@ -2257,6 +2266,7 @@ async function loadReservasList(){
   rows.forEach(function(r){ r.datos = (Array.isArray(r.reservas_datos) ? r.reservas_datos[0] : r.reservas_datos) || {}; });
   reservasActuales = rows;
   cancelarEdicionReserva();
+  pintarCalendario();
   renderOcupacionImagen();
   if(rows.length === 0){
     box.innerHTML = '<p class="empty-note">No hay fechas ocupadas registradas.</p>';
@@ -2281,6 +2291,47 @@ async function loadReservasList(){
     });
   });
 }
+
+// Calendario del mes: azul alquilado, amarillo bloqueado
+var calMes = new Date(); calMes.setDate(1);
+function pintarCalendario(){
+  var box = document.getElementById("reservasCal"), y = calMes.getFullYear(), m = calMes.getMonth();
+  function iso(d){ var f = new Date(y, m, d); return f.getFullYear()+"-"+String(f.getMonth()+1).padStart(2,"0")+"-"+String(f.getDate()).padStart(2,"0"); }
+  function boton(texto, fondo, color, click){
+    var b = document.createElement("button"); b.type = "button"; b.textContent = texto;
+    b.style.cssText = "border:0;border-radius:8px;padding:9px 0;cursor:pointer;background:"+fondo+";color:"+color;
+    b.onclick = click; return b;
+  }
+  var cab = document.createElement("div"), titulo = document.createElement("b"), grid = document.createElement("div");
+  cab.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:8px";
+  titulo.textContent = calMes.toLocaleDateString("es-ES", {month:"long", year:"numeric"});
+  function mover(n){ return function(){ calMes.setMonth(calMes.getMonth()+n); pintarCalendario(); }; }
+  var ant = boton("‹", "#eef0ea", "#14313f", mover(-1)), sig = boton("›", "#eef0ea", "#14313f", mover(1));
+  ant.style.width = sig.style.width = "44px"; cab.append(ant, titulo, sig);
+  grid.style.cssText = "display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-bottom:14px";
+  "LMXJVSD".split("").forEach(function(l){ var e = document.createElement("b"); e.textContent = l; grid.appendChild(e); });
+  for(var i=0;i<(calMes.getDay()+6)%7;i++) grid.appendChild(document.createElement("span"));
+  for(let d=1, n=new Date(y, m+1, 0).getDate(); d<=n; d++){
+    let dia = iso(d), r = reservasActuales.find(function(x){ return dia >= x.fecha_inicio && dia < x.fecha_fin; });
+    var bloqueo = r && r.datos.tipo === "bloqueo";
+    grid.appendChild(boton(d, !r ? "#f4f6f3" : bloqueo ? "#f2c879" : "#0b3d5c", r && !bloqueo ? "#fff" : "#14313f", function(){
+      if(r) return editarReserva(String(r.id));
+      cancelarEdicionReserva();
+      document.getElementById("r-inicio").value = dia;
+      document.getElementById("r-fin").value = iso(d+1);
+      document.getElementById("reservaForm").scrollIntoView({behavior:"smooth"});
+    }));
+  }
+  box.replaceChildren(cab, grid);
+}
+document.getElementById("accesoForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var msg = document.getElementById("accesoMsg");
+  msg.textContent = "Guardando…";
+  var res = await sb.rpc("asignar_propietario", { correo: document.getElementById("acc-mail").value, vivienda: String(reservasViviendaId) });
+  msg.textContent = res.error ? "Error: " + res.error.message : "Acceso dado ✔";
+  if(!res.error) this.reset();
+});
 
 // Datos del alquiler (tabla privada reservas_datos, la misma que ve el propietario)
 var reservaEditando = null;
