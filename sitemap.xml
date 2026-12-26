@@ -3076,11 +3076,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://conilvacaciones.github.io/blog/que-ver-en-vejer-de-la-frontera/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://conilvacaciones.github.io/blog/que-ver-en-conil-de-la-frontera/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -3092,6 +3087,11 @@
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/blog/como-encontrar-casa-vacaciones-conil/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://conilvacaciones.github.io/blog/que-ver-en-vejer-de-la-frontera/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
