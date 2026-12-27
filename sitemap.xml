@@ -3061,11 +3061,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://conilvacaciones.github.io/blog/surfcasting-en-conil/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://conilvacaciones.github.io/blog/mejores-playas-conil/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -3092,6 +3087,11 @@
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/blog/que-ver-en-vejer-de-la-frontera/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://conilvacaciones.github.io/blog/surfcasting-en-conil/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
