@@ -168,3 +168,39 @@ html,body{overflow-x:clip!important;background:#fff!important}
   new MutationObserver(poner).observe(lista, {childList:true, subtree:true});
   poner();
 })();
+
+/* Datos de la vivienda (huéspedes, dormitorios...) sin cápsulas, en columnas */
+(function(){
+  var datos = document.getElementById('modalStats');
+  if(!datos) return;
+  var css = document.createElement('style');
+  css.textContent = `#modalStats.datos-col{display:flex;flex-wrap:wrap;gap:0;margin-top:16px;padding:0;border:0;max-width:540px}
+#modalStats.datos-col .dato{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 4px;margin:0;background:none;border:0;border-radius:0;border-left:1px solid #e9e9e9;text-align:center}
+#modalStats.datos-col .dato:first-child{border-left:0}
+#modalStats.datos-col .dato .icon{width:22px;height:22px;padding:0;background:none;border-radius:0;color:#0B3D5C}
+#modalStats.datos-col .dato b{font-family:Georgia,serif;font-size:17px;font-weight:600;color:#0B3D5C;margin-top:3px}
+#modalStats.datos-col .dato small{font-size:12px;font-weight:400;color:#6b7780}
+#modalStats.datos-col .lugar{flex:0 0 100%;display:flex;align-items:center;gap:8px;margin-top:12px;padding:0;background:none;border:0;border-radius:0;font-size:14px;font-weight:400;color:#5b6b75}
+#modalStats.datos-col .lugar .icon{width:18px;height:18px;padding:0;background:none;color:#177268;flex:none}`;
+  document.head.appendChild(css);
+  function ordenar(){
+    var items = datos.querySelectorAll(':scope > span');
+    if(!items.length || items[0].className) return;
+    datos.classList.add('datos-col');
+    Array.prototype.forEach.call(items, function(el, i){
+      var texto = el.textContent.trim();
+      /* el último es siempre la distancia o la zona */
+      if(i === items.length - 1){ el.className = 'lugar'; return; }
+      var partes = texto.match(/^(\d+)\s+(.*)$/);
+      var icono = el.querySelector('svg');
+      var num = document.createElement('b'), nombre = document.createElement('small');
+      num.textContent = partes ? partes[1] : 'Sí';
+      nombre.textContent = partes ? partes[2] : texto.toLowerCase();
+      el.className = 'dato'; el.textContent = '';
+      if(icono) el.appendChild(icono);
+      el.appendChild(num); el.appendChild(nombre);
+    });
+  }
+  new MutationObserver(ordenar).observe(datos, {childList:true});
+  ordenar();
+})();
