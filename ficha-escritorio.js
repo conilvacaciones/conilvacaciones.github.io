@@ -194,12 +194,17 @@ html,body{overflow-x:clip!important;background:#fff!important}
       var partes = texto.match(/^(\d+)\s+(.*)$/);
       var icono = el.querySelector('svg');
       var num = document.createElement('b'), nombre = document.createElement('small');
-      num.textContent = partes ? partes[1] : 'Sí';
+      num.textContent = partes ? partes[1] : '1';
       nombre.textContent = partes ? partes[2] : texto.toLowerCase();
       el.className = 'dato'; el.textContent = '';
       if(icono) el.appendChild(icono);
       el.appendChild(num); el.appendChild(nombre);
     });
+    /* el sofá cama va justo después de los dormitorios */
+    var todos = Array.prototype.slice.call(datos.querySelectorAll('.dato'));
+    var buscar = function(t){ return todos.filter(function(el){ return el.querySelector('small').textContent.indexOf(t) === 0; })[0]; };
+    var sofa = buscar('sofá'), cuarto = buscar('dormitorio');
+    if(sofa && cuarto) datos.insertBefore(sofa, cuarto.nextSibling);
   }
   new MutationObserver(ordenar).observe(datos, {childList:true});
   ordenar();
