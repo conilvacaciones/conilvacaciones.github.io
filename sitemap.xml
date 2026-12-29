@@ -201,26 +201,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://conilvacaciones.github.io/viviendas/casa-los-3-olivos-de-roche/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1787663295261-casa_cristina_jardin.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1787663415428-casa_cristina_amacas.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1787663295973-casa_cristina_piscina.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1787663293837-casa_cristina_exterior.png</image:loc>
-    </image:image>
-  </url>
-  <url>
     <loc>https://conilvacaciones.github.io/viviendas/casita-vacacional-con-piscina/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -258,6 +238,26 @@
     </image:image>
     <image:image>
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1787571404209-HQMVE6443.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://conilvacaciones.github.io/viviendas/casa-los-3-olivos-de-roche/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1787663295261-casa_cristina_jardin.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1787663415428-casa_cristina_amacas.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1787663295973-casa_cristina_piscina.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1787663293837-casa_cristina_exterior.png</image:loc>
     </image:image>
   </url>
   <url>
@@ -983,10 +983,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1042,7 +1042,7 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1056,7 +1056,7 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1070,7 +1070,7 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowfabian/1796490740938-TQQU6686-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1084,7 +1084,7 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1095,10 +1095,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentoconilconpisinaprivada/1796479259288-PHOTO-2026-12-05-11-49-58_4_-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/bungalowpiscina/1796490768337-DANEE8338-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1349,10 +1349,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1363,10 +1363,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1377,10 +1377,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1402,10 +1402,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1416,10 +1416,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1427,10 +1427,10 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1449,10 +1449,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1463,10 +1463,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1477,10 +1477,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1491,10 +1491,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1505,10 +1505,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1530,10 +1530,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1563,10 +1563,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1577,10 +1577,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1591,10 +1591,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1605,10 +1605,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1619,10 +1619,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1633,10 +1633,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1647,10 +1647,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2012,10 +2012,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2026,10 +2026,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2040,10 +2040,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2065,10 +2065,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2079,10 +2079,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2090,10 +2090,10 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2112,10 +2112,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2126,10 +2126,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2140,10 +2140,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2154,10 +2154,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2168,10 +2168,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2193,10 +2193,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2226,10 +2226,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2240,10 +2240,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2254,10 +2254,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2268,10 +2268,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2436,10 +2436,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2450,10 +2450,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2464,10 +2464,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2478,10 +2478,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2492,10 +2492,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2506,10 +2506,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2520,10 +2520,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2534,10 +2534,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2548,10 +2548,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2562,10 +2562,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2576,10 +2576,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2813,10 +2813,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2841,10 +2841,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2869,10 +2869,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2897,10 +2897,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2925,10 +2925,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2953,10 +2953,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2981,10 +2981,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -3009,10 +3009,10 @@
       <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/apartamentomargot/1787655462704-apartamento_margot_exterior.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casitapiscina/1796490841681-casa_paqui_piscina-logo.jpg</image:loc>
+      <image:loc>https://bjuxswhdktkvlrnuejuz.supabase.co/storage/v1/object/public/fotos-viviendas/casacristina/1796479310658-casa_cristina-logo.jpg</image:loc>
     </image:image>
   </url>
   <url>
