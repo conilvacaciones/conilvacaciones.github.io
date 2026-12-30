@@ -2,10 +2,13 @@
 (function(){
   var VAPID = "BKZnjpAOZKH4Vn5Pgs31AkQdDzt8xBpI5MN97P5leDPrz1dYVPRWI40IReXNu-HgYpXQ-3Y1XUPvAkjftRBNdwY";
   var SITIO = "https://conilvacaciones.github.io";
+  // Conexión propia: la del admin no es visible desde este archivo.
+  var sb = window.supabase.createClient("https://bjuxswhdktkvlrnuejuz.supabase.co", "sb_publishable_Z_Mlw0dn2p9uOOpQn4QL4w_wx74m27G");
   var app = document.getElementById("appView"), main = app.querySelector("main");
   var box = document.createElement("section");
   box.id = "hoyPanel";
   main.insertBefore(box, main.firstChild);
+  box.innerHTML = "<h2>Hoy</h2><p>Cargando…</p>";
   var css = document.createElement("style");
   css.textContent = "#hoyPanel{background:#fff;border:1px solid #e3e7e1;border-radius:16px;padding:18px;margin:0 0 22px}#hoyPanel h2{margin:0 0 10px;font-size:20px}#hoyPanel h3{margin:18px 0 6px;font-size:15px}"+
     ".hoy-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #eceee9}.hoy-row span.t{flex:1;min-width:180px}.hoy-chip{border-radius:8px;padding:2px 10px;font-weight:700;font-size:13px}"+
