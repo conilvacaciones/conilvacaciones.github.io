@@ -153,6 +153,9 @@ function generate(ctx) {
   const build = ({ slug, h1, title, desc, intro, houses, qa, filters, extra }) => {
     const url = slug ? `${SITE_URL}/casas-conil/${slug}/` : `${SITE_URL}/casas-conil/`;
     let html = retag(template, { title, desc, url });
+    // La plantilla es la del blog: se cambia el mensaje del botón flotante de WhatsApp para que no diga "vengo del blog".
+    const waText = encodeURIComponent("Hola, estoy viendo las casas de Conil Vacaciones y quiero información sobre alojamiento");
+    html = html.replace(/(<a class="blog-wa" href=")[^"]*(")/, (m, a, b) => `${a}https://wa.me/34650283373?text=${waText}${b}`);
     // Imagen principal: foto de la primera vivienda (en vez del logo), para que Google pueda mostrarla junto al resultado.
     const photos = houses.map((v) => v.fotosUrls && v.fotosUrls[0]).filter(Boolean);
     const hero = photos[0];

@@ -202,7 +202,7 @@ function publicBlogPhotoUrl(storagePath) {
 }
 
 async function fetchActiveViviendas() {
-  const url = `${SUPABASE_URL}/rest/v1/viviendas?select=id,slug,nombre,tagline,descripcion,fotos,huespedes,dormitorios,banos,zona,amenities,precio,unidad_precio,distancia&activo=eq.true`;
+  const url = `${SUPABASE_URL}/rest/v1/viviendas?select=*&activo=eq.true&order=orden.asc`;
   const res = await fetch(url, {
     headers: {
       apikey: SUPABASE_KEY,
@@ -213,6 +213,9 @@ async function fetchActiveViviendas() {
     throw new Error(`Error consultando Supabase: ${res.status} ${res.statusText} - ${await res.text()}`);
   }
   const rows = await res.json();
+
+  // Las destacadas primero; dentro de cada grupo se respeta el orden del admin.
+  rows.sort((a, b) => !!b.destacada - !!a.destacada);
 
   const candidates = rows.map((r) => {
     const id = String(r.id || "").trim();
