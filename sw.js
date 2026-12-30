@@ -16,3 +16,13 @@ self.addEventListener("activate", function(event){
 self.addEventListener("fetch", function(event){
   event.respondWith(fetch(event.request));
 });
+
+self.addEventListener("push", function(event){
+  var d = event.data ? event.data.json() : {};
+  event.waitUntil(self.registration.showNotification(d.titulo || "Conil Vacaciones", { body: d.texto || "", icon: "/icons/icon-any-192.png", tag: d.tag }));
+});
+
+self.addEventListener("notificationclick", function(event){
+  event.notification.close();
+  event.waitUntil(self.clients.openWindow("/admin.html"));
+});

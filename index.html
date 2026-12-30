@@ -1909,6 +1909,8 @@ async function initHouses(){
   try{
     var viviendasRes = await sb.from("viviendas").select("*").eq("activo", true).order("orden", {ascending:true});
     if(viviendasRes.error) throw viviendasRes.error;
+    // Las destacadas primero; dentro de cada grupo se respeta el orden del admin.
+    viviendasRes.data.sort(function(a,b){ return !!b.destacada - !!a.destacada; });
     var reservasRes = await sb.from("reservas").select("*");
     if(reservasRes.error) throw reservasRes.error;
     var resenasRes = await sb.from("resenas").select("vivienda_id, valoracion").eq("estado", "aprobada");

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Panel · Conil Vacaciones</title>
 <link rel="icon" type="image/png" href="/icons/favicon.png?v=4">
-<link rel="manifest" href="/manifest.json">
+<link rel="manifest" href="/admin-manifest.json">
 <meta name="theme-color" content="#0B3D5C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1112,7 +1112,7 @@ async function loadViviendas(){
     list.innerHTML = '<p class="empty-note" style="color:var(--bougain)">Error al cargar: '+res.error.message+'</p>';
     return;
   }
-  viviendas = res.data || [];
+  viviendas = (res.data || []).sort(function(a,b){ return !!b.destacada - !!a.destacada; });
   if(viviendas.length === 0){
     list.innerHTML = '<p class="empty-note">Todavía no has añadido ninguna vivienda.</p>';
     return;
@@ -1134,8 +1134,8 @@ async function loadViviendas(){
     return '<div class="v-row vcard'+(v.activo?'':' is-hidden')+'">'+
       '<div class="v-main">'+
         '<div class="v-order">'+
-          (idx>0 ? '<button type="button" class="btn btn-ghost btn-sm" data-mv-v="'+v.id+':up" title="Subir">↑</button>' : '')+
-          (idx<viviendas.length-1 ? '<button type="button" class="btn btn-ghost btn-sm" data-mv-v="'+v.id+':down" title="Bajar">↓</button>' : '')+
+          (idx>0 && !!viviendas[idx-1].destacada === !!v.destacada ? '<button type="button" class="btn btn-ghost btn-sm" data-mv-v="'+v.id+':up" title="Subir">↑</button>' : '')+
+          (idx<viviendas.length-1 && !!viviendas[idx+1].destacada === !!v.destacada ? '<button type="button" class="btn btn-ghost btn-sm" data-mv-v="'+v.id+':down" title="Bajar">↓</button>' : '')+
         '</div>'+
         '<div class="v-thumb"'+(thumb ? ' style="background-image:url(\''+thumb+'\')"' : '')+'></div>'+
         '<div class="v-info"><b>'+v.nombre+'</b><span>'+(v.zona||"")+' · '+(v.dormitorios||0)+' dorm. · '+(v.huespedes||0)+' huéspedes · mín. '+(v.noches_minimas||1)+' noches</span></div>'+
@@ -1147,6 +1147,7 @@ async function loadViviendas(){
       '</div>'+
       '<div class="v-bar">'+
         '<div class="v-actions"><span class="v-actions-label">Gestionar</span>'+
+          '<button type="button" class="btn btn-sm '+(v.destacada?'btn-dark':'btn-ghost')+'" data-destacar="'+v.id+'" aria-pressed="'+!!v.destacada+'">'+(v.destacada?'★ Destacada':'☆ Destacar')+'</button>'+
           '<button class="btn btn-ghost btn-sm" data-fechas="'+v.id+'">Fechas</button>'+
           '<button class="btn btn-ghost btn-sm" data-precios="'+v.id+'">Precios</button>'+
           '<button class="btn btn-ghost btn-sm" data-ofertas="'+v.id+'">Ofertas</button>'+
@@ -1171,6 +1172,17 @@ async function loadViviendas(){
       var ordC = c.orden != null ? c.orden : j;
       await sb.from("viviendas").update({ orden: ordC }).eq("id", a.id);
       await sb.from("viviendas").update({ orden: ordA }).eq("id", c.id);
+      loadViviendas();
+    });
+  });
+
+  list.querySelectorAll("[data-destacar]").forEach(function(b){
+    b.addEventListener("click", async function(){
+      var id = b.getAttribute("data-destacar");
+      var v = viviendas.find(function(x){ return String(x.id) === id; });
+      b.disabled = true;
+      var r = await sb.from("viviendas").update({ destacada: !v.destacada }).eq("id", id);
+      if(r.error){ b.disabled = false; alert("No se pudo guardar: " + r.error.message); return; }
       loadViviendas();
     });
   });
@@ -4515,5 +4527,6 @@ if("serviceWorker" in navigator){
 }
 </script>
 <script src="/admin-informes.js"></script>
+<script src="/admin-hoy.js"></script>
 </body>
 </html>
