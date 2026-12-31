@@ -3085,11 +3085,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://conilvacaciones.github.io/blog/eclipse-2027-conil/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://conilvacaciones.github.io/blog/mejores-playas-conil/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -3121,6 +3116,11 @@
   </url>
   <url>
     <loc>https://conilvacaciones.github.io/blog/que-ver-en-conil-de-la-frontera/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://conilvacaciones.github.io/blog/eclipse-2027-conil/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
