@@ -633,17 +633,6 @@ main.wrap{padding:30px 24px 100px;}
       </div>
       <div class="drawer-body-wrap"><div class="drawer-body"><div class="drawer-body-inner">
       <p class="slug-hint" style="margin:0 0 12px">Visitantes que han pedido que les avises si se liberan unas fechas. Las que ya están libres aparecen marcadas: pulsa para avisarles y márcalos como «Avisado».</p>
-      <form id="huecoForm" style="margin-bottom:18px">
-        <h3 style="margin-bottom:8px">Publicar hueco libre</h3>
-        <div class="field"><label for="h-casa">Vivienda</label><select id="h-casa" required></select></div>
-        <div class="field"><label for="h-ini">Entrada</label><input type="date" id="h-ini" required></div>
-        <div class="field"><label for="h-fin">Salida</label><input type="date" id="h-fin" required></div>
-        <div class="field"><label for="h-desc">Oferta % (vacío = sin oferta)</label><input type="number" id="h-desc" min="1" max="90"></div>
-        <button type="submit" class="btn btn-primary">Publicar</button>
-        <p class="slug-hint" id="h-msg" role="status"></p>
-      </form>
-      <div id="huecosList"></div>
-      <h3 style="margin:18px 0 8px">Personas que pidieron aviso</h3>
       <div id="alertasList"><p class="empty-note">Cargando…</p></div>
       </div></div></div>
     </div>
@@ -839,6 +828,17 @@ main.wrap{padding:30px 24px 100px;}
     <h2 id="reservasTitle">Fechas ocupadas</h2>
     <div id="reservasCal"></div>
     <div id="reservasList"></div>
+    <details id="huecoBox" style="margin:14px 0;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px">
+      <summary style="cursor:pointer;font-weight:700;color:var(--atlantic)">🔔 Publicar hueco libre</summary>
+      <form id="huecoForm" style="display:block;margin-top:12px">
+        <div class="field"><label for="h-ini">Entrada</label><input type="date" id="h-ini" required></div>
+        <div class="field"><label for="h-fin">Salida</label><input type="date" id="h-fin" required></div>
+        <div class="field"><label for="h-desc">Oferta % (vacío = sin oferta)</label><input type="number" id="h-desc" min="1" max="90"></div>
+        <button type="submit" class="btn btn-primary">Publicar en la web</button>
+        <p class="slug-hint" id="h-msg" role="status"></p>
+      </form>
+      <div id="huecosList"></div>
+    </details>
     <form id="reservaForm">
       <div class="field"><label for="r-inicio">Entrada</label><input id="r-inicio" type="date" required></div>
       <div class="field"><label for="r-fin">Salida</label><input id="r-fin" type="date" required></div>
@@ -1143,10 +1143,6 @@ document.querySelectorAll("[data-drawer-toggle]").forEach(function(btn){
     drawer.classList.toggle("is-open");
   });
 });
-// Abre el primer cajón (Apariencia) por defecto; el resto quedan cerrados para ocupar menos espacio.
-var primerCajon = document.querySelector("[data-drawer]");
-if(primerCajon) primerCajon.classList.add("is-open");
-
 loadApariencia();
 }
 
@@ -2310,6 +2306,10 @@ async function openReservas(viviendaId){
   document.getElementById("reservaForm").reset();
   document.getElementById("reservaFormError").style.display = "none";
   shPoblarFotos(v);
+  document.getElementById("huecoForm").reset();
+  document.getElementById("h-msg").textContent = "";
+  document.getElementById("huecoBox").open = false;
+  pintarHuecos();
   await loadReservasList();
   reservasBackdrop.classList.add("open");
   document.body.style.overflow = "hidden";
@@ -2351,15 +2351,10 @@ async function loadReservasList(){
       var borrado = await sb.from("reservas").delete().eq("id", b.getAttribute("data-del-reserva"));
       loadReservasList();
       if(!borrado.error && libre && confirm("¿Quieres publicar este hueco libre en la web?")){
-        await loadAlertas();
-        document.getElementById("h-casa").value = reservasViviendaId;
         document.getElementById("h-ini").value = libre.fecha_inicio;
         document.getElementById("h-fin").value = libre.fecha_fin;
-        reservasBackdrop.classList.remove("open");
-        document.body.style.overflow = "";
-        var cajon = document.getElementById("huecoForm").closest("[data-drawer]");
-        cajon.classList.add("is-open");
-        cajon.scrollIntoView();
+        document.getElementById("huecoBox").open = true;
+        document.getElementById("huecoBox").scrollIntoView({block:"center"});
       }
     });
   });
@@ -4421,7 +4416,6 @@ async function loadAlertas(){
   var r2 = await sb.from("reservas").select("vivienda_id,fecha_inicio,fecha_fin");
   var r3 = await sb.from("viviendas").select("id,nombre,activo");
   var reservas = r2.data || [], casas = r3.data || [];
-  pintarHuecos(casas, r1.data || []);
   var nombreDe = {}; casas.forEach(function(c){ nombreDe[c.id] = c.nombre; });
   function libre(vid, e, s){
     return !reservas.some(function(r){ return r.vivienda_id === vid && !(s <= r.fecha_inicio || e >= r.fecha_fin); });
@@ -4468,12 +4462,12 @@ async function loadAlertas(){
 }
 
 /* ============ HUECOS LIBRES ============ */
-async function pintarHuecos(casas, alertas){
-  var sel = document.getElementById("h-casa"), elegida = sel.value;
-  sel.innerHTML = casas.filter(function(c){ return c.activo !== false; }).map(function(c){ return '<option value="'+c.id+'">'+escapeHTMLAdmin(c.nombre)+'</option>'; }).join("");
-  if(elegida) sel.value = elegida;
+async function pintarHuecos(){
+  var id = reservasViviendaId, casas = viviendas;
   var box = document.getElementById("huecosList");
-  var res = await sb.from("huecos_libres").select("*").order("fecha_inicio");
+  var res = await sb.from("huecos_libres").select("*").eq("vivienda_id", id).order("fecha_inicio");
+  var rAl = await sb.from("alertas_disponibilidad").select("*");
+  var alertas = rAl.data || [];
   if(res.error){ box.innerHTML = '<p class="slug-hint">Para publicar huecos, ejecuta antes huecos.sql en Supabase.</p>'; return; }
   function corta(d){ return d.split("-").reverse().join("/"); }
   box.innerHTML = (res.data || []).map(function(h){
@@ -4495,21 +4489,21 @@ async function pintarHuecos(casas, alertas){
     b.addEventListener("click", async function(){
       if(!confirm("¿Quitar este aviso de la web?")) return;
       await sb.from("huecos_libres").delete().eq("id", b.getAttribute("data-hueco-del"));
-      loadAlertas();
+      pintarHuecos();
     });
   });
 }
 document.getElementById("huecoForm").addEventListener("submit", async function(e){
   e.preventDefault();
   var msg = document.getElementById("h-msg");
-  var fila = { vivienda_id: document.getElementById("h-casa").value, fecha_inicio: document.getElementById("h-ini").value,
+  var fila = { vivienda_id: reservasViviendaId, fecha_inicio: document.getElementById("h-ini").value,
     fecha_fin: document.getElementById("h-fin").value, descuento: Number(document.getElementById("h-desc").value) || null };
   if(fila.fecha_fin <= fila.fecha_inicio){ msg.textContent = "La salida debe ser posterior a la entrada."; return; }
   var ocupadas = await sb.from("reservas").select("fecha_inicio,fecha_fin").eq("vivienda_id", fila.vivienda_id);
   if((ocupadas.data || []).some(function(r){ return fila.fecha_inicio < r.fecha_fin && fila.fecha_fin > r.fecha_inicio; })){ msg.textContent = "Esas fechas todavía están ocupadas."; return; }
   var res = await sb.from("huecos_libres").insert(fila);
   msg.textContent = res.error ? "Error al publicar: "+res.error.message : "Publicado en la web.";
-  if(!res.error){ e.target.reset(); loadAlertas(); }
+  if(!res.error){ e.target.reset(); pintarHuecos(); }
 });
 
 /* ============ ESTADÍSTICAS ============ */
