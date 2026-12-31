@@ -142,12 +142,30 @@ main.wrap{padding:40px 24px 90px;}
 .icon-picker button.is-active{background:var(--atlantic);border-color:var(--atlantic);color:#fff;}
 .icon-picker .icon{width:16px;height:16px;}
 
-.precios-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:18px 0;}
-.precio-row{display:flex;align-items:center;gap:8px;}
-.precio-row label{width:86px;font-size:13px;color:var(--ink-soft);flex-shrink:0;}
-.precio-row input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--cal);}
+#preciosModalBackdrop .modal-panel{max-width:720px;}
+.pr-tabs{display:flex;gap:4px;background:var(--cal);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px;}
+.pr-tabs button{flex:1;border:0;background:none;border-radius:9px;padding:9px 6px;font-weight:600;font-size:13px;color:var(--ink-soft);}
+.pr-tabs button[aria-selected="true"]{background:var(--atlantic);color:#fff;}
+.precios-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:16px 0;}
+.precio-row{display:flex;align-items:center;gap:8px;min-width:0;}
+.precio-row label{width:92px;font-size:13px;color:var(--ink-soft);flex-shrink:0;}
+.precio-row input{flex:1;width:100%;min-width:0;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--cal);}
 .precio-row span{font-size:11.5px;color:var(--ink-faint);white-space:nowrap;}
-@media (max-width:560px){.precios-grid{grid-template-columns:1fr;}}
+#semanasGrid{grid-template-columns:minmax(0,1fr);}
+#semanasGrid label{width:150px;}
+.pr-nav{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;font-weight:700;color:var(--atlantic);}
+.pr-nav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;font-size:18px;color:var(--atlantic);}
+.pr-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;}
+.pr-cal .pr-dow{font-size:11px;color:var(--ink-faint);padding:4px 0;}
+.pr-cal button{min-height:48px;border:1.5px solid var(--line);border-radius:8px;background:var(--cal);color:var(--ink);padding:3px 0;font-size:13px;}
+.pr-cal button small{display:block;font-size:11px;font-weight:700;color:var(--bougain);min-height:15px;}
+.pr-cal button.is-sel{border-color:var(--atlantic);background:var(--atlantic);color:#fff;}
+.pr-cal button.is-sel small{color:#fff;}
+.pr-cal button:disabled{opacity:.35;}
+.pr-edit{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;}
+.pr-edit input[type=number]{width:120px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;}
+.pr-edit label{font-size:13px;color:var(--ink-soft);width:100%;}
+@media (max-width:560px){.precios-grid{grid-template-columns:minmax(0,1fr);}#semanasGrid label{width:112px;}}
 .photos-box{margin-top:6px;}
 .photo-thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;}
 .photo-thumb{position:relative;width:90px;height:68px;border-radius:8px;overflow:hidden;background:var(--cal-2);}
@@ -615,6 +633,17 @@ main.wrap{padding:30px 24px 100px;}
       </div>
       <div class="drawer-body-wrap"><div class="drawer-body"><div class="drawer-body-inner">
       <p class="slug-hint" style="margin:0 0 12px">Visitantes que han pedido que les avises si se liberan unas fechas. Las que ya están libres aparecen marcadas: pulsa para avisarles y márcalos como «Avisado».</p>
+      <form id="huecoForm" style="margin-bottom:18px">
+        <h3 style="margin-bottom:8px">Publicar hueco libre</h3>
+        <div class="field"><label for="h-casa">Vivienda</label><select id="h-casa" required></select></div>
+        <div class="field"><label for="h-ini">Entrada</label><input type="date" id="h-ini" required></div>
+        <div class="field"><label for="h-fin">Salida</label><input type="date" id="h-fin" required></div>
+        <div class="field"><label for="h-desc">Oferta % (vacío = sin oferta)</label><input type="number" id="h-desc" min="1" max="90"></div>
+        <button type="submit" class="btn btn-primary">Publicar</button>
+        <p class="slug-hint" id="h-msg" role="status"></p>
+      </form>
+      <div id="huecosList"></div>
+      <h3 style="margin:18px 0 8px">Personas que pidieron aviso</h3>
       <div id="alertasList"><p class="empty-note">Cargando…</p></div>
       </div></div></div>
     </div>
@@ -876,8 +905,28 @@ main.wrap{padding:30px 24px 100px;}
   <div class="modal-panel">
     <button class="modal-close" id="preciosModalClose">×</button>
     <h2 id="preciosTitle">Precios por temporada</h2>
-    <p class="slug-hint">Precio semanal para cada mes. Deja un mes vacío para que use el precio base de la vivienda ese mes.</p>
-    <div class="precios-grid" id="preciosGrid"></div>
+    <div class="pr-tabs" role="tablist">
+      <button type="button" role="tab" data-pr="meses">Por meses</button>
+      <button type="button" role="tab" data-pr="semanas">Por semanas</button>
+      <button type="button" role="tab" data-pr="noches">Por noches</button>
+    </div>
+    <p class="slug-hint">Si una fecha tiene varios precios, manda el de la noche, luego el de la semana y por último el del mes. Lo que dejes vacío usa el siguiente.</p>
+    <div id="pr-meses"><div class="precios-grid" id="preciosGrid"></div></div>
+    <div id="pr-semanas" hidden>
+      <div class="pr-nav"><button type="button" data-mov="-1" aria-label="Mes anterior">‹</button><span class="pr-mes"></span><button type="button" data-mov="1" aria-label="Mes siguiente">›</button></div>
+      <div class="precios-grid" id="semanasGrid"></div>
+    </div>
+    <div id="pr-noches" hidden>
+      <div class="pr-nav"><button type="button" data-mov="-1" aria-label="Mes anterior">‹</button><span class="pr-mes"></span><button type="button" data-mov="1" aria-label="Mes siguiente">›</button></div>
+      <div class="pr-cal" id="nochesCal"></div>
+      <div class="pr-edit">
+        <label><input type="checkbox" id="nocheVarias"> Marcar varias noches a la vez</label>
+        <span id="nocheSel" class="slug-hint">Toca un día del calendario</span>
+        <input type="number" min="0" step="0.01" id="nochePrecio" placeholder="€ / noche" aria-label="Precio por noche">
+        <button type="button" class="btn btn-dark btn-sm" id="nocheAplicar">Poner precio</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="nocheQuitar">Quitar precio</button>
+      </div>
+    </div>
     <p class="form-error" id="preciosError"></p>
     <div class="form-actions">
       <button type="button" class="btn btn-ghost" id="btnCancelPrecios">Cancelar</button>
@@ -2298,8 +2347,20 @@ async function loadReservasList(){
   box.querySelectorAll("[data-del-reserva]").forEach(function(b){
     b.addEventListener("click", async function(){
       if(!confirm("¿Eliminar estas fechas ocupadas?")) return;
-      await sb.from("reservas").delete().eq("id", b.getAttribute("data-del-reserva"));
+      var libre = reservasActuales.find(function(r){ return String(r.id) === b.getAttribute("data-del-reserva"); });
+      var borrado = await sb.from("reservas").delete().eq("id", b.getAttribute("data-del-reserva"));
       loadReservasList();
+      if(!borrado.error && libre && confirm("¿Quieres publicar este hueco libre en la web?")){
+        await loadAlertas();
+        document.getElementById("h-casa").value = reservasViviendaId;
+        document.getElementById("h-ini").value = libre.fecha_inicio;
+        document.getElementById("h-fin").value = libre.fecha_fin;
+        reservasBackdrop.classList.remove("open");
+        document.body.style.overflow = "";
+        var cajon = document.getElementById("huecoForm").closest("[data-drawer]");
+        cajon.classList.add("is-open");
+        cajon.scrollIntoView();
+      }
     });
   });
 }
@@ -2837,12 +2898,118 @@ function closePrecios(){
   document.body.style.overflow = "";
 }
 
+/* "orig" es lo guardado en la base de datos; "val" lo que se está editando */
+var prSemanas = {orig:{}, val:{}}, prNoches = {orig:{}, val:{}};
+var prVista = new Date(), prSel = [], prExtraOk = true;
+
+function prISO(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function prFecha(iso){ var p = iso.split("-"); return new Date(+p[0], p[1]-1, +p[2]); }
+function prCorta(d){ return d.getDate()+" "+MESES[d.getMonth()].slice(0,3).toLowerCase(); }
+
+function prTab(nombre){
+  ["meses","semanas","noches"].forEach(function(n){
+    document.getElementById("pr-"+n).hidden = n !== nombre;
+    document.querySelector('[data-pr="'+n+'"]').setAttribute("aria-selected", n === nombre);
+  });
+  var err = document.getElementById("preciosError");
+  err.textContent = "Para guardar por semanas o por noches, ejecuta antes precios.sql en Supabase.";
+  err.style.display = (!prExtraOk && nombre !== "meses") ? "block" : "none";
+}
+
+/* Semanas de sábado a sábado cuyo sábado cae en el mes visible */
+function prPintaSemanas(){
+  var y = prVista.getFullYear(), m = prVista.getMonth(), html = "";
+  var d = new Date(y, m, 1);
+  d.setDate(1 + (6 - d.getDay() + 7) % 7);
+  for(; d.getMonth() === m; d.setDate(d.getDate()+7)){
+    var iso = prISO(d), fin = new Date(d); fin.setDate(fin.getDate()+7);
+    if(prISO(fin) <= prISO(new Date())) continue; // semanas ya pasadas
+    var v = prSemanas.val[iso] != null ? prSemanas.val[iso] : "";
+    html += '<div class="precio-row"><label for="sem-'+iso+'">'+prCorta(d)+' – '+prCorta(fin)+'</label><input type="number" min="0" step="0.01" id="sem-'+iso+'" data-sem="'+iso+'" value="'+v+'"><span>€ / semana</span></div>';
+  }
+  document.getElementById("semanasGrid").innerHTML = html;
+}
+
+function prPintaNoches(){
+  var y = prVista.getFullYear(), m = prVista.getMonth(), hoy = prISO(new Date());
+  var html = ["L","M","X","J","V","S","D"].map(function(x){ return '<span class="pr-dow">'+x+'</span>'; }).join("");
+  var huecos = (new Date(y, m, 1).getDay() + 6) % 7, dias = new Date(y, m+1, 0).getDate();
+  for(var i=0;i<huecos;i++) html += "<span></span>";
+  for(var n=1;n<=dias;n++){
+    var iso = prISO(new Date(y, m, n)), v = prNoches.val[iso];
+    html += '<button type="button" data-dia="'+iso+'" class="'+(prSel.indexOf(iso)>-1?"is-sel":"")+'"'+(iso<hoy?" disabled":"")+'>'+n+'<small>'+(v!=null?v+"€":"")+'</small></button>';
+  }
+  document.getElementById("nochesCal").innerHTML = html;
+  document.getElementById("nocheSel").textContent = !prSel.length ? "Toca un día del calendario"
+    : prSel.length === 1 ? "Noche del "+prCorta(prFecha(prSel[0])) : prSel.length+" noches marcadas";
+}
+
+function prPinta(){
+  document.querySelectorAll(".pr-mes").forEach(function(el){ el.textContent = MESES[prVista.getMonth()]+" "+prVista.getFullYear(); });
+  prPintaSemanas();
+  prPintaNoches();
+}
+
+document.querySelectorAll("[data-pr]").forEach(function(b){ b.addEventListener("click", function(){ prTab(b.getAttribute("data-pr")); }); });
+document.querySelectorAll("#preciosModalBackdrop [data-mov]").forEach(function(b){
+  b.addEventListener("click", function(){
+    prVista = new Date(prVista.getFullYear(), prVista.getMonth() + Number(b.getAttribute("data-mov")), 1);
+    prSel = [];
+    prPinta();
+  });
+});
+document.getElementById("semanasGrid").addEventListener("input", function(e){
+  var iso = e.target.getAttribute("data-sem");
+  if(e.target.value === "") delete prSemanas.val[iso]; else prSemanas.val[iso] = Number(e.target.value);
+});
+document.getElementById("nochesCal").addEventListener("click", function(e){
+  var b = e.target.closest("[data-dia]");
+  if(!b) return;
+  var iso = b.getAttribute("data-dia"), input = document.getElementById("nochePrecio");
+  if(document.getElementById("nocheVarias").checked){
+    var i = prSel.indexOf(iso);
+    if(i > -1) prSel.splice(i,1); else prSel.push(iso);
+  } else {
+    prSel = [iso];
+    input.value = prNoches.val[iso] != null ? prNoches.val[iso] : "";
+  }
+  prPintaNoches();
+  if(!document.getElementById("nocheVarias").checked){ input.focus(); input.select(); }
+});
+
+function prPonerNoche(){
+  var input = document.getElementById("nochePrecio"), num = Number(input.value);
+  if(!prSel.length || input.value === "" || num < 0) return;
+  prSel.forEach(function(iso){ prNoches.val[iso] = num; });
+  var siguiente = null;
+  if(prSel.length === 1 && !document.getElementById("nocheVarias").checked){
+    var d = prFecha(prSel[0]); d.setDate(d.getDate()+1);
+    if(d.getMonth() === prVista.getMonth()) siguiente = prISO(d);
+  }
+  prSel = siguiente ? [siguiente] : [];
+  if(siguiente && prNoches.val[siguiente] != null) input.value = prNoches.val[siguiente];
+  prPintaNoches();
+  if(siguiente){ input.focus(); input.select(); }
+}
+document.getElementById("nocheAplicar").addEventListener("click", prPonerNoche);
+document.getElementById("nochePrecio").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); prPonerNoche(); } });
+document.getElementById("nocheQuitar").addEventListener("click", function(){
+  prSel.forEach(function(iso){ delete prNoches.val[iso]; });
+  prSel = [];
+  document.getElementById("nochePrecio").value = "";
+  prPintaNoches();
+});
+
 async function openPrecios(viviendaId){
   preciosViviendaId = viviendaId;
   var v = viviendas.find(function(x){ return x.id === viviendaId; });
   document.getElementById("preciosTitle").textContent = "Precios por temporada · " + (v ? v.nombre : "");
-  document.getElementById("preciosError").style.display = "none";
   for(var m=1; m<=12; m++){ document.getElementById("precio-mes-"+m).value = ""; }
+  prSemanas = {orig:{}, val:{}}; prNoches = {orig:{}, val:{}};
+  prSel = []; prExtraOk = true;
+  prVista = new Date(); prVista.setDate(1);
+  document.getElementById("nochePrecio").value = "";
+  document.getElementById("nocheVarias").checked = false;
 
   var res = await sb.from("precios_mensuales").select("*").eq("vivienda_id", viviendaId);
   if(!res.error){
@@ -2851,9 +3018,32 @@ async function openPrecios(viviendaId){
       if(el) el.value = row.precio_semana;
     });
   }
+  var hoy = prISO(new Date(Date.now() - 7*86400000));
+  var rs = await sb.from("precios_semanas").select("*").eq("vivienda_id", viviendaId).gte("fecha_inicio", hoy);
+  var rn = await sb.from("precios_noches").select("*").eq("vivienda_id", viviendaId).gte("fecha", hoy);
+  prExtraOk = !rs.error && !rn.error;
+  (rs.data || []).forEach(function(r){ prSemanas.orig[r.fecha_inicio] = prSemanas.val[r.fecha_inicio] = Number(r.precio_semana); });
+  (rn.data || []).forEach(function(r){ prNoches.orig[r.fecha] = prNoches.val[r.fecha] = Number(r.precio); });
 
+  prPinta();
+  prTab("meses");
   preciosBackdrop.classList.add("open");
   document.body.style.overflow = "hidden";
+}
+
+/* Guarda solo lo que ha cambiado */
+async function prGuardar(tabla, colFecha, colPrecio, datos){
+  var nuevos = Object.keys(datos.val).filter(function(k){ return datos.val[k] >= 0 && datos.val[k] !== datos.orig[k]; })
+    .map(function(k){ var f = {vivienda_id: preciosViviendaId}; f[colFecha] = k; f[colPrecio] = datos.val[k]; return f; });
+  var borrar = Object.keys(datos.orig).filter(function(k){ return datos.val[k] == null; });
+  if(nuevos.length){
+    var up = await sb.from(tabla).upsert(nuevos, { onConflict: "vivienda_id,"+colFecha });
+    if(up.error) throw up.error;
+  }
+  if(borrar.length){
+    var del = await sb.from(tabla).delete().eq("vivienda_id", preciosViviendaId).in(colFecha, borrar);
+    if(del.error) throw del.error;
+  }
 }
 
 document.getElementById("btnSavePrecios").addEventListener("click", async function(){
@@ -2872,6 +3062,12 @@ document.getElementById("btnSavePrecios").addEventListener("click", async functi
         var upRes = await sb.from("precios_mensuales").upsert({ vivienda_id: preciosViviendaId, mes: m, precio_semana: num }, { onConflict: "vivienda_id,mes" });
         if(upRes.error) throw upRes.error;
       }
+    }
+    if(prExtraOk){
+      await prGuardar("precios_semanas", "fecha_inicio", "precio_semana", prSemanas);
+      await prGuardar("precios_noches", "fecha", "precio", prNoches);
+    } else if(Object.keys(prSemanas.val).length || Object.keys(prNoches.val).length){
+      throw new Error("faltan las tablas nuevas: ejecuta precios.sql en Supabase.");
     }
     closePrecios();
   }catch(err){
@@ -4225,6 +4421,7 @@ async function loadAlertas(){
   var r2 = await sb.from("reservas").select("vivienda_id,fecha_inicio,fecha_fin");
   var r3 = await sb.from("viviendas").select("id,nombre,activo");
   var reservas = r2.data || [], casas = r3.data || [];
+  pintarHuecos(casas, r1.data || []);
   var nombreDe = {}; casas.forEach(function(c){ nombreDe[c.id] = c.nombre; });
   function libre(vid, e, s){
     return !reservas.some(function(r){ return r.vivienda_id === vid && !(s <= r.fecha_inicio || e >= r.fecha_fin); });
@@ -4269,6 +4466,51 @@ async function loadAlertas(){
     });
   });
 }
+
+/* ============ HUECOS LIBRES ============ */
+async function pintarHuecos(casas, alertas){
+  var sel = document.getElementById("h-casa"), elegida = sel.value;
+  sel.innerHTML = casas.filter(function(c){ return c.activo !== false; }).map(function(c){ return '<option value="'+c.id+'">'+escapeHTMLAdmin(c.nombre)+'</option>'; }).join("");
+  if(elegida) sel.value = elegida;
+  var box = document.getElementById("huecosList");
+  var res = await sb.from("huecos_libres").select("*").order("fecha_inicio");
+  if(res.error){ box.innerHTML = '<p class="slug-hint">Para publicar huecos, ejecuta antes huecos.sql en Supabase.</p>'; return; }
+  function corta(d){ return d.split("-").reverse().join("/"); }
+  box.innerHTML = (res.data || []).map(function(h){
+    var casa = casas.find(function(c){ return c.id === h.vivienda_id; });
+    var nombre = casa ? casa.nombre : h.vivienda_id;
+    var avisar = alertas.filter(function(a){
+      return a.estado !== "Cerrado" && (!a.vivienda_id || a.vivienda_id === h.vivienda_id) && a.fecha_entrada < h.fecha_fin && a.fecha_salida > h.fecha_inicio;
+    }).map(function(a){
+      var msg = "Hola "+a.nombre+", soy de Conil Vacaciones. Ha quedado libre "+nombre+" del "+corta(h.fecha_inicio)+" al "+corta(h.fecha_fin)+(h.descuento ? " con un "+h.descuento+" % de descuento" : "")+". Si te interesa, dínoslo.";
+      var href;
+      if(/@/.test(a.contacto)) href = "mailto:"+a.contacto+"?subject="+encodeURIComponent("Ha quedado libre en Conil")+"&body="+encodeURIComponent(msg);
+      else { var tel = a.contacto.replace(/\D/g,"").replace(/^00/,""); href = "https://wa.me/"+(tel.length === 9 ? "34" : "")+tel+"?text="+encodeURIComponent(msg); }
+      return '<a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="'+escapeHTMLAdmin(href)+'">Avisar a '+escapeHTMLAdmin(a.nombre)+'</a>';
+    }).join(" ");
+    return '<div class="v-row"><div class="v-info"><b>'+escapeHTMLAdmin(nombre)+'</b><span>'+corta(h.fecha_inicio)+' → '+corta(h.fecha_fin)+(h.descuento ? ' · −'+h.descuento+' %' : '')+'</span></div>'+
+      '<div class="v-actions">'+avisar+' <button type="button" class="btn btn-ghost btn-sm" data-hueco-del="'+h.id+'">Quitar</button></div></div>';
+  }).join("");
+  box.querySelectorAll("[data-hueco-del]").forEach(function(b){
+    b.addEventListener("click", async function(){
+      if(!confirm("¿Quitar este aviso de la web?")) return;
+      await sb.from("huecos_libres").delete().eq("id", b.getAttribute("data-hueco-del"));
+      loadAlertas();
+    });
+  });
+}
+document.getElementById("huecoForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var msg = document.getElementById("h-msg");
+  var fila = { vivienda_id: document.getElementById("h-casa").value, fecha_inicio: document.getElementById("h-ini").value,
+    fecha_fin: document.getElementById("h-fin").value, descuento: Number(document.getElementById("h-desc").value) || null };
+  if(fila.fecha_fin <= fila.fecha_inicio){ msg.textContent = "La salida debe ser posterior a la entrada."; return; }
+  var ocupadas = await sb.from("reservas").select("fecha_inicio,fecha_fin").eq("vivienda_id", fila.vivienda_id);
+  if((ocupadas.data || []).some(function(r){ return fila.fecha_inicio < r.fecha_fin && fila.fecha_fin > r.fecha_inicio; })){ msg.textContent = "Esas fechas todavía están ocupadas."; return; }
+  var res = await sb.from("huecos_libres").insert(fila);
+  msg.textContent = res.error ? "Error al publicar: "+res.error.message : "Publicado en la web.";
+  if(!res.error){ e.target.reset(); loadAlertas(); }
+});
 
 /* ============ ESTADÍSTICAS ============ */
 var statsLoaded = false, statsDays = 30;
