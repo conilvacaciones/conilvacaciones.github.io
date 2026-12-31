@@ -1480,11 +1480,27 @@ async function initHouses(){
     if(preciosRes.error) throw preciosRes.error;
     var temporadasRes = await sb.from("temporadas_especiales").select("*");
     if(temporadasRes.error) throw temporadasRes.error;
+    var semanasRes = await sb.from("precios_semanas").select("*");
+    var nochesRes = await sb.from("precios_noches").select("*");
+    var semanasByVivienda = {}, nochesByVivienda = {};
+    (semanasRes.data || []).forEach(function(r){
+      (semanasByVivienda[r.vivienda_id] = semanasByVivienda[r.vivienda_id] || {})[r.fecha_inicio] = Number(r.precio_semana);
+    });
+    (nochesRes.data || []).forEach(function(r){
+      (nochesByVivienda[r.vivienda_id] = nochesByVivienda[r.vivienda_id] || {})[r.fecha] = Number(r.precio);
+    });
     var ofertasFechasRes = await sb.from("ofertas_fechas").select("*");
     var ofertasFechasByVivienda = {};
     (ofertasFechasRes.data || []).forEach(function(r){
       if(!ofertasFechasByVivienda[r.vivienda_id]) ofertasFechasByVivienda[r.vivienda_id] = [];
       ofertasFechasByVivienda[r.vivienda_id].push({ inicio: r.fecha_inicio, fin: r.fecha_fin, descuento: r.descuento });
+    });
+
+    var huecosRes = await sb.from("huecos_libres").select("*").order("fecha_inicio");
+    window.cvHuecosDatos = huecosRes.data || [];
+    window.cvHuecosDatos.forEach(function(h){
+      // la oferta del hueco se aplica también al calcular la reserva
+      if(h.descuento) (ofertasFechasByVivienda[h.vivienda_id] = ofertasFechasByVivienda[h.vivienda_id] || []).push({ inicio: h.fecha_inicio, fin: h.fecha_fin, descuento: h.descuento });
     });
 
     var reservasByVivienda = {};
@@ -1549,6 +1565,8 @@ async function initHouses(){
         priceUnit: row.unidad_precio || "noche",
         preciosMensuales: preciosByVivienda[row.id] || {},
         temporadas: temporadasByVivienda[row.id] || [],
+        preciosSemanas: semanasByVivienda[row.id] || {},
+        preciosNoches: nochesByVivienda[row.id] || {},
         ofertasFechas: ofertasFechasByVivienda[row.id] || [],
         ratingInfo: ratingInfo,
         realRatingInfo: realRatingInfo,
@@ -2254,7 +2272,14 @@ function dateOfferPctForNight(house, date){
   return best;
 }
 
+function isoLocal(d){
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
 function getWeeklyRateForDate(house, date){
+  // precio de una semana concreta (empieza en sábado)
+  var sabado = new Date(date.getFullYear(), date.getMonth(), date.getDate() - (date.getDay() + 1) % 7);
+  var deSemana = (house.preciosSemanas || {})[isoLocal(sabado)];
+  if(deSemana != null) return deSemana;
   if(house.temporadas){
     for(var i=0;i<house.temporadas.length;i++){
       var t = house.temporadas[i];
@@ -2269,6 +2294,8 @@ function getWeeklyRateForDate(house, date){
   return null;
 }
 function getNightlyRateForDate(house, date){
+  var deNoche = (house.preciosNoches || {})[isoLocal(date)];
+  if(deNoche != null) return deNoche;
   var weekly = getWeeklyRateForDate(house, date);
   return weekly == null ? null : weekly / 7;
 }
@@ -2679,6 +2706,7 @@ if("serviceWorker" in navigator){
 <script src="/img-loading.js" defer></script>
 <script src="/fechas-picker.js?v=1" defer></script>
 <script src="/alerta-disponibilidad.js?v=2" defer></script>
+<script src="/huecos.js" defer></script>
 <script src="/ficha-escritorio.js" defer></script>
 </body>
 </html>
