@@ -165,6 +165,7 @@ main.wrap{padding:40px 24px 90px;}
 .pr-edit{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;}
 .pr-edit input[type=number]{width:120px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;}
 .pr-edit label{font-size:13px;color:var(--ink-soft);width:100%;}
+#preciosModalBackdrop #preciosGrid{grid-template-columns:minmax(0,1fr);}#preciosGrid .precio-row{flex-wrap:wrap;}
 @media (max-width:560px){.precios-grid{grid-template-columns:minmax(0,1fr);}#semanasGrid label{width:112px;}}
 .photos-box{margin-top:6px;}
 .photo-thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;}
@@ -2880,7 +2881,8 @@ var preciosViviendaId = null;
   var grid = document.getElementById("preciosGrid");
   grid.innerHTML = MESES.map(function(nombre, i){
     var mes = i + 1;
-    return '<div class="precio-row"><label for="precio-mes-'+mes+'">'+nombre+'</label><input type="number" min="0" step="0.01" id="precio-mes-'+mes+'"><span>€ / semana</span></div>';
+    return '<div class="precio-row"><label for="precio-mes-'+mes+'">'+nombre+'</label><input type="number" min="0" step="0.01" id="precio-mes-'+mes+'"><span>€ / semana</span>'+
+      '<input type="number" min="1" step="1" id="min-mes-'+mes+'" placeholder="Mín." aria-label="Mínimo de noches en '+nombre+'" style="width:74px"><span>noches mín.</span></div>';
   }).join("");
 })();
 
@@ -2999,7 +3001,10 @@ async function openPrecios(viviendaId){
   preciosViviendaId = viviendaId;
   var v = viviendas.find(function(x){ return x.id === viviendaId; });
   document.getElementById("preciosTitle").textContent = "Precios por temporada · " + (v ? v.nombre : "");
-  for(var m=1; m<=12; m++){ document.getElementById("precio-mes-"+m).value = ""; }
+  for(var m=1; m<=12; m++){
+    document.getElementById("precio-mes-"+m).value = "";
+    document.getElementById("min-mes-"+m).value = (v && v.minimos_mes && v.minimos_mes[m]) || "";
+  }
   prSemanas = {orig:{}, val:{}}; prNoches = {orig:{}, val:{}};
   prSel = []; prExtraOk = true;
   prVista = new Date(); prVista.setDate(1);
@@ -3063,6 +3068,17 @@ document.getElementById("btnSavePrecios").addEventListener("click", async functi
       await prGuardar("precios_noches", "fecha", "precio", prNoches);
     } else if(Object.keys(prSemanas.val).length || Object.keys(prNoches.val).length){
       throw new Error("faltan las tablas nuevas: ejecuta precios.sql en Supabase.");
+    }
+    var minimos = {};
+    for(var k=1; k<=12; k++){
+      var n = parseInt(document.getElementById("min-mes-"+k).value, 10);
+      if(n >= 1) minimos[k] = n;
+    }
+    var viv = viviendas.find(function(x){ return x.id === preciosViviendaId; });
+    if(Object.keys(minimos).length || (viv && viv.minimos_mes && Object.keys(viv.minimos_mes).length)){
+      var upMin = await sb.from("viviendas").update({ minimos_mes: minimos }).eq("id", preciosViviendaId);
+      if(upMin.error) throw upMin.error;
+      if(viv) viv.minimos_mes = minimos;
     }
     closePrecios();
   }catch(err){

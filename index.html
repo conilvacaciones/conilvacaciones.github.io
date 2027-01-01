@@ -1990,6 +1990,7 @@ async function initHouses(){
         numeroRegistro: row.numero_registro || null,
         area: row.area,
         minNights: row.noches_minimas || 1,
+        minMes: row.minimos_mes || {},
         ofertaDescuento: row.oferta_descuento || null,
         ofertaInicio: row.oferta_inicio || null,
         ofertaFin: row.oferta_fin || null,
@@ -2281,6 +2282,12 @@ function openModal(id){
   document.getElementById("bookingSub").textContent = currentHouse.minNights > 1
     ? "Marca la fecha de entrada y de salida. Los días en rosa rayado ya están ocupados. Estancia mínima: " + currentHouse.minNights + " noches."
     : "Marca la fecha de entrada y de salida. Los días en rosa rayado ya están ocupados.";
+  var porMes = Object.keys(currentHouse.minMes || {}).map(function(m){
+    return new Date(2027, m-1, 1).toLocaleDateString("es-ES",{month:"long"}) + " " + currentHouse.minMes[m];
+  });
+  if(porMes.length){
+    document.getElementById("bookingSub").textContent = "Marca la fecha de entrada y de salida. Los días en rosa rayado ya están ocupados. Mínimo de noches según el mes de entrada: " + porMes.join(", ") + "; resto del año " + (currentHouse.minNights || 1) + ".";
+  }
   document.getElementById("modalRating").innerHTML = ratingBadgeHTML(currentHouse.ratingInfo);
   document.getElementById("modalBadges").innerHTML = currentHouse.badges.map(function(b){ return '<span class="badge-pill">'+b+'</span>'; }).join("");
   var regEl = document.getElementById("modalRegistro");
@@ -2679,13 +2686,14 @@ function updateSummary(){
 
   if(selStart && selEnd){
     var nights = Math.round((selEnd - selStart) / 86400000);
-    var minNights = currentHouse.minNights || 1;
+    // Manda el mes de entrada; si no tiene mínimo propio, el general de la vivienda.
+    var minNights = (currentHouse.minMes || {})[selStart.getMonth()+1] || currentHouse.minNights || 1;
 
     if(nights < minNights){
       wrap.innerHTML =
         '<div class="summary-row"><span>Entrada</span><b>'+formatShort(selStart)+'</b></div>'+
         '<div class="summary-row" style="border-bottom:none"><span>Salida</span><b>'+formatShort(selEnd)+'</b></div>'+
-        '<p class="summary-warning">La estancia mínima para esta vivienda es de '+minNights+' noches. Por favor, selecciona una fecha de entrada y salida con una duración mayor.</p>';
+        '<p class="summary-warning">La estancia mínima para entrar en '+selStart.toLocaleDateString("es-ES",{month:"long"})+' es de '+minNights+' noches. Por favor, selecciona una fecha de entrada y salida con una duración mayor.</p>';
       waBtn.setAttribute("disabled","");
       mailBtn.setAttribute("disabled","");
       return;
