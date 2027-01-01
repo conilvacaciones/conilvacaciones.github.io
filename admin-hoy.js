@@ -50,7 +50,7 @@
     });
     var huespedes = res.filter(function(r){ return r.d.tipo !== "bloqueo"; });
 
-    var html = "<h2>Hoy, "+dia(hoy)+"</h2>";
+    var html = '<h2 class="cv-t">Tu día <em>hoy</em></h2><p>'+dia(hoy)+'</p><div class="cv-mint"><button type="button" data-rapido="reserva">Apuntar reserva</button><button type="button" data-rapido="reserva">Bloquear fechas</button><button type="button" data-rapido="hueco">Publicar hueco</button></div><div id="cvElegir"></div><div id="cvStats"></div><h3>Entradas y salidas</h3>';
     var deHoy = huespedes.filter(function(r){ return r.fin === hoy; }).map(function(r){ return fila("out",r); })
       .concat(huespedes.filter(function(r){ return r.ini === hoy; }).map(function(r){ return fila("in",r); }));
     html += deHoy.join("") || '<div class="hoy-row">Hoy no hay entradas ni salidas.</div>';
@@ -78,8 +78,118 @@
       }).join("")+"</table></div>";
     html += '<p style="margin:14px 0 0"><button type="button" class="btn btn-dark btn-sm" id="btnAvisos">Activar avisos en este móvil</button> <small id="avisosMsg"></small></p>';
     box.innerHTML = html;
+    casas = rv.data; resumen(casas);
     document.getElementById("btnAvisos").addEventListener("click", activar);
   }
+
+  var casas = [];
+  async function resumen(lista){
+    var d0 = new Date(); d0.setHours(0,0,0,0);
+    var r = await sb.rpc("estadisticas_resumen", { p_desde: d0.toISOString() });
+    var el = document.getElementById("cvStats");
+    if(r.error || !el) return;
+    var tot = {}, vistas = {}, fichas = 0, top = "", max = 0;
+    (r.data.totales||[]).forEach(function(t){ tot[t.tipo] = t.n; });
+    (r.data.viviendas||[]).forEach(function(x){
+      if(x.tipo !== "visita") return;
+      var c = lista.find(function(v){ return v.id === x.vivienda_id || v.slug === x.vivienda_id; });
+      fichas += x.n;
+      if(c){ vistas[c.nombre] = (vistas[c.nombre]||0) + x.n; if(vistas[c.nombre] > max){ max = vistas[c.nombre]; top = c.nombre; } }
+    });
+    el.innerHTML = '<h3>Tu web hoy <button type="button" data-ir="stats">Ver todo</button></h3><div class="cv-cifras">'+
+      [[tot.visita,"Visitas"],[tot.clic_whatsapp,"WhatsApp"],[fichas,"Fichas vistas"]].map(function(c){ return "<div><b>"+(c[0]||0)+"</b><small>"+c[1]+"</small></div>"; }).join("")+"</div>"+
+      (top ? "<p>La más vista: <b>"+esc(top)+"</b></p>" : "");
+  }
+
+  /* ---- Menú por apartados: solo recoloca lo que ya existe ---- */
+  var TABS = [["hoy","Hoy"],["viv","Viviendas","Tus <em>viviendas</em>"],["msg","Mensajes","Tus <em>mensajes</em>"],["web","Web","Tu <em>web</em>"],["stats","Estadísticas","Tus <em>estadísticas</em>"]];
+  var GRUPO = { viviendasList:"viv", alertasList:"msg", solicitudesList:"msg", reviewsAdminList:"msg", "ap-color1":"web", blogList:"web", faqAdminList:"web", "an-titulo":"web", statsBox:"stats" };
+  Object.keys(GRUPO).forEach(function(id){ var e = document.getElementById(id), d = e && e.closest("[data-drawer]"); if(d) d.dataset.cv = GRUPO[id]; });
+  var titulo = document.createElement("h2"); titulo.className = "cv-t"; main.insertBefore(titulo, main.firstChild);
+  var nav = document.createElement("nav"); nav.id = "cvNav";
+  nav.innerHTML = TABS.map(function(t){ return '<button type="button" data-ir="'+t[0]+'">'+t[1]+"</button>"; }).join("");
+  app.appendChild(nav);
+  function ir(k){
+    var t = TABS.find(function(x){ return x[0] === k; });
+    box.hidden = k !== "hoy"; titulo.hidden = k === "hoy"; titulo.innerHTML = t[2] || "";
+    main.querySelectorAll("[data-drawer]").forEach(function(d){
+      d.hidden = (d.dataset.cv || "web") !== k;
+      if(k === "viv" || k === "stats") d.classList.add("is-open");
+    });
+    if(k === "stats" && typeof loadStats === "function") loadStats();
+    nav.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.ir === k); });
+    window.scrollTo(0,0);
+  }
+  app.addEventListener("click", function(e){
+    var b = e.target.closest("[data-ir],[data-rapido],[data-casa]");
+    if(!b) return;
+    if(b.dataset.ir) return ir(b.dataset.ir);
+    var zona = document.getElementById("cvElegir");
+    if(b.dataset.rapido){
+      zona.innerHTML = "<p>¿En qué casa?</p>" + casas.map(function(v){ return '<button type="button" class="btn btn-ghost btn-sm" data-casa="'+esc(v.id)+'" data-para="'+b.dataset.rapido+'">'+esc(v.nombre)+"</button>"; }).join(" ");
+      return;
+    }
+    var f = document.querySelector('[data-fechas="'+b.dataset.casa+'"]');
+    if(!f) return;
+    zona.innerHTML = ""; f.click();
+    if(b.dataset.para === "hueco") document.getElementById("huecoBox").open = true;
+  });
+
+  /* ---- Viviendas: Fechas y Precios a la vista, el resto en ⋯ ---- */
+  var lista = document.getElementById("viviendasList");
+  function puntos(){
+    lista.querySelectorAll(".vcard").forEach(function(c){
+      if(c.querySelector(".cv-mas")) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "cv-mas"; b.textContent = "⋯"; b.setAttribute("aria-label","Más opciones");
+      b.onclick = function(){ c.classList.toggle("mas"); };
+      c.appendChild(b);
+    });
+  }
+  new MutationObserver(puntos).observe(lista, { childList:true }); puntos();
+
+  /* ---- Formulario de vivienda por pestañas ---- */
+  var form = document.getElementById("viviendaForm"), grid = form.querySelector(".form-grid");
+  var PEST = ["Básico","Descripción","Fotos y vídeos","Dormitorios y servicios","Precios"];
+  var REGLAS = [[1,"#f-descripcion,#f-tagline,#f-badges"],[2,"#f-fotos,#btnAddVideo"],[3,"#btnAddRoom,#btnAddServicio"],[4,"#f-precio,#f-unidad,#f-noches-min,#f-oferta-descuento,#f-oferta-inicio"]];
+  Array.prototype.forEach.call(grid.children, function(c){
+    var r = REGLAS.find(function(x){ return c.matches(x[1]) || c.querySelector(x[1]); });
+    c.dataset.p = r ? r[0] : 0;
+  });
+  var barra = document.createElement("div"); barra.className = "cv-pest";
+  barra.innerHTML = PEST.map(function(n,i){ return '<button type="button">'+n+"</button>"; }).join("");
+  form.insertBefore(barra, grid);
+  function pest(i){
+    Array.prototype.forEach.call(grid.children, function(c){ c.classList.toggle("cv-no", +c.dataset.p !== i); });
+    Array.prototype.forEach.call(barra.children, function(b,j){ b.classList.toggle("on", i === j); });
+  }
+  Array.prototype.forEach.call(barra.children, function(b,i){ b.onclick = function(){ pest(i); }; });
+  form.addEventListener("invalid", function(e){ var c = e.target.closest("[data-p]"); if(c) pest(+c.dataset.p); }, true);
+  new MutationObserver(function(){ pest(0); }).observe(document.getElementById("viviendaFormTitle"), { childList:true });
+  pest(0);
+
+  var estilo = document.createElement("style");
+  estilo.textContent = `
+  body{background:#FAFAF7;font-family:Archivo,sans-serif}
+  #appView .topbar{background:#fff;border-bottom:1px solid #DEDFD2;padding:10px 0}#appView #btnLogout{color:#0B3D5C!important;border-color:#DEDFD2!important}
+  #appView main{padding-bottom:110px}#appView [hidden]{display:none!important}
+  #appView .cv-t{font:800 34px/1.05 Archivo,sans-serif;letter-spacing:-.04em;color:#122130;margin:0 0 14px}.cv-t em,#viviendaModalBackdrop h2 em{font-family:Fraunces,serif;font-style:italic;font-weight:600;color:#177268}
+  #hoyPanel#hoyPanel{background:none;border:0;padding:0}
+  .cv-mint{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-radius:20px;background:linear-gradient(120deg,#c4f3e1,#8fe2c4);margin:12px 0}
+  .cv-mint button{background:#fff;border:0;border-radius:14px;padding:12px 4px;font-weight:700;color:#0B3D5C;cursor:pointer}
+  #cvElegir button{margin:0 0 6px}
+  #cvStats h3 button{float:right;background:none;border:0;color:#177268;font-weight:700;cursor:pointer}
+  .cv-cifras{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:#fff;border:1px solid #DEDFD2;border-radius:18px;padding:12px 0}.cv-cifras b{display:block;font-size:26px}
+  #cvNav{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;justify-content:center;background:#fff;border-top:1px solid #DEDFD2;padding:6px 4px calc(10px + env(safe-area-inset-bottom))}
+  #cvNav button{flex:1;max-width:150px;background:none;border:0;border-top:3px solid transparent;padding:10px 0;font:700 11.5px Archivo,sans-serif;color:#8B9AA3;cursor:pointer}#cvNav button.on{color:#177268;border-top-color:#177268}
+  #appView .drawer{border-color:#DEDFD2;border-radius:18px}#appView .drawer[data-cv=viv] .drawer-toggle-btn,#appView .drawer[data-cv=stats] .drawer-header{display:none}
+  #viviendasList .vcard{position:relative}#viviendasList .cv-mas{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:#E4F1EE;color:#177268;font-size:20px;cursor:pointer}
+  #viviendasList .vcard:not(.mas) :is(.v-order,.v-actions-label,.v-actions>button:not([data-fechas]):not([data-precios])){display:none}
+  .cv-pest{display:flex;flex-wrap:wrap;gap:4px 18px;border-bottom:1px solid #DEDFD2;margin:10px 0 16px}.cv-pest button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 0;white-space:nowrap;font-weight:700;color:#51606B;cursor:pointer}.cv-pest .on{color:#177268;border-bottom-color:#177268}
+  #viviendaForm .cv-no{display:none!important}
+  #viviendasList .v-stats{flex-wrap:wrap;gap:8px}#btnNewVivienda{background:#0B3D5C!important}
+  `;
+  document.head.appendChild(estilo);
+  ir("hoy");
 
   async function activar(){
     var msg = document.getElementById("avisosMsg");
