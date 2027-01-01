@@ -173,6 +173,34 @@
   new MutationObserver(function(){ pest(0); }).observe(document.getElementById("viviendaFormTitle"), { childList:true });
   pest(0);
 
+  /* ---- Subir vídeos desde la galería ---- */
+  var caja = document.getElementById("videoInput").parentNode;
+  var zonaV = document.createElement("div");
+  zonaV.innerHTML = '<button type="button" class="btn btn-primary btn-sm">Subir vídeo desde la galería</button><input type="file" accept="video/*" hidden><p class="slug-hint" role="status">Máximo 50 MB. Al terminar, pulsa «Guardar vivienda».</p>';
+  caja.parentNode.insertBefore(zonaV, caja);
+  var elegir = zonaV.querySelector("input"), boton = zonaV.querySelector("button"), msgV = zonaV.querySelector("p");
+  boton.onclick = function(){ elegir.click(); };
+  elegir.onchange = async function(){
+    var f = elegir.files[0], id = document.getElementById("f-id").value.trim();
+    elegir.value = "";
+    if(!f) return;
+    if(!/^[a-z0-9-]+$/.test(id)){ msgV.textContent = "Escribe primero el identificador de la vivienda (pestaña Básico)."; return; }
+    if(f.size > 50*1024*1024){ msgV.textContent = "Este vídeo pesa "+Math.round(f.size/1048576)+" MB y el máximo son 50 MB. Recórtalo en la galería y vuelve a probar."; return; }
+    var ext = (f.name.split(".").pop() || "mp4").toLowerCase().replace(/[^a-z0-9]/g,"");
+    var ruta = "videos/"+id+"/"+Date.now()+"."+ext;
+    boton.disabled = true; document.getElementById("btnSaveVivienda").disabled = true;
+    msgV.textContent = "Subiendo vídeo… no cierres esta ventana.";
+    try{
+      var up = await sb.storage.from("fotos-viviendas").upload(ruta, f, { contentType: f.type || "video/mp4" });
+      if(up.error) throw up.error;
+      if(document.getElementById("f-id").value.trim() !== id) return;
+      document.getElementById("videoInput").value = sb.storage.from("fotos-viviendas").getPublicUrl(ruta).data.publicUrl;
+      document.getElementById("btnAddVideo").click();
+      msgV.textContent = "Vídeo subido. Pulsa «Guardar vivienda» para publicarlo.";
+    }catch(e){ msgV.textContent = "No se ha podido subir: "+e.message; }
+    finally{ boton.disabled = false; document.getElementById("btnSaveVivienda").disabled = false; }
+  };
+
   var estilo = document.createElement("style");
   estilo.textContent = `
   body{background:#FAFAF7;font-family:Archivo,sans-serif}

@@ -2324,6 +2324,7 @@ function openModal(id){
   if(videos.length){
     videosSection.style.display = "";
     document.getElementById("modalVideos").innerHTML = videos.map(function(url){
+      if(/\.(mp4|mov|m4v|webm|3gp)(\?|$)/i.test(url)) return '<video src="'+escapeHTML(url)+'#t=0.1" controls playsinline preload="metadata" style="width:100%;max-width:420px;max-height:70vh;border-radius:14px;background:#000"></video>';
       var info = detectVideoPlatform(url);
       return '<a class="video-link" href="'+escapeHTML(url)+'" target="_blank" rel="noopener">'+iconSvg(info.icon)+info.label+'</a>';
     }).join("");
