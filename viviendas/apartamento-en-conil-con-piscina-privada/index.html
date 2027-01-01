@@ -1556,6 +1556,7 @@ async function initHouses(){
         numeroRegistro: row.numero_registro || null,
         area: row.area,
         minNights: row.noches_minimas || 1,
+        minMes: row.minimos_mes || {},
         ofertaDescuento: row.oferta_descuento || null,
         ofertaInicio: row.oferta_inicio || null,
         ofertaFin: row.oferta_fin || null,
@@ -1921,6 +1922,12 @@ function openModal(id){
   document.getElementById("bookingSub").textContent = currentHouse.minNights > 1
     ? "Marca la fecha de entrada y de salida. Los días en rosa rayado ya están ocupados. Estancia mínima: " + currentHouse.minNights + " noches."
     : "Marca la fecha de entrada y de salida. Los días en rosa rayado ya están ocupados.";
+  var porMes = Object.keys(currentHouse.minMes || {}).map(function(m){
+    return new Date(2027, m-1, 1).toLocaleDateString("es-ES",{month:"long"}) + " " + currentHouse.minMes[m];
+  });
+  if(porMes.length){
+    document.getElementById("bookingSub").textContent = "Marca la fecha de entrada y de salida. Los días en rosa rayado ya están ocupados. Mínimo de noches según el mes de entrada: " + porMes.join(", ") + "; resto del año " + (currentHouse.minNights || 1) + ".";
+  }
   document.getElementById("modalRating").innerHTML = ratingBadgeHTML(currentHouse.ratingInfo);
   document.getElementById("modalBadges").innerHTML = currentHouse.badges.map(function(b){ return '<span class="badge-pill">'+b+'</span>'; }).join("");
   var regEl = document.getElementById("modalRegistro");
@@ -2484,13 +2491,14 @@ function updateSummary(){
 
   if(selStart && selEnd){
     var nights = Math.round((selEnd - selStart) / 86400000);
-    var minNights = currentHouse.minNights || 1;
+    // Manda el mes de entrada; si no tiene mínimo propio, el general de la vivienda.
+    var minNights = (currentHouse.minMes || {})[selStart.getMonth()+1] || currentHouse.minNights || 1;
 
     if(nights < minNights){
       wrap.innerHTML =
         '<div class="summary-row"><span>Entrada</span><b>'+formatShort(selStart)+'</b></div>'+
         '<div class="summary-row" style="border-bottom:none"><span>Salida</span><b>'+formatShort(selEnd)+'</b></div>'+
-        '<p class="summary-warning">La estancia mínima para esta vivienda es de '+minNights+' noches. Por favor, selecciona una fecha de entrada y salida con una duración mayor.</p>';
+        '<p class="summary-warning">La estancia mínima para entrar en '+selStart.toLocaleDateString("es-ES",{month:"long"})+' es de '+minNights+' noches. Por favor, selecciona una fecha de entrada y salida con una duración mayor.</p>';
       waBtn.setAttribute("disabled","");
       mailBtn.setAttribute("disabled","");
       return;
@@ -2708,5 +2716,35 @@ if("serviceWorker" in navigator){
 <script src="/alerta-disponibilidad.js?v=2" defer></script>
 <script src="/huecos.js" defer></script>
 <script src="/ficha-escritorio.js" defer></script>
+<!-- Barra fija de precio en móvil (sustituye al recuadro de la ficha) -->
+<style>
+.mbar{display:none}
+@media (max-width:700px){
+  #modalPriceBox{background:none;border:0;box-shadow:none;padding:0}
+  #modalPriceBox > :not(#modalDateOffers){display:none!important}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:150;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-top:1px solid #e3e7e1;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));white-space:nowrap;box-shadow:0 -8px 24px -16px rgba(8,42,64,.4)}
+  .mbar b{font-size:17px;color:#0B3D5C;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .mbar b s{font-size:13px;color:#8a949b;margin-right:4px}
+  .mbar a{flex:none;background:#D6336C;color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;text-decoration:none}
+  body{padding-bottom:70px}
+}
+</style>
+<div class="mbar"><b id="mbarPrice">Consultar precio</b><a href="#bookingSection">Disponibilidad →</a></div>
+<script>
+(function(){
+  var caja = document.getElementById("modalPriceBox"), out = document.getElementById("mbarPrice");
+  function pinta(){
+    var p = document.getElementById("modalPrice"), o = document.getElementById("modalPriceOld"),
+        d = document.getElementById("modalPriceFrom"), u = document.getElementById("modalPriceUnit"),
+        t = p.textContent.trim(), hay = /\d/.test(t);
+    out.textContent = "";
+    if(hay && o.style.display !== "none" && o.textContent.trim()){ var s = document.createElement("s"); s.textContent = o.textContent.trim(); out.appendChild(s); }
+    var unidad = hay ? u.textContent.trim().replace(/^por /, "/ ") : "";
+    out.appendChild(document.createTextNode((hay && d.style.display !== "none" ? "Desde " : "") + t + (unidad ? " " + unidad : "")));
+  }
+  new MutationObserver(pinta).observe(caja, { subtree:true, childList:true, characterData:true, attributes:true });
+  pinta();
+})();
+</script>
 </body>
 </html>
