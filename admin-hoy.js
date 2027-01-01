@@ -105,18 +105,24 @@
   var TABS = [["hoy","Hoy"],["viv","Viviendas","Tus <em>viviendas</em>"],["msg","Mensajes","Tus <em>mensajes</em>"],["web","Web","Tu <em>web</em>"],["stats","Estadísticas","Tus <em>estadísticas</em>"]];
   var GRUPO = { viviendasList:"viv", alertasList:"msg", solicitudesList:"msg", reviewsAdminList:"msg", "ap-color1":"web", blogList:"web", faqAdminList:"web", "an-titulo":"web", statsBox:"stats" };
   Object.keys(GRUPO).forEach(function(id){ var e = document.getElementById(id), d = e && e.closest("[data-drawer]"); if(d) d.dataset.cv = GRUPO[id]; });
+  /* En admin.html algunos apartados quedaron metidos dentro de "Anúnciate": se sacan fuera */
+  Array.prototype.slice.call(main.querySelectorAll("[data-drawer] [data-drawer]")).forEach(function(d){ main.appendChild(d); });
   var titulo = document.createElement("h2"); titulo.className = "cv-t"; main.insertBefore(titulo, main.firstChild);
   var nav = document.createElement("nav"); nav.id = "cvNav";
   nav.innerHTML = TABS.map(function(t){ return '<button type="button" data-ir="'+t[0]+'">'+t[1]+"</button>"; }).join("");
   app.appendChild(nav);
+  /* Número de avisos ya libres sobre "Mensajes" */
+  var aviso = document.getElementById("alertasBadge"), bMsg = nav.querySelector('[data-ir="msg"]');
+  function contar(){ var n = aviso.textContent.match(/\d+/); if(n) bMsg.dataset.n = n[0]; else delete bMsg.dataset.n; }
+  new MutationObserver(contar).observe(aviso, { childList:true }); contar();
   function ir(k){
     var t = TABS.find(function(x){ return x[0] === k; });
     box.hidden = k !== "hoy"; titulo.hidden = k === "hoy"; titulo.innerHTML = t[2] || "";
     main.querySelectorAll("[data-drawer]").forEach(function(d){
       d.hidden = (d.dataset.cv || "web") !== k;
-      if(k === "viv" || k === "stats") d.classList.add("is-open");
+      if(k === "viv" || k === "stats" || k === "msg") d.classList.add("is-open");
     });
-    if(k === "stats" && typeof loadStats === "function") loadStats();
+    if(k === "stats"){ var sd = document.getElementById("statsDrawer"); sd.querySelector("[data-drawer-toggle]").click(); sd.classList.add("is-open"); }
     nav.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.ir === k); });
     window.scrollTo(0,0);
   }
@@ -186,7 +192,10 @@
   #viviendasList .vcard:not(.mas) :is(.v-order,.v-actions-label,.v-actions>button:not([data-fechas]):not([data-precios])){display:none}
   .cv-pest{display:flex;flex-wrap:wrap;gap:4px 18px;border-bottom:1px solid #DEDFD2;margin:10px 0 16px}.cv-pest button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 0;white-space:nowrap;font-weight:700;color:#51606B;cursor:pointer}.cv-pest .on{color:#177268;border-bottom-color:#177268}
   #viviendaForm .cv-no{display:none!important}
-  #viviendasList .v-stats{flex-wrap:wrap;gap:8px}#btnNewVivienda{background:#0B3D5C!important}
+  #viviendasList .v-stats{flex-wrap:wrap;gap:8px}#appView .btn-primary,.modal-backdrop .btn-primary{background:#0B3D5C!important;box-shadow:none!important}
+  #cvNav button[data-n]::after{content:attr(data-n);margin-left:4px;background:#D6336C;color:#fff;border-radius:99px;padding:1px 6px;font-size:10px}
+  .modal-panel .form-grid>*,.modal-panel input{min-width:0;max-width:100%}
+  #reservaForm :is(div){min-width:0}#reservaForm input{width:100%;box-sizing:border-box}@media(max-width:640px){#reservaForm .form-grid,#reservaForm>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
   `;
   document.head.appendChild(estilo);
   ir("hoy");
