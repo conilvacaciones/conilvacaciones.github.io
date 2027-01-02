@@ -254,8 +254,15 @@
     textos = [];
     rb.innerHTML = "<h3>"+libres.length+(libres.length === 1 ? " casa libre · " : " casas libres · ")+noches+" noches</h3>" + libres.map(function(v,i){
       var eur = precio(v, ini, fin, P), min = (v.minimos_mes||{})[local(ini).getMonth()+1] || v.noches_minimas || 1;
-      textos[i] = "Hola, tenemos libre "+v.nombre+" del "+dia(local(ini))+" al "+dia(local(fin))+" ("+noches+" noches, "+per+" personas)."+
-        (eur === null ? "" : " Precio: "+eur+" €.")+" https://conilvacaciones.github.io/viviendas/"+(v.slug||v.id)+"/";
+      var datos = [v.zona && "📍 "+v.zona, v.distancia && "🏖 Playa: "+v.distancia, v.huespedes && "👥 Hasta "+v.huespedes+" personas",
+        v.dormitorios && "🛏 "+v.dormitorios+(v.dormitorios == 1 ? " dormitorio" : " dormitorios")+(v.sofa_cama ? " y sofá cama" : ""),
+        v.banos && "🚿 "+v.banos+(v.banos == 1 ? " baño" : " baños")].filter(Boolean);
+      var extras = (v.amenities||[]).map(function(a){ return a && (a.label || a); }).filter(Boolean);
+      var clave = /piscina|aire|wifi|parking|aparcamiento|barbacoa|jard[ií]n|terraza|mascota/i;
+      extras = extras.filter(function(x){ return clave.test(x); }).concat(extras.filter(function(x){ return !clave.test(x); })).slice(0,6);
+      textos[i] = ["Hola, tenemos libre *"+v.nombre+"* del "+dia(ini)+" al "+dia(fin)+" ("+noches+" noches, "+per+(per === 1 ? " persona" : " personas")+").",
+        v.tagline, datos.join("\n"), extras.length && "✅ "+extras.join(", "), eur !== null && "💶 Precio: "+eur+" €",
+        "Fotos y más información: https://conilvacaciones.github.io/viviendas/"+(v.slug||v.id)+"/"].filter(Boolean).join("\n\n");
       return '<div class="cv-card"><b>'+esc(v.nombre)+"</b><p>"+(eur === null ? "Sin precio puesto" : eur+" €")+(noches < min ? " · ojo: el mínimo son "+min+" noches" : "")+
         '</p><button type="button" class="btn btn-primary btn-sm" data-copiar="'+i+'">Copiar respuesta</button> <button type="button" class="btn btn-ghost btn-sm" data-consulta="'+esc(v.id)+'">Apuntar consulta</button></div>';
     }).join("");
@@ -270,7 +277,7 @@
     rc.innerHTML = (r[0].data||[]).map(function(c){
       var tel = String(c.telefono||"").replace(/\D/g,""); if(tel.length === 9) tel = "34"+tel;
       return '<div class="cv-card"><b>'+esc(c.nombre)+"</b><p>"+
-        [c.fecha_inicio && dia(local(c.fecha_inicio))+(c.fecha_fin ? " al "+dia(local(c.fecha_fin)) : ""), c.personas && c.personas+" personas", nombres[c.vivienda_id], c.nota].filter(Boolean).map(esc).join(" · ")+
+        [c.fecha_inicio && dia(c.fecha_inicio)+(c.fecha_fin ? " al "+dia(c.fecha_fin) : ""), c.personas && c.personas+" personas", nombres[c.vivienda_id], c.nota].filter(Boolean).map(esc).join(" · ")+
         '</p><select data-estado="'+esc(c.id)+'">'+Object.keys(ESTADOS).map(function(k){ return '<option value="'+k+'"'+(k === c.estado ? " selected" : "")+">"+ESTADOS[k]+"</option>"; }).join("")+"</select> "+
         (tel ? '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://wa.me/'+tel+'">WhatsApp</a> ' : "")+
         '<button type="button" class="btn btn-ghost btn-sm" data-borrar="'+esc(c.id)+'">Borrar</button></div>';
