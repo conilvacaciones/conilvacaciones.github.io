@@ -281,7 +281,7 @@
     e.preventDefault();
     var d = {}; new FormData(fc).forEach(function(v,k){ d[k] = v || null; });
     if(!d.nombre){ msgC.textContent = "Pon al menos el nombre."; return; }
-    if(hecho(await sb.from("consultas").insert(d))) fc.reset();
+    if(hecho(await sb.from("consultas").insert(d))){ fc.reset(); fc.fecha_inicio.value = ""; fc.fecha_fin.value = ""; }
   };
   rc.addEventListener("change", async function(e){
     if(e.target.dataset.estado) hecho(await sb.from("consultas").update({ estado:e.target.value }).eq("id", e.target.dataset.estado));
@@ -302,6 +302,12 @@
       cons.scrollIntoView(); fc.nombre.focus();
     }
   });
+
+  /* ---- Mismo calendario que la web, solo en Buscar y Consultas ---- */
+  function excluir(){ document.querySelectorAll('input[type="date"]:not([data-cv])').forEach(function(i){ if(!i.closest(".cv-sec")) i.setAttribute("data-cv","fuera"); }); }
+  excluir();
+  new MutationObserver(excluir).observe(document.body, { childList:true, subtree:true });
+  var cal = document.createElement("script"); cal.src = "/fechas-picker.js?v=1"; document.head.appendChild(cal);
 
   var estilo = document.createElement("style");
   estilo.textContent = `
