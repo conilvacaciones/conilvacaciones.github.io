@@ -50,7 +50,7 @@
     });
     var huespedes = res.filter(function(r){ return r.d.tipo !== "bloqueo"; });
 
-    var html = '<h2 class="cv-t">Tu día <em>hoy</em></h2><p>'+dia(hoy)+'</p><div class="cv-mint"><button type="button" data-rapido="reserva">Apuntar reserva</button><button type="button" data-rapido="reserva">Bloquear fechas</button><button type="button" data-rapido="hueco">Publicar hueco</button></div><div id="cvElegir"></div><div id="cvStats"></div><h3>Entradas y salidas</h3>';
+    var html = '<h2 class="cv-t">Tu día <em>hoy</em></h2><p>'+dia(hoy)+'</p><div class="cv-mint"><button type="button" data-ir="buscar">Buscar casa libre</button><button type="button" data-rapido="reserva">Apuntar reserva</button><button type="button" data-rapido="reserva">Bloquear fechas</button><button type="button" data-rapido="hueco">Publicar hueco</button></div><div id="cvElegir"></div><div id="cvStats"></div><h3>Entradas y salidas</h3>';
     var deHoy = huespedes.filter(function(r){ return r.fin === hoy; }).map(function(r){ return fila("out",r); })
       .concat(huespedes.filter(function(r){ return r.ini === hoy; }).map(function(r){ return fila("in",r); }));
     html += deHoy.join("") || '<div class="hoy-row">Hoy no hay entradas ni salidas.</div>';
@@ -117,13 +117,14 @@
   new MutationObserver(contar).observe(aviso, { childList:true }); contar();
   function ir(k){
     var t = TABS.find(function(x){ return x[0] === k; });
-    box.hidden = k !== "hoy"; titulo.hidden = k === "hoy"; titulo.innerHTML = t[2] || "";
+    box.hidden = k !== "hoy"; titulo.hidden = !t || k === "hoy"; titulo.innerHTML = t && t[2] || "";
+    busca.hidden = k !== "buscar"; cons.hidden = k !== "msg"; if(k === "msg") consultas();
     main.querySelectorAll("[data-drawer]").forEach(function(d){
       d.hidden = (d.dataset.cv || "web") !== k;
       if(k === "viv" || k === "stats" || k === "msg") d.classList.add("is-open");
     });
     if(k === "stats"){ var sd = document.getElementById("statsDrawer"); sd.querySelector("[data-drawer-toggle]").click(); sd.classList.add("is-open"); }
-    nav.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.ir === k); });
+    nav.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.ir === (k === "buscar" ? "hoy" : k)); });
     window.scrollTo(0,0);
   }
   app.addEventListener("click", function(e){
@@ -201,14 +202,117 @@
     finally{ boton.disabled = false; document.getElementById("btnSaveVivienda").disabled = false; }
   };
 
+  /* ---- Buscar casa libre y Consultas ---- */
+  function el(h){ var d = document.createElement("div"); d.innerHTML = h; return d.firstChild; }
+  var ESTADOS = { pregunto:"Preguntó", senal:"Dio señal", confirmado:"Confirmado", descartado:"Descartado" };
+  function campo(n,l,t){ return '<label>'+l+'<input name="'+n+'" type="'+t+'"></label>'; }
+  var busca = el('<section class="cv-sec" hidden><h2 class="cv-t">Buscar <em>casa libre</em></h2><form>'+campo("ini","Entrada","date")+campo("fin","Salida","date")+campo("per","Personas","number")+'<button class="btn btn-primary">Buscar</button></form><div></div></section>');
+  var cons = el('<section class="cv-sec" hidden><h3>Consultas</h3><form>'+campo("nombre","Nombre","text")+campo("telefono","Teléfono","tel")+campo("fecha_inicio","Entrada","date")+campo("fecha_fin","Salida","date")+campo("personas","Personas","number")+'<label>Casa<select name="vivienda_id"></select></label>'+campo("nota","Nota","text")+'<button class="btn btn-primary">Apuntar consulta</button></form><p role="status"></p><div></div></section>');
+  main.appendChild(busca); main.insertBefore(cons, titulo.nextSibling);
+  var fb = busca.querySelector("form"), rb = busca.lastChild, fc = cons.querySelector("form"), rc = cons.lastChild, msgC = cons.querySelector("p"), textos = [];
+  function local(s){ var p = s.split("-"); return new Date(p[0], p[1]-1, p[2]); }
+  function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+
+  /* Mismo cálculo que la ficha de la web: noche > semana > temporada > mes > precio base */
+  function precio(v, ini, fin, P){
+    var total = 0, hoy = iso(new Date());
+    var global = v.oferta_descuento > 0 && !(v.oferta_inicio && v.oferta_inicio > hoy) && !(v.oferta_fin && v.oferta_fin < hoy) ? v.oferta_descuento : 0;
+    var mia = function(r){ return r.vivienda_id === v.id; };
+    for(var d = local(ini); iso(d) < fin; d.setDate(d.getDate()+1)){
+      var dia_ = iso(d), sab = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay()+1)%7);
+      var n = P.noches.find(function(r){ return mia(r) && r.fecha === dia_; }), t = n ? Number(n.precio) : null;
+      if(t === null){
+        var s = P.semanas.find(function(r){ return mia(r) && r.fecha_inicio === iso(sab); }) ||
+          P.temporadas.find(function(r){ return mia(r) && dia_ >= r.fecha_inicio && dia_ <= r.fecha_fin; }) ||
+          P.meses.find(function(r){ return mia(r) && r.mes === d.getMonth()+1; });
+        var sem = s ? Number(s.precio_semana) : v.precio ? (v.unidad_precio === "semana" ? Number(v.precio) : v.precio*7) : null;
+        if(sem === null) return null;
+        t = sem/7;
+      }
+      var pct = global;
+      P.ofertas.forEach(function(o){ if(mia(o) && dia_ >= o.fecha_inicio && dia_ < o.fecha_fin && o.descuento > pct) pct = o.descuento; });
+      total += t * (1 - pct/100);
+    }
+    return Math.round(total);
+  }
+  fb.onsubmit = async function(e){
+    e.preventDefault();
+    var ini = fb.ini.value, fin = fb.fin.value, per = +fb.per.value || 1;
+    if(!ini || !fin || fin <= ini){ rb.innerHTML = "<p>Revisa las fechas: la salida tiene que ser después de la entrada.</p>"; return; }
+    rb.innerHTML = "<p>Buscando…</p>";
+    var tablas = ["viviendas","reservas","precios_noches","precios_semanas","temporadas_especiales","precios_mensuales","ofertas_fechas"];
+    var res = await Promise.all(tablas.map(function(t){ return sb.from(t).select("*"); }));
+    var mal = res.find(function(r){ return r.error; });
+    if(mal){ rb.innerHTML = "<p>No se ha podido buscar: "+esc(mal.error.message)+"</p>"; return; }
+    var D = res.map(function(r){ return r.data || []; });
+    var P = { noches:D[2], semanas:D[3], temporadas:D[4], meses:D[5], ofertas:D[6] };
+    var noches = Math.round((local(fin)-local(ini))/864e5);
+    var libres = D[0].filter(function(v){
+      return v.activo !== false && (!v.huespedes || v.huespedes >= per) &&
+        !D[1].some(function(r){ return r.vivienda_id === v.id && r.fecha_inicio < fin && r.fecha_fin > ini; });
+    });
+    textos = [];
+    rb.innerHTML = "<h3>"+libres.length+(libres.length === 1 ? " casa libre · " : " casas libres · ")+noches+" noches</h3>" + libres.map(function(v,i){
+      var eur = precio(v, ini, fin, P), min = (v.minimos_mes||{})[local(ini).getMonth()+1] || v.noches_minimas || 1;
+      textos[i] = "Hola, tenemos libre "+v.nombre+" del "+dia(local(ini))+" al "+dia(local(fin))+" ("+noches+" noches, "+per+" personas)."+
+        (eur === null ? "" : " Precio: "+eur+" €.")+" https://conilvacaciones.github.io/viviendas/"+(v.slug||v.id)+"/";
+      return '<div class="cv-card"><b>'+esc(v.nombre)+"</b><p>"+(eur === null ? "Sin precio puesto" : eur+" €")+(noches < min ? " · ojo: el mínimo son "+min+" noches" : "")+
+        '</p><button type="button" class="btn btn-primary btn-sm" data-copiar="'+i+'">Copiar respuesta</button> <button type="button" class="btn btn-ghost btn-sm" data-consulta="'+esc(v.id)+'">Apuntar consulta</button></div>';
+    }).join("");
+  };
+  async function consultas(){
+    var r = await Promise.all([sb.from("consultas").select("*").order("creado",{ascending:false}), sb.from("viviendas").select("id,nombre")]);
+    var casa = fc.vivienda_id.value;
+    fc.vivienda_id.innerHTML = '<option value="">Sin decidir</option>' + (r[1].data||[]).map(function(v){ return '<option value="'+esc(v.id)+'">'+esc(v.nombre)+"</option>"; }).join("");
+    fc.vivienda_id.value = casa;
+    if(r[0].error){ rc.innerHTML = "<p>Falta activar las consultas en Supabase (ejecuta consultas.sql).<br><small>"+esc(r[0].error.message)+"</small></p>"; return; }
+    var nombres = {}; (r[1].data||[]).forEach(function(v){ nombres[v.id] = v.nombre; });
+    rc.innerHTML = (r[0].data||[]).map(function(c){
+      var tel = String(c.telefono||"").replace(/\D/g,""); if(tel.length === 9) tel = "34"+tel;
+      return '<div class="cv-card"><b>'+esc(c.nombre)+"</b><p>"+
+        [c.fecha_inicio && dia(local(c.fecha_inicio))+(c.fecha_fin ? " al "+dia(local(c.fecha_fin)) : ""), c.personas && c.personas+" personas", nombres[c.vivienda_id], c.nota].filter(Boolean).map(esc).join(" · ")+
+        '</p><select data-estado="'+esc(c.id)+'">'+Object.keys(ESTADOS).map(function(k){ return '<option value="'+k+'"'+(k === c.estado ? " selected" : "")+">"+ESTADOS[k]+"</option>"; }).join("")+"</select> "+
+        (tel ? '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://wa.me/'+tel+'">WhatsApp</a> ' : "")+
+        '<button type="button" class="btn btn-ghost btn-sm" data-borrar="'+esc(c.id)+'">Borrar</button></div>';
+    }).join("") || "<p>Todavía no has apuntado ninguna consulta.</p>";
+  }
+  function hecho(r){ msgC.textContent = r.error ? "No se ha podido guardar: "+r.error.message : ""; consultas(); return !r.error; }
+  fc.onsubmit = async function(e){
+    e.preventDefault();
+    var d = {}; new FormData(fc).forEach(function(v,k){ d[k] = v || null; });
+    if(!d.nombre){ msgC.textContent = "Pon al menos el nombre."; return; }
+    if(hecho(await sb.from("consultas").insert(d))) fc.reset();
+  };
+  rc.addEventListener("change", async function(e){
+    if(e.target.dataset.estado) hecho(await sb.from("consultas").update({ estado:e.target.value }).eq("id", e.target.dataset.estado));
+  });
+  rc.addEventListener("click", async function(e){
+    var id = e.target.dataset.borrar;
+    if(id && confirm("¿Borrar esta consulta?")) hecho(await sb.from("consultas").delete().eq("id", id));
+  });
+  rb.addEventListener("click", async function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.copiar){
+      try{ await navigator.clipboard.writeText(textos[b.dataset.copiar]); b.textContent = "Copiada"; }
+      catch(x){ prompt("Copia la respuesta:", textos[b.dataset.copiar]); }
+    }
+    if(b.dataset.consulta){
+      ir("msg"); await consultas();
+      fc.fecha_inicio.value = fb.ini.value; fc.fecha_fin.value = fb.fin.value; fc.personas.value = fb.per.value; fc.vivienda_id.value = b.dataset.consulta;
+      cons.scrollIntoView(); fc.nombre.focus();
+    }
+  });
+
   var estilo = document.createElement("style");
   estilo.textContent = `
+  .cv-sec form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;background:#fff;border:1px solid #DEDFD2;border-radius:18px;padding:14px}.cv-sec label{font-size:12px;font-weight:700;color:#51606B;min-width:0}.cv-sec input,.cv-sec select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;border:1px solid #DEDFD2;border-radius:10px;background:#fff;font:inherit;font-size:16px}.cv-sec form button{grid-column:1/-1}
+  .cv-card{background:#fff;border:1px solid #DEDFD2;border-radius:18px;padding:14px;margin-top:10px}.cv-card p{margin:4px 0 10px;color:#51606B}.cv-card select{display:inline-block;width:auto;margin:0}
   body{background:#FAFAF7;font-family:Archivo,sans-serif}
   #appView .topbar{background:#fff;border-bottom:1px solid #DEDFD2;padding:10px 0}#appView #btnLogout{color:#0B3D5C!important;border-color:#DEDFD2!important}
   #appView main{padding-bottom:110px}#appView [hidden]{display:none!important}
   #appView .cv-t{font:800 34px/1.05 Archivo,sans-serif;letter-spacing:-.04em;color:#122130;margin:0 0 14px}.cv-t em,#viviendaModalBackdrop h2 em{font-family:Fraunces,serif;font-style:italic;font-weight:600;color:#177268}
   #hoyPanel#hoyPanel{background:none;border:0;padding:0}
-  .cv-mint{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-radius:20px;background:linear-gradient(120deg,#c4f3e1,#8fe2c4);margin:12px 0}
+  .cv-mint{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px;border-radius:20px;background:linear-gradient(120deg,#c4f3e1,#8fe2c4);margin:12px 0}
   .cv-mint button{background:#fff;border:0;border-radius:14px;padding:12px 4px;font-weight:700;color:#0B3D5C;cursor:pointer}
   #cvElegir button{margin:0 0 6px}
   #cvStats h3 button{float:right;background:none;border:0;color:#177268;font-weight:700;cursor:pointer}
