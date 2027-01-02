@@ -68,18 +68,42 @@
     }
     html += "<h3>Próximos 7 días</h3>" + (prox || '<div class="hoy-row">Sin movimientos.</div>');
 
-    var dias = [0,1,2,3,4,5,6].map(function(n){ return sumar(hoy,n); });
-    html += '<h3>Ocupación (por noches)</h3><div class="hoy-tabla"><table><tr><th></th>'+dias.map(function(f){ return "<th>"+dia(f,{weekday:"short",day:"numeric"})+"</th>"; }).join("")+"</tr>"+
-      rv.data.map(function(v){
-        return '<tr><td class="n">'+esc(v.nombre)+"</td>"+dias.map(function(f){
-          var r = res.find(function(x){ return x.v.id === v.id && x.ini <= f && f < x.fin; });
-          return r ? '<td class="o">'+esc(r.d.tipo==="bloqueo" ? "Bloq." : (r.d.huesped||"Ocupado").split(" ")[0])+"</td>" : "<td>Libre</td>";
-        }).join("")+"</tr>";
-      }).join("")+"</table></div>";
+    html += '<h3>Ocupación (por noches)</h3><div id="cvOcu">Cargando calendario…</div>';
     html += '<p style="margin:14px 0 0"><button type="button" class="btn btn-dark btn-sm" id="btnAvisos">Activar avisos en este móvil</button> <small id="avisosMsg"></small></p>';
     box.innerHTML = html;
-    casas = rv.data; resumen(casas);
+    casas = rv.data; resumen(casas); ocupacion(casas);
     document.getElementById("btnAvisos").addEventListener("click", activar);
+  }
+
+  /* ---- Ocupación: la misma tabla, semana a semana durante 12 meses ---- */
+  async function ocupacion(lista){
+    var hoy = hoyISO();
+    var r = await sb.from("reservas").select("*, reservas_datos(*)").gte("fecha_fin", hoy).order("fecha_inicio",{ascending:true});
+    var el = document.getElementById("cvOcu");
+    if(!el) return;
+    if(r.error){ el.textContent = "No se ha podido cargar el calendario: "+r.error.message; return; }
+    var html = "", meses = [];
+    for(var w=0; w<53; w++){
+      var dias = [0,1,2,3,4,5,6].map(function(n){ return sumar(hoy, w*7+n); });
+      var ultimo = dias[6].slice(0,7), nuevo = "";
+      if(!meses.some(function(m){ return m.k === ultimo; })){ meses.push({ k:ultimo, t:dia(dias[6],{month:"long",year:"numeric"}) }); nuevo = ' data-mes="'+ultimo+'"'; }
+      html += "<div"+nuevo+'><p class="cv-sem">'+dia(dias[0],{day:"numeric",month:"short"})+" – "+dia(dias[6],{day:"numeric",month:"short",year:"numeric"})+'</p><div class="hoy-tabla"><table><tr><th></th>'+
+        dias.map(function(f){ return "<th>"+dia(f,{weekday:"short",day:"numeric"})+"</th>"; }).join("")+"</tr>"+
+        lista.map(function(v){
+          return '<tr><td class="n">'+esc(v.nombre)+"</td>"+dias.map(function(f){
+            var x = r.data.find(function(y){ return y.vivienda_id === v.id && y.fecha_inicio <= f && f < y.fecha_fin; });
+            if(!x) return "<td>Libre</td>";
+            var d = (Array.isArray(x.reservas_datos) ? x.reservas_datos[0] : x.reservas_datos) || {};
+            return '<td class="o">'+esc(d.tipo === "bloqueo" ? "Bloq." : (d.huesped||"Ocupado").split(" ")[0])+"</td>";
+          }).join("")+"</tr>";
+        }).join("")+"</table></div></div>";
+    }
+    el.innerHTML = '<select aria-label="Ir al mes">'+meses.map(function(m){ return '<option value="'+m.k+'">'+m.t+"</option>"; }).join("")+'</select><div class="cv-semanas">'+html+"</div>";
+    var caja = el.querySelector(".cv-semanas");
+    el.querySelector("select").onchange = function(){
+      var s = caja.querySelector('[data-mes="'+this.value+'"]');
+      caja.scrollTop += s.getBoundingClientRect().top - caja.getBoundingClientRect().top;
+    };
   }
 
   var casas = [];
@@ -118,10 +142,11 @@
   function ir(k){
     var t = TABS.find(function(x){ return x[0] === k; });
     box.hidden = k !== "hoy"; titulo.hidden = !t || k === "hoy"; titulo.innerHTML = t && t[2] || "";
-    busca.hidden = k !== "buscar"; cons.hidden = k !== "msg"; if(k === "msg") consultas();
+    busca.hidden = k !== "buscar"; cons.hidden = k !== "msg"; cons.open = false; if(k === "msg") consultas();
     main.querySelectorAll("[data-drawer]").forEach(function(d){
       d.hidden = (d.dataset.cv || "web") !== k;
-      if(k === "viv" || k === "stats" || k === "msg") d.classList.add("is-open");
+      if(k === "viv" || k === "stats") d.classList.add("is-open");
+      else d.classList.remove("is-open");
     });
     if(k === "stats"){ var sd = document.getElementById("statsDrawer"); sd.querySelector("[data-drawer-toggle]").click(); sd.classList.add("is-open"); }
     nav.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.ir === (k === "buscar" ? "hoy" : k)); });
@@ -207,9 +232,9 @@
   var ESTADOS = { pregunto:"Preguntó", senal:"Dio señal", confirmado:"Confirmado", descartado:"Descartado" };
   function campo(n,l,t){ return '<label>'+l+'<input name="'+n+'" type="'+t+'"></label>'; }
   var busca = el('<section class="cv-sec" hidden><h2 class="cv-t">Buscar <em>casa libre</em></h2><form>'+campo("ini","Entrada","date")+campo("fin","Salida","date")+campo("per","Personas","number")+'<button class="btn btn-primary">Buscar</button></form><div></div></section>');
-  var cons = el('<section class="cv-sec" hidden><h3>Consultas</h3><form>'+campo("nombre","Nombre","text")+campo("telefono","Teléfono","tel")+campo("fecha_inicio","Entrada","date")+campo("fecha_fin","Salida","date")+campo("personas","Personas","number")+'<label>Casa<select name="vivienda_id"></select></label>'+campo("nota","Nota","text")+'<button class="btn btn-primary">Apuntar consulta</button></form><p role="status"></p><div></div></section>');
+  var cons = el('<details class="cv-sec cv-plegable" hidden><summary>💬 Consultas</summary><form>'+campo("nombre","Nombre","text")+campo("telefono","Teléfono","tel")+campo("fecha_inicio","Entrada","date")+campo("fecha_fin","Salida","date")+campo("personas","Personas","number")+'<label>Casa<select name="vivienda_id"></select></label>'+campo("nota","Nota","text")+'<button class="btn btn-primary">Apuntar consulta</button></form><p role="status"></p><div></div></details>');
   main.appendChild(busca); main.insertBefore(cons, titulo.nextSibling);
-  var fb = busca.querySelector("form"), rb = busca.lastChild, fc = cons.querySelector("form"), rc = cons.lastChild, msgC = cons.querySelector("p"), textos = [];
+  var fb = busca.querySelector("form"), rb = busca.lastChild, fc = cons.querySelector("form"), rc = cons.lastElementChild, msgC = cons.querySelector("p"), textos = [];
   function local(s){ var p = s.split("-"); return new Date(p[0], p[1]-1, p[2]); }
   function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 
@@ -306,7 +331,7 @@
     if(b.dataset.consulta){
       ir("msg"); await consultas();
       fc.fecha_inicio.value = fb.ini.value; fc.fecha_fin.value = fb.fin.value; fc.personas.value = fb.per.value; fc.vivienda_id.value = b.dataset.consulta;
-      cons.scrollIntoView(); fc.nombre.focus();
+      cons.open = true; cons.scrollIntoView(); fc.nombre.focus();
     }
   });
 
@@ -318,6 +343,9 @@
 
   var estilo = document.createElement("style");
   estilo.textContent = `
+  #cvOcu select{width:100%;max-width:320px;padding:11px;border:1px solid #DEDFD2;border-radius:12px;background:#fff;font:inherit;font-size:16px;margin-bottom:8px}
+  .cv-semanas{max-height:65vh;overflow:auto;border:1px solid #DEDFD2;border-radius:18px;background:#fff;padding:0 10px 10px}.cv-semanas .hoy-tabla{overflow:visible}.cv-semanas table{width:100%;min-width:620px;table-layout:fixed}.cv-semanas th:first-child{width:28%}.cv-semanas td{overflow:hidden;text-overflow:ellipsis}.cv-semanas td.n{white-space:normal;text-align:left}.cv-sem{margin:14px 0 2px;font-weight:800;color:#177268}
+  .cv-plegable{background:#fff;border:1px solid #DEDFD2;border-radius:18px;margin-bottom:18px;padding:0 14px}.cv-plegable summary{padding:20px 4px;font-weight:800;font-size:17px;cursor:pointer}.cv-plegable[open]{padding-bottom:14px}.cv-plegable form{border:0;padding:0}
   .cv-sec form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;background:#fff;border:1px solid #DEDFD2;border-radius:18px;padding:14px}.cv-sec label{font-size:12px;font-weight:700;color:#51606B;min-width:0}.cv-sec input,.cv-sec select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;border:1px solid #DEDFD2;border-radius:10px;background:#fff;font:inherit;font-size:16px}.cv-sec form button{grid-column:1/-1}
   .cv-card{background:#fff;border:1px solid #DEDFD2;border-radius:18px;padding:14px;margin-top:10px}.cv-card p{margin:4px 0 10px;color:#51606B}.cv-card select{display:inline-block;width:auto;margin:0}
   body{background:#FAFAF7;font-family:Archivo,sans-serif}
